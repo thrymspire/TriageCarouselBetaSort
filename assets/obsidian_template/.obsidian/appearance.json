@@ -1,0 +1,10 @@
+{
+  "theme": "obsidian",
+  "accentColor": "#4ff3ff",
+  "showRibbon": true,
+  "enabledCssSnippets": [
+    "vanguard-tactile-glass",
+    "vanguard-bipartite-3d-pulse",
+    "optical-atlas-ui"
+  ]
+}

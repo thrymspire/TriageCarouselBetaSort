@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VANGUARD × OPTICAL ATLAS // 4-Way Rotating Triage Carousel &amp; Zero-Network 3D Atlas HUD</title>
+  <link rel="stylesheet" href="/static/tokens.css" />
+  <link rel="stylesheet" href="/static/app.css" />
+</head>
+<body data-theme="aurora">
+  <!-- Optical Atlas Deep Navy Atmospheric Canvas (caustic canvas kept inert for compat) -->
+  <canvas id="caustic-canvas" aria-hidden="true" hidden></canvas>
+  <div class="void-vignette" aria-hidden="true" hidden></div>
+  <!-- Optical Atlas Live Bezier SVG Tether Overlay -->
+  <svg id="atlas-tether-layer" class="atlas-tether-layer optical-thread" aria-hidden="true"></svg>
+
+  <div class="hud-shell">
+    <!-- Optical Atlas 06 × Vanguard Top Sovereign Header -->
+    <header class="glass-panel telemetry-bar oa-header">
+      <div class="brand-block oa-brand">
+        <span class="atlas-seal brand-seal" aria-hidden="true"></span>
+        <div>
+          <h1 class="brand-title">OPTICAL ATLAS <em class="oa-version-chip">06</em> <span class="brand-sep">//</span> VANGUARD 4-WAY ROTATING TRIAGE CAROUSEL</h1>
+          <p class="brand-sub" id="vault-subtitle">Hover over any archive · Stage Whole Dir · Explore 3D Optical Globe · Export Zero-Network HTML</p>
+        </div>
+      </div>
+
+      <div class="telemetry-pills">
+        <span class="tactile-badge badge-cyan" id="badge-loopback">127.0.0.1 LOOPBACK LOCKED</span>
+        <span class="tactile-badge badge-mint" id="badge-audit">AUDIT: CHECKING...</span>
+        <span class="tactile-badge badge-purple" id="badge-rag">ORGANIZED: 0</span>
+        <label class="oa-theme-wrap" title="Switch Optical Atlas theme palette">
+          <span class="sr-only">Theme</span>
+          <select id="hud-theme-select" class="oa-theme-select" aria-label="Optical Atlas color theme">
+            <option value="aurora" selected>Theme: Aurora</option>
+            <option value="abyss">Theme: Abyss</option>
+            <option value="arctic">Theme: Arctic</option>
+            <option value="ocean">Theme: Ocean</option>
+            <option value="violet">Theme: Violet</option>
+          </select>
+        </label>
+        <a class="tactile-pill tab-pill" href="/cheatsheet" target="_blank" rel="noopener">◈ Cheat Sheet ↗</a>
+        <button class="tactile-pill tab-pill atlas-trigger-pill" id="btn-atlas-ribbon" type="button" aria-expanded="false" aria-controls="atlas-ribbon-pop" title="Compile or preview a standalone zero-network 3D Optical Atlas HTML artifact">◎ Optical Atlas</button>
+        <button class="tactile-pill tab-pill" id="btn-save-position" type="button" title="Save current card &amp; archive position for zero-hover pickup later (S)">💾 Save Position</button>
+        <button class="tactile-pill tab-pill" id="btn-run-verify" type="button">✓ Verify</button>
+        <button class="tactile-pill pill-primary" id="btn-finalize-archive" type="button">☀ Finalize &amp; Live Daily</button>
+      </div>
+    </header>
+
+    <!-- Passive Archive Hover Bar (Attach to ANY local directory & Stage Whole Open Dir!) -->
+    <section class="glass-panel stage-dropbar" id="archive-hover-bar" aria-label="Archive Hover Control">
+      <div class="stage-drop-info">
+        <span class="tactile-badge badge-magenta" id="hover-state-badge">PASSIVE ARCHIVE HOVER</span>
+        <p class="drop-desc" id="open-dir-summary">
+          Point Vanguard v3 at any local archive folder to bootstrap Obsidian 3D bipartite configs, stage the whole open directory in-place, swipe-organize files into <code>02_Files/&lt;Domain&gt;/&lt;Media&gt;/</code>, and leave the archive ready for a live daily.
+        </p>
+      </div>
+      <div class="stage-drop-actions" style="flex:1.25;min-width:340px;justify-content:flex-end;flex-wrap:wrap">
+        <input
+          type="text"
+          id="target-archive-input"
+          class="tactile-input compact-input"
+          style="min-width:220px;flex:1"
+          placeholder="/path/to/any-archive-folder..."
+          aria-label="Target archive directory path to hover over"
+        />
+        <button class="tactile-pill tab-pill" id="btn-hover-target" type="button">◎ Hover Dir</button>
+        <button class="tactile-pill pill-primary" id="btn-resume-pickup" type="button" hidden title="Pick up your last saved archive &amp; exact card without re-hovering">▶ Pickup Saved</button>
+        <input
+          type="text"
+          id="stage-subdir-input"
+          class="tactile-input compact-input"
+          style="max-width:170px"
+          placeholder="Subdir (optional)..."
+          aria-label="Optional relative subdirectory inside target archive to stage"
+        />
+        <button class="tactile-pill pill-primary" id="btn-stage-whole-dir" type="button">⚡ Stage Whole Open Dir</button>
+        <label class="tactile-chip" style="cursor:pointer;display:inline-flex;align-items:center;gap:6px">
+          <input type="checkbox" id="chk-prune-empty" />
+          <span>Prune empty dirs on finalize</span>
+        </label>
+      </div>
+    </section>
+
+    <!-- Live Metrics Ribbon (Optical Atlas 5-Layer Glass + Shared Round Seal) -->
+    <section class="metrics-grid" aria-label="Archive Topology Telemetry">
+      <article class="glass-card metric-card metric-triage">
+        <span class="metric-label seal-lockup"><span class="atlas-seal metric-seal" aria-hidden="true"></span>Staged Open-Dir Queue</span>
+        <strong class="metric-value" id="stat-triage">0</strong>
+        <span class="metric-foot" id="stat-quarantine">0 quarantined · 0 deferred</span>
+      </article>
+      <article class="glass-card metric-card metric-u">
+        <span class="metric-label seal-lockup"><span class="atlas-seal metric-seal" aria-hidden="true"></span>Partition U · Hubs &amp; Manifest</span>
+        <strong class="metric-value" id="stat-u">0</strong>
+        <span class="metric-foot" id="stat-manifest">03_Entities/Archive Manifest.md</span>
+      </article>
+      <article class="glass-card metric-card metric-v">
+        <span class="metric-label seal-lockup"><span class="atlas-seal metric-seal" aria-hidden="true"></span>Partition V · Source Stubs</span>
+        <strong class="metric-value" id="stat-v">0</strong>
+        <span class="metric-foot" id="stat-daily">03_Sources/ · Live Daily ready</span>
+      </article>
+      <article class="glass-card metric-card metric-blobs">
+        <span class="metric-label seal-lockup"><span class="atlas-seal metric-seal" aria-hidden="true"></span>Organized Files (02_Files/)</span>
+        <strong class="metric-value" id="stat-blobs">0 B</strong>
+        <span class="metric-foot" id="stat-edges">0 bipartite edges</span>
+      </article>
+    </section>
+
+    <!-- Optical Atlas Segmented Mode Navigation -->
+    <nav class="control-bar" aria-label="Workspace Views">
+      <div class="pill-tabs segmented" id="media-tabs" role="tablist">
+        <button class="tactile-pill tab-pill is-active" data-filter="triage" role="tab">
+          ⚡ Triage Deck (<span id="tab-triage-count">0</span>)
+        </button>
+        <button class="tactile-pill tab-pill" data-filter="atlas" role="tab">
+          ◎ 3D Optical Globe
+        </button>
+        <button class="tactile-pill tab-pill" data-filter="all" role="tab">All Organized</button>
+        <button class="tactile-pill tab-pill" data-filter="pdf" role="tab">PDFs</button>
+        <button class="tactile-pill tab-pill" data-filter="photo" role="tab">Photos</button>
+        <button class="tactile-pill tab-pill" data-filter="html" role="tab">HTML</button>
+        <button class="tactile-pill tab-pill" data-filter="document" role="tab">Docs &amp; Code</button>
+        <button class="tactile-pill tab-pill" data-filter="entities" role="tab">Entities &amp; Manifest (U)</button>
+        <button class="tactile-pill tab-pill" data-filter="guide" role="tab">Guide, Contracts &amp; Optical Atlas</button>
+      </div>
+
+      <div class="search-wrap" id="search-wrap" hidden>
+        <input
+          type="search"
+          id="catalog-search"
+          class="tactile-input search-capsule"
+          placeholder="Filter by title, organized folder, SHA-256, tag, or entity..."
+          aria-label="Search organized files"
+        />
+      </div>
+    </nav>
+
+    <div class="ingest-toast" id="ingest-toast" role="status" aria-live="polite"></div>
+
+    <!-- PASSIVE SWIPE-TO-SORT TRIAGE DECK (Folder Routing + Flat Obsidian Markup Generator) -->
+    <section id="triage-view" class="triage-stage">
+      <!-- Sensitive Quarantine Uncompressed Folder Move Export Bar (NO ZIP) + Restore Deferred -->
+      <div class="glass-panel stage-dropbar" id="quarantine-export-bar">
+        <div class="stage-drop-info">
+          <span class="tactile-badge badge-crimson" id="quarantine-count-badge">QUARANTINED SENSITIVE: 0</span>
+          <p class="drop-desc">
+            Sensitive files swiped Left move to <code>_quarantine/</code> (excluded from Obsidian, 3D Graph, &amp; future RAG). Move them <strong>uncompressed (no zip)</strong> to any external private folder before detaching.
+          </p>
+        </div>
+        <div class="stage-drop-actions" style="flex:1;min-width:320px;justify-content:flex-end;flex-wrap:wrap">
+          <button class="tactile-pill tab-pill" id="btn-restore-deferred" type="button">↺ Restore Deferred</button>
+          <input
+            type="text"
+            id="quarantine-dest-input"
+            class="tactile-input compact-input"
+            placeholder="Destination folder (e.g. ~/PrivateQuarantine)..."
+            aria-label="Destination folder for moving quarantined sensitive files"
+          />
+          <button class="tactile-pill tab-pill action-quarantine" id="btn-export-quarantine" type="button">
+            ⇢ Move Quarantine (No Zip)
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Split: Left = Swipe Card Stack | Right = Full-Spectrum Radio Folder Router & Live Flat Markup -->
+      <div class="triage-workspace" id="triage-workspace">
+        <!-- Left Column: Timed 4-Way Rotating Triage Carousel (Touch-First Unified Pointer Events) -->
+        <div class="swipe-column">
+          <!-- Carousel FSM Telemetry + Countdown Timer Strip -->
+          <div class="glass-panel carousel-telemetry" id="carousel-telemetry">
+            <div class="carousel-telemetry-row">
+              <span class="tactile-badge badge-cyan" id="carousel-fsm-badge">INGEST_PREFETCH</span>
+              <span class="meta-chip" id="carousel-timer-readout">4.0s</span>
+              <span class="meta-chip" id="carousel-latency-chip">Latency: —</span>
+              <button class="tactile-chip" id="btn-toggle-autorotate" type="button" title="Toggle 4s auto-rotate countdown">⏱ Auto 4s: ON</button>
+              <button class="tactile-chip" id="btn-release-holding" type="button" hidden title="Release items routed to Holding Queue after 2 defers">
+                ⏸ Holding: <span id="holding-count">0</span> (Release)
+              </button>
+            </div>
+            <div class="carousel-timer-track" aria-label="Auto-rotate countdown">
+              <div class="carousel-timer-fill" id="carousel-timer-fill" style="width:100%"></div>
+            </div>
+          </div>
+
+          <!-- 4-Way Compass Wrapper around Center Card + N+2 Prefetch Stack -->
+          <div class="carousel-compass" id="carousel-compass">
+            <!-- UP HUD Badge (Promote / SoT) -->
+            <button class="compass-hud compass-up tone-cyan" id="hud-up" data-dir="UP" type="button">
+              <span class="compass-arrow">↑ UP</span>
+              <strong class="compass-label" id="hud-up-label">Promote → SoT</strong>
+            </button>
+
+            <!-- LEFT HUD Badge (Defer / Snooze) -->
+            <button class="compass-hud compass-left tone-amber" id="hud-left" data-dir="LEFT" type="button">
+              <span class="compass-arrow">← LEFT</span>
+              <strong class="compass-label" id="hud-left-label">Defer / Snooze</strong>
+            </button>
+
+            <!-- Center Stage: Off-Stage N+2 Prefetch Stack + Active Center Card (touch-action: none) -->
+            <div class="swipe-arena compass-center" id="swipe-arena">
+              <div class="prefetch-stack" id="prefetch-stack" aria-hidden="true"></div>
+
+              <div class="glass-panel empty-state" id="triage-empty">
+                <h3>Triage Carousel Clear</h3>
+                <p id="triage-empty-desc">Hover over any archive directory above and click <strong>⚡ Stage Whole Open Dir</strong> to load files into the 4-way rotating carousel.</p>
+              </div>
+
+              <article class="glass-panel swipe-card" id="swipe-card" hidden>
+                <div class="swipe-stamp stamp-approve" id="stamp-right">→ COMMIT</div>
+                <div class="swipe-stamp stamp-quarantine" id="stamp-left">← DEFER / SNOOZE</div>
+                <div class="swipe-stamp stamp-defer" id="stamp-up">↑ PROMOTE SoT</div>
+                <div class="swipe-stamp stamp-trash" id="stamp-down">↓ DROP → _trash/</div>
+
+                <div class="swipe-card-head">
+                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                    <span class="atlas-seal card-seal" aria-hidden="true"></span>
+                    <span class="tactile-badge badge-cyan" id="card-media-badge">FILE</span>
+                    <span class="tactile-badge badge-purple" id="card-lock-badge" hidden>🔒 INSPECT LOCKED</span>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:6px">
+                    <button class="tactile-chip" id="btn-card-quicklook" type="button" title="Toggle Inspect Lock / Expand (Tap or Space)">🔍 Inspect</button>
+                    <span class="meta-chip" id="card-counter">1 / 1</span>
+                  </div>
+                </div>
+
+                <div class="card-identity-strip" id="card-identity-strip"></div>
+
+                <div class="sensitive-alert" id="card-sensitive-alert" hidden></div>
+
+                <div class="swipe-preview" id="card-preview"></div>
+
+                <div class="swipe-meta">
+                  <h2 class="swipe-title" id="card-title">Filename</h2>
+                  <p class="card-excerpt" id="card-excerpt"></p>
+                  <div class="chip-row" id="card-chips"></div>
+                </div>
+              </article>
+            </div>
+
+            <!-- RIGHT HUD Badge (Commit / Primary) -->
+            <button class="compass-hud compass-right tone-mint" id="hud-right" data-dir="RIGHT" type="button">
+              <span class="compass-arrow">RIGHT →</span>
+              <strong class="compass-label" id="hud-right-label">Commit / Organize</strong>
+            </button>
+
+            <!-- DOWN HUD Badge (Drop / _trash/) -->
+            <button class="compass-hud compass-down tone-crimson" id="hud-down" data-dir="DOWN" type="button">
+              <span class="compass-arrow">↓ DOWN</span>
+              <strong class="compass-label" id="hud-down-label">Drop → _trash/</strong>
+            </button>
+          </div>
+
+          <!-- Secondary Touch-Friendly Action Strip (Quarantine PII + Full Undo + Quick Look) -->
+          <div class="swipe-actions">
+            <button class="tactile-pill action-quarantine" id="btn-direct-quarantine" type="button" title="Isolate directly to _quarantine/ with redacted receipt">
+              ✕ Quarantine PII
+            </button>
+            <button class="tactile-circle" id="btn-swipe-undo" type="button" title="Undo Last Action (Z)" disabled>
+              ↺
+            </button>
+            <button class="tactile-pill tab-pill" id="btn-open-modal-ql" type="button" title="Open Fullscreen Quick Look Inspector">
+              ⤢ Full Modal
+            </button>
+          </div>
+          <p class="hotkey-hint">Touch: <strong>Tap</strong> toggle Inspect Lock · <strong>Hold</strong> temporary Inspect · <strong>4-Way Drag</strong> (&gt;80px or flick) · Keys: <code>↑/↓/←/→</code> · <code>Space</code> Lock · <code>S</code> Save · <code>Z</code> Undo</p>
+        </div>
+
+        <!-- Right Column: Full-Spectrum Radio Decision Matrix & Live Flat Obsidian Markup Generator -->
+        <aside class="glass-panel decision-panel" id="decision-panel">
+          <div class="decision-header">
+            <div>
+              <span class="tactile-badge badge-purple">POST-SWIPE FOLDER ROUTER &amp; FLAT OBSIDIAN PROPERTIES</span>
+              <h2 class="decision-title">Radio Metadata &amp; Live Markup Generator</h2>
+            </div>
+            <div class="preset-row" id="preset-row">
+              <button class="tactile-chip preset-btn" data-preset="safe_research" type="button">Safe Research</button>
+              <button class="tactile-chip preset-btn" data-preset="sensitive_quarantine" type="button">PII Quarantine</button>
+              <button class="tactile-chip preset-btn" data-preset="private_local_only" type="button">Private Local</button>
+              <button class="tactile-chip preset-btn" data-preset="daily_anchor" type="button">Live Daily</button>
+            </div>
+          </div>
+
+          <!-- 6 Full-Spectrum Radio Groups injected by JS -->
+          <div class="radio-spectrum" id="radio-spectrum"></div>
+
+          <!-- Optional Partition U Entities & Reviewer Notes -->
+          <div class="decision-inputs">
+            <input type="text" id="triage-entities" class="tactile-input compact-input" placeholder="Extra Partition U entities to tether (comma-separated)..." />
+            <input type="text" id="triage-notes" class="tactile-input compact-input" placeholder="Reviewer notes / redaction reason..." />
+          </div>
+
+          <!-- Live Destination Folder + Obsidian Flat YAML Preview -->
+          <div class="markup-preview-box">
+            <div class="markup-preview-bar" style="flex-wrap:wrap;gap:6px">
+              <div style="display:flex;flex-direction:column;gap:4px">
+                <span class="meta-chip" id="markup-folder-path">File Folder: 02_Files/...</span>
+                <span class="meta-chip" id="markup-target-path">Stub Note: 03_Sources/...</span>
+              </div>
+              <div class="markup-btns">
+                <button class="tactile-chip" id="btn-copy-markup" type="button">Copy .md</button>
+                <button class="tactile-chip" id="btn-download-markup" type="button">Download .md</button>
+              </div>
+            </div>
+            <pre class="markup-code" id="markup-preview-code">Hover over an archive and stage the open directory to preview flat Obsidian YAML + target folders...</pre>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Embedded Live 3D Optical Atlas Stage (Interleaved Full Optical Atlas Experience) -->
+    <section id="atlas-stage-view" class="atlas-stage-section" hidden aria-label="Embedded 3D Optical Atlas Workspace">
+      <div class="glass-panel atlas-stage-toolbar">
+        <div class="seal-lockup">
+          <span class="atlas-seal" aria-hidden="true"></span>
+          <div>
+            <strong class="atlas-stage-heading" id="atlas-stage-heading">Live 3D Optical Atlas · Interactive Bipartite Sphere</strong>
+            <p class="drop-desc" id="atlas-stage-sub">
+              Showing the live hovered Vanguard archive's Partition U hubs &amp; Partition V sources (or the Optical Atlas reference sphere when unattached). Quarantine &amp; restricted files are always excluded.
+            </p>
+          </div>
+        </div>
+        <div class="stage-drop-actions" style="justify-content:flex-end;flex-wrap:wrap">
+          <button class="tactile-pill tab-pill" id="btn-stage-refresh-atlas" type="button">↻ Refresh 3D Globe</button>
+          <button class="tactile-pill tab-pill" id="btn-stage-toggle-demo" type="button">◈ Reference Demo</button>
+          <button class="tactile-pill tab-pill" id="btn-stage-open-full" type="button">↗ Open Fullscreen</button>
+          <button class="tactile-pill pill-primary" id="btn-stage-export-html" type="button">↓ Download Standalone .html</button>
+        </div>
+      </div>
+      <div class="atlas-stage-shell">
+        <iframe
+          id="atlas-live-frame"
+          class="atlas-live-frame"
+          title="Optical Atlas Interactive 3D Globe"
+          loading="lazy"
+        ></iframe>
+      </div>
+    </section>
+
+    <!-- Organized Archive Presentation Grid (shown on non-triage tabs; zero live upload dock) -->
+    <section id="catalog-view" hidden>
+      <div class="glass-panel drop-dock" id="archive-ready-bar">
+        <div class="drop-dock-left">
+          <div class="drop-icon" aria-hidden="true">◈</div>
+          <div>
+            <h2 class="drop-title">Standalone Obsidian 3D Bipartite Archive Ready</h2>
+            <p class="drop-desc">
+              Every approved file is organized into <code>02_Files/&lt;Domain&gt;/&lt;MediaClass&gt;/</code> with a flat-property Partition V stub in <code>03_Sources/</code>, indexed in <code>03_Entities/Archive Manifest.md</code> &amp; <code>00_Archive_Index.base</code>, and linked to today's Live Daily.
+            </p>
+          </div>
+        </div>
+        <div class="drop-controls">
+          <a class="tactile-pill tab-pill" id="link-open-manifest" href="#">Open Archive Manifest ↗</a>
+          <a class="tactile-pill pill-primary" id="link-open-daily" href="#">Open Today's Live Daily ↗</a>
+        </div>
+      </div>
+
+      <main class="catalog-grid" id="catalog-grid" aria-live="polite"></main>
+    </section>
+  </div>
+
+  <!-- Optical Atlas Bouncy Ribbon Pop-Out (Source-Anchored + Live SVG Tether) -->
+  <aside class="glass-panel atlas-ribbon-pop" id="atlas-ribbon-pop" role="dialog" aria-label="Optical Atlas Export Ribbon" hidden>
+    <div class="atlas-ribbon-head">
+      <div style="display:flex;align-items:center;gap:10px">
+        <span class="atlas-seal card-seal" aria-hidden="true"></span>
+        <div>
+          <strong class="atlas-ribbon-title">Optical Atlas · Zero-Network Compiler</strong>
+          <p class="atlas-ribbon-sub">Compile hovered archive into a standalone 3D globe &amp; Tactile Glass HTML artifact (quarantine excluded)</p>
+        </div>
+      </div>
+      <button class="tactile-circle" id="btn-atlas-close" type="button" aria-label="Close Optical Atlas ribbon">✕</button>
+    </div>
+    <div class="atlas-ribbon-controls">
+      <label class="atlas-field">
+        <span>Theme</span>
+        <select id="atlas-theme-select" class="tactile-input compact-input">
+          <option value="aurora" selected>Aurora (Cyan-Violet)</option>
+          <option value="abyss">Abyss</option>
+          <option value="arctic">Arctic</option>
+          <option value="ocean">Ocean</option>
+          <option value="violet">Violet</option>
+        </select>
+      </label>
+      <label class="atlas-field">
+        <span>Default View</span>
+        <select id="atlas-view-select" class="tactile-input compact-input">
+          <option value="atlas" selected>3D Optical Globe</option>
+          <option value="catalog">Field Cards Index</option>
+        </select>
+      </label>
+      <label class="tactile-chip" style="cursor:pointer;display:inline-flex;align-items:center;gap:6px">
+        <input type="checkbox" id="atlas-include-staged" />
+        <span>Include non-sensitive staged items</span>
+      </label>
+    </div>
+    <div class="atlas-ribbon-actions">
+      <button class="tactile-pill pill-primary atlas-action-pill" style="--i:0" id="btn-atlas-preview" type="button">◎ Preview 3D Atlas ↗</button>
+      <button class="tactile-pill tab-pill atlas-action-pill" style="--i:1" id="btn-atlas-download" type="button">↓ Download Standalone .html</button>
+      <button class="tactile-pill tab-pill atlas-action-pill" style="--i:2" id="btn-atlas-save" type="button">◈ Save into Archive (_catalog/exports/)</button>
+    </div>
+  </aside>
+
+  <!-- Crystal-Glass File Inspector Modal -->
+  <div class="inspector-backdrop" id="inspector-backdrop" hidden>
+    <aside class="glass-panel inspector-modal" role="dialog" aria-modal="true" aria-labelledby="inspector-title">
+      <header class="inspector-header">
+        <div>
+          <span class="tactile-badge badge-cyan" id="inspector-kind">FILE</span>
+          <h2 id="inspector-title">Inspector</h2>
+        </div>
+        <button class="tactile-circle" id="inspector-close" aria-label="Close inspector">✕</button>
+      </header>
+      <div class="inspector-body" id="inspector-body"></div>
+    </aside>
+  </div>
+
+  <script src="/static/carousel.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

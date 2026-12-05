@@ -1,0 +1,28 @@
+{
+  "filters": {
+    "doShowOrphans": true,
+    "doShowAttachments": false
+  },
+  "groups": {
+    "groups": [
+      {
+        "query": "03_Entities",
+        "color": "#FF5CE6"
+      },
+      {
+        "query": "03_Sources",
+        "color": "#3DFAFF"
+      },
+      {
+        "query": "01_Daily",
+        "color": "#FFD46D"
+      }
+    ]
+  },
+  "display": {
+    "nodeSize": 5,
+    "linkThickness": 3,
+    "particleSize": 6,
+    "particleCount": 4
+  }
+}

@@ -1,0 +1,140 @@
+/*
+ * Vanguard Sovereign × Tactile Glass UI (kit.uixninja.com) — Crystal-Transparent Obsidian Snippet
+ * Ultra-clear optical glass surfaces, specular top bevel highlights, chromatic dispersion edges.
+ */
+
+.theme-dark {
+  --background-primary: #080a1b;
+  --background-primary-alt: #0e1126;
+  --background-secondary: #0a0d20;
+  --background-secondary-alt: #15112d;
+  --background-modifier-border: rgba(205, 244, 255, 0.24);
+  --background-modifier-border-hover: rgba(61, 250, 255, 0.52);
+  --background-modifier-border-focus: #3dfaff;
+  --background-modifier-hover: rgba(255, 255, 255, 0.06);
+  --background-modifier-active-hover: rgba(61, 250, 255, 0.12);
+
+  --text-normal: #f7f4ff;
+  --text-muted: #cbbfe6;
+  --text-faint: #aaa5c8;
+  --text-accent: #5ffbf1;
+  --text-accent-hover: #ff5ce6;
+
+  --interactive-accent: #9d5cff;
+  --interactive-accent-hover: #c084fc;
+  --caret-color: #ff5ce6;
+  --text-selection: rgba(61, 250, 255, 0.22);
+
+  --h1-color: #ffffff;
+  --h2-color: #5ffbf1;
+  --h3-color: #d294ff;
+  --h4-color: #ff8ef0;
+
+  --radius-s: 10px;
+  --radius-m: 18px;
+  --radius-l: 24px;
+}
+
+/* Luminous Caustic Backdrop Behind Transparent Glass Panes */
+.theme-dark .workspace-leaf-content {
+  background:
+    radial-gradient(circle at 82% 14%, rgba(61, 250, 255, 0.14), transparent 40%),
+    radial-gradient(circle at 16% 82%, rgba(157, 92, 255, 0.19), transparent 42%),
+    radial-gradient(circle at 52% 48%, rgba(61, 250, 255, 0.1), transparent 55%),
+    #080a1b;
+}
+
+/* Crystal-Clear Refractive Sidebars & Ribbon */
+.theme-dark .workspace-ribbon,
+.theme-dark .workspace-split.mod-left-split,
+.theme-dark .workspace-split.mod-right-split {
+  background: linear-gradient(155deg, rgba(205, 244, 255, 0.15), rgba(157, 92, 255, 0.08));
+  backdrop-filter: blur(22px) saturate(165%) brightness(1.07);
+  border-color: rgba(205, 244, 255, 0.3);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+/* Crystal Tactile Glass Active Tab Pill */
+.theme-dark .workspace-tab-header.is-active {
+  background: linear-gradient(180deg, rgba(205, 244, 255, 0.24), rgba(157, 92, 255, 0.1));
+  backdrop-filter: blur(14px) saturate(190%);
+  border: 1px solid rgba(205, 244, 255, 0.44);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.52),
+    -1.5px 0 12px rgba(61, 250, 255, 0.2),
+    1.5px 0 12px rgba(255, 92, 230, 0.2);
+  border-radius: 14px 14px 0 0;
+}
+
+/* Crystal Refractive Frontmatter Properties Card */
+.theme-dark .metadata-container {
+  background: linear-gradient(145deg, rgba(205, 244, 255, 0.18), rgba(157, 92, 255, 0.08));
+  backdrop-filter: blur(22px) saturate(165%) brightness(1.05);
+  border: 1px solid rgba(205, 244, 255, 0.32);
+  border-radius: 20px;
+  padding: 16px;
+  box-shadow:
+    0 14px 36px rgba(2, 0, 8, 0.5),
+    -1.5px 0 12px rgba(61, 250, 255, 0.14),
+    1.5px 0 12px rgba(255, 92, 230, 0.14),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.35);
+}
+
+/* Transparent Glass Partition Pill Tags */
+.theme-dark a.tag[href="#partition/U"],
+.theme-dark .cm-hashtag[data-tag="partition/U"] {
+  background: linear-gradient(180deg, rgba(220, 38, 38, 0.24), rgba(220, 38, 38, 0.08));
+  border: 1px solid rgba(252, 165, 165, 0.5);
+  color: #fecaca;
+  border-radius: 9999px;
+  padding: 2px 10px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36), 0 0 14px rgba(220, 38, 38, 0.22);
+}
+
+.theme-dark a.tag[href="#partition/V"],
+.theme-dark .cm-hashtag[data-tag="partition/V"] {
+  background: linear-gradient(180deg, rgba(61, 250, 255, 0.18), rgba(61, 250, 255, 0.05));
+  border: 1px solid rgba(95, 251, 241, 0.52);
+  color: #5ffbf1;
+  border-radius: 9999px;
+  padding: 2px 10px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 0 14px rgba(61, 250, 255, 0.22);
+}
+
+.theme-dark a.tag[href="#source/daily"] {
+  background: linear-gradient(180deg, rgba(217, 119, 6, 0.24), rgba(217, 119, 6, 0.08));
+  border: 1px solid rgba(252, 211, 77, 0.55);
+  color: #fde68a;
+  border-radius: 9999px;
+  padding: 2px 10px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36);
+}
+
+/* File Explorer Partition Indicators */
+.theme-dark .nav-folder-title[data-path="03_Entities"] { color: #f87171; font-weight: 600; }
+.theme-dark .nav-folder-title[data-path="03_Sources"] { color: #5ffbf1; font-weight: 600; }
+.theme-dark .nav-folder-title[data-path="01_Daily"] { color: #fbbf24; font-weight: 600; }
+.theme-dark .nav-folder-title[data-path="00_Inbox"] { color: #ff5ce6; font-weight: 600; }
+
+/* Crystal Glass Callouts */
+.theme-dark .callout {
+  background: linear-gradient(145deg, rgba(205, 244, 255, 0.15), rgba(157, 92, 255, 0.08));
+  backdrop-filter: blur(20px) saturate(165%);
+  border: 1px solid rgba(205, 244, 255, 0.3);
+  border-radius: 18px;
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.38);
+}
+
+.theme-dark pre,
+.theme-dark .HyperMD-codeblock {
+  background-color: rgba(8, 4, 18, 0.62) !important;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.theme-dark .status-bar {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015));
+  backdrop-filter: blur(16px) saturate(180%);
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  color: #cbbfe6;
+}

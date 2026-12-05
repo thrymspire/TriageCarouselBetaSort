@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Portable Vanguard Full-Cycle Launcher
+# Runs cleanly from any working directory using the local uv environment.
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+if command -v uv >/dev/null 2>&1; then
+  exec uv run --project "$SCRIPT_DIR" vanguard "$@"
+elif [[ -x "$SCRIPT_DIR/.venv/bin/vanguard" ]]; then
+  exec "$SCRIPT_DIR/.venv/bin/vanguard" "$@"
+else
+  echo "Error: neither 'uv' nor '$SCRIPT_DIR/.venv/bin/vanguard' found. Install uv or run 'uv sync' in $SCRIPT_DIR." >&2
+  exit 127
+fi

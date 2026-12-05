@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://obsidian-skeleton.local/schemas/dropin.schema.json",
+  "title": "Bipartite Vault Drop-In Record",
+  "description": "Schema for JSON / JSONL records dropped into 00_Inbox/ and materialized into Partition U (03_Entities/) and Partition V (03_Sources/ or 01_Daily/).",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/sourceRecord"
+    },
+    {
+      "$ref": "#/$defs/entityRecord"
+    },
+    {
+      "$ref": "#/$defs/dailyRecord"
+    },
+    {
+      "$ref": "#/$defs/batchBundle"
+    }
+  ],
+  "$defs": {
+    "seaweedfsStub": {
+      "type": "object",
+      "properties": {
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{64}$"
+        },
+        "bucket_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "filer_uri": {
+          "type": "string"
+        },
+        "content_type": {
+          "type": "string"
+        },
+        "size_bytes": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": ["sha256", "bucket_key"],
+      "additionalProperties": true
+    },
+    "entityRecord": {
+      "type": "object",
+      "properties": {
+        "record_type": { "const": "entity" },
+        "id": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "entity_kind": {
+          "type": "string",
+          "enum": ["concept", "decision", "person", "project", "system", "organization"],
+          "default": "concept"
+        },
+        "summary": { "type": "string" },
+        "aliases": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "status": {
+          "type": "string",
+          "default": "active"
+        },
+        "created": { "type": "string" }
+      },
+      "required": ["record_type", "title"],
+      "additionalProperties": true
+    },
+    "sourceRecord": {
+      "type": "object",
+      "properties": {
+        "record_type": { "const": "source" },
+        "id": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "source_kind": {
+          "type": "string",
+          "enum": ["paper", "web_clip", "log", "stub", "decision_record", "mediation"],
+          "default": "stub"
+        },
+        "origin_uri": { "type": "string" },
+        "seaweedfs": { "$ref": "#/$defs/seaweedfsStub" },
+        "atomic_claims": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "entities": {
+          "type": "array",
+          "description": "Target Partition U entity titles or slugs. Missing entities are auto-scaffolded in 03_Entities/.",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "created": { "type": "string" }
+      },
+      "required": ["record_type", "title"],
+      "additionalProperties": true
+    },
+    "dailyRecord": {
+      "type": "object",
+      "properties": {
+        "record_type": { "const": "daily" },
+        "date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "entries": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "entities": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "required": ["record_type", "date"],
+      "additionalProperties": true
+    },
+    "batchBundle": {
+      "type": "object",
+      "properties": {
+        "entities": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/entityRecord" }
+        },
+        "sources": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/sourceRecord" }
+        },
+        "daily": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/dailyRecord" }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

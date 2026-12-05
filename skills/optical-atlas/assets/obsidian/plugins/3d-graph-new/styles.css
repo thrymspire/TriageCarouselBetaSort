@@ -1,0 +1,817 @@
+.graph-3d-view .tree-item.is-collapsed > .tree-item-children {
+  display: none;
+  visibility: hidden;
+}
+
+.graph-3d-view {
+  padding: 0 !important;
+  position: relative;
+  overflow: hidden !important;
+}
+
+.graph-3d-view .graph-controls.is-collapsed > .graph-control-section {
+  display: none;
+  visibility: hidden;
+}
+
+.graph-control-section .tree-item-inner {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.graph-3d-view .graph-control-section.is-collapsed .tree-item-inner::before {
+  content: "▶";
+  margin-right: 0.5em;
+}
+
+.graph-3d-view .graph-control-section:not(.is-collapsed) .tree-item-inner::before {
+  content: "▼";
+  margin-right: 0.5em;
+}
+
+.graph-3d-view .graph-controls:hover > .control-buttons {
+  opacity: 0.5;
+}
+
+.graph-3d-view .graph-controls > .control-buttons:hover {
+  opacity: 1;
+}
+
+.graph-3d-view .graph-controls > .control-buttons {
+  float: right;
+  margin-right: 0;
+  opacity: 0;
+}
+
+.graph-3d-view .hidden {
+  display: none;
+  visibility: hidden;
+}
+
+.graph-3d-view .control-buttons {
+  display: block;
+}
+
+.graph-3d-view .control-buttons > * {
+  display: inline-block;
+  margin: 0;
+}
+
+.graph-3d-view .graph-settings-view > .clickable-icon {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+}
+
+.graph-3d-view .node-label {
+  color: var(--text-normal);
+}
+
+.graph-3d-view .scene-nav-info {
+  display: block;
+  visibility: visible;
+}
+
+.mod-search-input {
+  width: 100%;
+  padding: 0.5em;
+  border: 1px solid var(--border-color);
+  border-radius: 0.25em;
+  background-color: var(--background-color);
+  color: var(--text-normal);
+}
+
+.graph-3d-view .graph-controls:not(.is-close) {
+  max-height: calc(90% - var(--size-4-4));
+}
+
+.workspace-leaf-content:has(.search-result-container.is-loading) .graph-controls {
+  /* border color purple */
+  border-color: var(--color-purple);
+
+  /* create the animation */
+  animation: color-oscillation 2s ease infinite;
+}
+
+@keyframes color-oscillation {
+  0% {
+    border: 1px solid var(--color-purple);
+  }
+  50% {
+    border: 1px solid var(--background-modifier-border);
+  }
+  100% {
+    border: 1px solid var(--color-purple);
+  }
+}
+
+.workspace-leaf-content:has(.search-result-container.is-loading) .search-input-container input {
+  animation: outline-gradient-animation 2s linear infinite;
+}
+
+@keyframes outline-gradient-animation {
+  0% {
+    box-shadow: 0 2px 0 var(--color-purple);
+  }
+  50% {
+    box-shadow: 0 2px 0 var(--background-modifier-border);
+  }
+  100% {
+    box-shadow: 0 2px 0 var(--color-purple);
+  }
+}
+
+/* section: setting tab */
+.graph-3d-setting-tab {
+  > h2 {
+    color: var(--color-purple);
+    font-size: var(--h2-size);
+  }
+
+  > h2 + .setting-item {
+    border-top: 0px;
+  }
+}
+
+/* ==========================================================================
+   Optical Atlas 3D Live Presentation HUD (Zero backdrop-filter over WebGL)
+   ========================================================================== */
+
+@property --oa3d-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes oa3d-orbit-beam {
+  from { --oa3d-angle: 0deg; }
+  to   { --oa3d-angle: 360deg; }
+}
+
+@keyframes oa3d-card-pop {
+  0% {
+    opacity: 0;
+    transform: perspective(900px) translate3d(26px, 14px, 0) scale(0.86) rotateY(-6deg);
+  }
+  58% {
+    opacity: 1;
+    transform: perspective(900px) translate3d(-4px, -2px, 0) scale(1.032) rotateY(1deg);
+  }
+  80% {
+    transform: perspective(900px) translate3d(0, 0, 0) scale(0.992);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes oa3d-ribbon-bounce {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -18px, 0) scaleX(0.68) scaleY(0.76);
+  }
+  44% {
+    opacity: 1;
+    transform: translate3d(0, 7px, 0) scaleX(1.06) scaleY(1.07);
+  }
+  68% {
+    transform: translate3d(0, -3px, 0) scaleX(0.98);
+  }
+  86% {
+    transform: translate3d(0, 1.5px, 0) scaleX(1.012);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes oa3d-pill-pop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -8px, 0) scale(0.72);
+  }
+  60% {
+    opacity: 1;
+    transform: translate3d(0, 2px, 0) scale(1.09);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.oa3d-node-pill {
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  color: #ffffff !important;
+  padding: 2px 8px !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(126, 236, 255, 0.42) !important;
+  background: linear-gradient(120deg, rgba(8, 42, 74, 0.88), rgba(38, 18, 78, 0.9)) !important;
+  box-shadow: 0 2px 10px rgba(2, 8, 28, 0.65) !important;
+  letter-spacing: 0.01em;
+}
+
+.oa3d-hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 8;
+  font-family: var(--font-interface-theme, system-ui, sans-serif);
+}
+
+.oa3d-tether {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.oa3d-tether-line {
+  stroke-width: 2;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 4px rgba(79, 243, 255, 0.85));
+}
+
+.oa3d-tether-halo {
+  stroke-width: 7;
+  opacity: 0.28;
+  filter: blur(2.5px);
+}
+
+.oa3d-seal {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  border-radius: 50%;
+  display: inline-block;
+  background:
+    radial-gradient(circle at 32% 28%, #e4feff 0%, #4ff3ff 26%, #0d2b48 48%, #1c0f3c 68%, transparent 70%),
+    conic-gradient(from -40deg, #ecfeff, #22d3ee 25%, #1c6d9e 44%, #a478ff 75%, #d6beff 88%, #ecfeff);
+  box-shadow: inset 0 0 0 2px rgba(9, 26, 50, 0.72), 0 0 10px rgba(79, 243, 255, 0.56);
+}
+
+/* Top-Left Stage Badge & Cockpit Telemetry */
+.oa3d-topbar {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: calc(100% - 76px);
+  pointer-events: none;
+}
+
+.oa3d-brand-chip {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(110, 236, 255, 0.5);
+  background: linear-gradient(108deg, rgba(9, 48, 82, 0.94), rgba(44, 20, 86, 0.94));
+  box-shadow: inset 0 1px 0 rgba(235, 252, 255, 0.36), 0 8px 24px rgba(2, 8, 28, 0.62);
+}
+
+.oa3d-brand-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #ffffff;
+}
+
+.oa3d-mode-tag {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 2px 7px;
+  border-radius: 999px;
+  color: #7ef7ff;
+  border: 1px solid rgba(79, 243, 255, 0.45);
+  background: rgba(8, 30, 58, 0.85);
+}
+
+.oa3d-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.oa3d-metric {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(146, 226, 255, 0.34);
+  background: linear-gradient(120deg, rgba(10, 38, 68, 0.88), rgba(34, 18, 72, 0.9));
+  color: #e2f7ff;
+  font-size: 11.5px;
+}
+
+.oa3d-metric strong {
+  color: #4ff3ff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12.5px;
+}
+
+.oa3d-metric small {
+  color: #cbe8ff;
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* Bottom-Center Floating Bouncy Action Capsule Ribbon */
+.oa3d-dock-wrap {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  max-width: calc(100% - 24px);
+  pointer-events: auto;
+}
+
+.oa3d-dock {
+  --oa3d-angle: 0deg;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 6px;
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(104deg, rgba(12, 64, 98, 0.96) 0%, rgba(28, 26, 80, 0.96) 50%, rgba(72, 30, 118, 0.96) 100%) padding-box,
+    conic-gradient(
+      from var(--oa3d-angle),
+      rgba(168, 158, 255, 0.32) 0deg,
+      rgba(168, 158, 255, 0.2) 220deg,
+      #c08cff 295deg,
+      #4ff3ff 342deg,
+      #ffffff 355deg,
+      rgba(168, 158, 255, 0.32) 360deg
+    ) border-box;
+  box-shadow:
+    inset 0 1px 0 rgba(235, 252, 255, 0.38),
+    0 0 26px rgba(96, 68, 214, 0.42),
+    0 10px 28px rgba(1, 6, 22, 0.72);
+  animation: oa3d-orbit-beam 4.2s linear infinite;
+  overflow-x: auto;
+  max-width: 100%;
+  scrollbar-width: none;
+}
+
+.oa3d-dock-btn {
+  min-height: 34px !important;
+  padding: 4px 11px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  white-space: nowrap;
+  border-radius: 999px !important;
+  color: #f4fbff !important;
+  background: rgba(10, 24, 54, 0.82) !important;
+  border: 1px solid rgba(186, 232, 255, 0.3) !important;
+  transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.44, 1), border-color 0.16s ease, box-shadow 0.2s ease !important;
+}
+
+.oa3d-dock-btn:hover,
+.oa3d-dock-btn.is-active {
+  color: #ffffff !important;
+  border-color: #4ff3ff !important;
+  background: linear-gradient(120deg, rgba(16, 86, 122, 0.92), rgba(74, 38, 134, 0.92)) !important;
+  box-shadow: 0 0 14px rgba(79, 243, 255, 0.42) !important;
+  transform: translateY(-2px) scale(1.05) !important;
+}
+
+.oa3d-dock-btn:active {
+  transform: scale(0.93) !important;
+}
+
+/* Hover Node Peek Card */
+.oa3d-peek {
+  position: absolute;
+  top: 14px;
+  right: 54px;
+  width: 270px;
+  max-width: calc(100% - 70px);
+  padding: 11px 13px;
+  border-radius: 17px;
+  border: 1.5px solid rgba(110, 236, 255, 0.62);
+  background: linear-gradient(140deg, rgba(12, 50, 84, 0.96), rgba(38, 20, 76, 0.97));
+  box-shadow: inset 0 1px 0 rgba(235, 252, 255, 0.34), 0 0 28px rgba(79, 243, 255, 0.25), 0 12px 30px rgba(1, 6, 22, 0.72);
+  color: #ffffff;
+  pointer-events: none;
+}
+
+.oa3d-peek-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.oa3d-peek strong {
+  font-size: 13.5px;
+  color: #ffffff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.oa3d-peek small {
+  display: block;
+  font-size: 11.5px;
+  color: #d6f4ff;
+}
+
+.oa3d-peek-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.oa3d-peek-tags span {
+  font-size: 10.5px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(130, 236, 255, 0.45);
+  background: rgba(14, 44, 78, 0.85);
+  color: #ffffff;
+}
+
+/* Optics Lab & Route Tracer Popovers */
+.oa3d-popover {
+  --oa3d-angle: 0deg;
+  position: absolute;
+  left: 50%;
+  bottom: 72px;
+  transform: translateX(-50%);
+  width: min(370px, calc(100% - 28px));
+  padding: 14px 16px;
+  border-radius: 20px;
+  border: 1.5px solid transparent;
+  color: #ffffff;
+  pointer-events: auto;
+  background:
+    linear-gradient(148deg, rgba(12, 46, 80, 0.97), rgba(22, 22, 62, 0.98) 56%, rgba(44, 20, 82, 0.98)) padding-box,
+    conic-gradient(
+      from var(--oa3d-angle),
+      rgba(155, 172, 255, 0.28) 0deg,
+      rgba(155, 172, 255, 0.18) 215deg,
+      #c08cff 295deg,
+      #4ff3ff 344deg,
+      #ffffff 355deg,
+      rgba(155, 172, 255, 0.28) 360deg
+    ) border-box;
+  box-shadow: inset 0 1px 0 rgba(235, 252, 255, 0.34), 0 16px 44px rgba(1, 6, 24, 0.82);
+  animation: oa3d-orbit-beam 4.4s linear infinite;
+}
+
+.oa3d-pop-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.oa3d-pop-head strong {
+  font-size: 13.5px;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  flex: 1;
+}
+
+.oa3d-close {
+  width: 28px !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  padding: 0 !important;
+  border-radius: 999px !important;
+  font-size: 16px !important;
+  line-height: 1 !important;
+  color: #ffffff !important;
+  background: rgba(14, 34, 68, 0.88) !important;
+  border: 1px solid rgba(154, 226, 255, 0.4) !important;
+}
+
+.oa3d-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 4px;
+  font-size: 13px;
+  color: #eef9ff;
+  cursor: pointer;
+}
+
+.oa3d-trace-fields {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.oa3d-trace-fields label {
+  display: grid;
+  gap: 4px;
+  font-size: 11.5px;
+  color: #d6f4ff;
+}
+
+.oa3d-input {
+  width: 100%;
+  padding: 7px 10px !important;
+  border-radius: 12px !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(146, 226, 255, 0.42) !important;
+  background: rgba(6, 18, 44, 0.92) !important;
+}
+
+.oa3d-trace-btns {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.oa3d-pill-btn {
+  min-height: 34px !important;
+  padding: 4px 14px !important;
+  font-size: 12.5px !important;
+  border-radius: 999px !important;
+}
+
+.oa3d-pill-btn.oa3d-primary {
+  background: linear-gradient(108deg, #0d6e96, #532c9e) !important;
+  border-color: rgba(146, 244, 255, 0.7) !important;
+}
+
+.oa3d-trace-out {
+  font-size: 12px;
+  color: #e2f7ff;
+}
+
+.oa3d-trace-summary {
+  color: #7ef7ff;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.oa3d-trace-hops {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+.oa3d-hop-sep {
+  color: #4ff3ff;
+  font-weight: 700;
+}
+
+.oa3d-hop-chip,
+.oa3d-link-chip {
+  min-height: 28px !important;
+  padding: 3px 10px !important;
+  font-size: 11.5px !important;
+  border-radius: 999px !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(130, 236, 255, 0.48) !important;
+  background: rgba(14, 48, 82, 0.88) !important;
+}
+
+/* Spotlight Entry Card Pop-Out with Orbiting Cyan-Purple Edge Glow & Full Ribbon Bounce */
+.oa3d-card {
+  --oa3d-angle: 0deg;
+  position: absolute;
+  top: 58px;
+  right: 18px;
+  width: min(390px, calc(100% - 36px));
+  max-height: calc(100% - 140px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 15px;
+  border-radius: 22px;
+  border: 1.5px solid transparent;
+  pointer-events: auto;
+  color: #ffffff;
+  background:
+    radial-gradient(ellipse 80% 50% at 15% 0%, rgba(79, 243, 255, 0.22), transparent 55%) padding-box,
+    linear-gradient(150deg, #0e284c 0%, #151946 56%, #281554 100%) padding-box,
+    conic-gradient(
+      from var(--oa3d-angle),
+      rgba(154, 174, 255, 0.26) 0deg,
+      rgba(154, 174, 255, 0.16) 130deg,
+      rgba(192, 140, 255, 0.78) 162deg,
+      #c08cff 184deg,
+      rgba(154, 174, 255, 0.2) 208deg,
+      rgba(154, 174, 255, 0.16) 270deg,
+      #c08cff 306deg,
+      #63c2ff 330deg,
+      #4ff3ff 347deg,
+      #ffffff 356deg,
+      rgba(154, 174, 255, 0.26) 360deg
+    ) border-box;
+  box-shadow:
+    inset 0 1px 0 rgba(235, 250, 255, 0.32),
+    0 0 70px rgba(102, 36, 200, 0.45),
+    0 22px 64px rgba(0, 4, 20, 0.84);
+  animation: oa3d-orbit-beam 4.8s linear infinite;
+}
+
+.oa3d-card[data-bounce="in"] {
+  animation:
+    oa3d-card-pop 0.44s cubic-bezier(0.2, 0.88, 0.28, 1) both,
+    oa3d-orbit-beam 4.8s linear infinite;
+}
+
+.oa3d-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.oa3d-card-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #7ef7ff;
+}
+
+.oa3d-card-hero {
+  padding: 14px 15px 28px;
+  border-radius: 17px;
+  border: 1px solid rgba(146, 226, 255, 0.42);
+  background: linear-gradient(128deg, rgba(16, 86, 118, 0.56), rgba(66, 30, 120, 0.64) 76%), #131c42;
+  box-shadow: inset 0 1px 0 rgba(240, 252, 255, 0.3);
+}
+
+.oa3d-card-hero h3 {
+  margin: 0 0 4px !important;
+  font-size: 18px !important;
+  line-height: 1.2 !important;
+  color: #ffffff !important;
+}
+
+.oa3d-card-meta {
+  margin: 0 !important;
+  font-size: 11.5px;
+  color: #d6f4ff;
+  word-break: break-word;
+}
+
+.oa3d-card-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.oa3d-badge {
+  font-size: 10.5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(140, 240, 255, 0.52);
+  background: rgba(12, 42, 74, 0.84);
+  color: #ffffff;
+}
+
+.oa3d-card-ribbon-stage {
+  position: relative;
+  z-index: 3;
+  margin: -18px 6px 12px;
+}
+
+.oa3d-card-ribbon {
+  --oa3d-angle: 0deg;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 5px;
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+  overflow-x: auto;
+  scrollbar-width: none;
+  background:
+    linear-gradient(104deg, rgba(14, 68, 104, 0.97) 0%, rgba(28, 26, 80, 0.97) 48%, rgba(76, 32, 122, 0.97) 100%) padding-box,
+    conic-gradient(
+      from var(--oa3d-angle),
+      rgba(168, 158, 255, 0.34) 0deg,
+      rgba(168, 158, 255, 0.22) 220deg,
+      #c08cff 295deg,
+      #4ff3ff 342deg,
+      #ffffff 355deg,
+      rgba(168, 158, 255, 0.34) 360deg
+    ) border-box;
+  box-shadow: inset 0 1px 0 rgba(235, 252, 255, 0.4), 0 8px 22px rgba(1, 6, 22, 0.68);
+  animation: oa3d-orbit-beam 3.8s linear infinite;
+}
+
+.oa3d-card[data-bounce="in"] .oa3d-card-ribbon {
+  transform-origin: 18% top;
+  animation:
+    oa3d-ribbon-bounce 0.62s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both,
+    oa3d-orbit-beam 3.8s linear infinite;
+}
+
+.oa3d-ribbon-btn {
+  flex: 0 0 auto;
+  min-height: 32px !important;
+  padding: 4px 10px !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  border-radius: 999px !important;
+  color: #ffffff !important;
+  background: rgba(10, 24, 54, 0.84) !important;
+  border: 1px solid rgba(186, 232, 255, 0.34) !important;
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.44, 1), border-color 0.16s ease, box-shadow 0.2s ease !important;
+}
+
+.oa3d-card[data-bounce="in"] .oa3d-ribbon-btn {
+  animation: oa3d-pill-pop 0.44s cubic-bezier(0.22, 1.38, 0.36, 1) calc(var(--i, 0) * 40ms + 120ms) both;
+}
+
+.oa3d-ribbon-btn:hover {
+  border-color: #4ff3ff !important;
+  box-shadow: 0 0 12px rgba(79, 243, 255, 0.42) !important;
+  transform: translateY(-1.5px) scale(1.06) !important;
+}
+
+.oa3d-card-summary {
+  margin: 0 0 12px !important;
+  font-size: 13px;
+  line-height: 1.52;
+  color: #f4fbff;
+}
+
+.oa3d-card-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 6px;
+  margin: 0 0 12px;
+}
+
+.oa3d-card-fields:empty {
+  display: none;
+}
+
+.oa3d-field {
+  padding: 7px 9px;
+  border-radius: 12px;
+  border: 1px solid rgba(146, 226, 255, 0.28);
+  background: rgba(10, 26, 56, 0.82);
+}
+
+.oa3d-field dt {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #7ef7ff;
+  margin-bottom: 2px;
+}
+
+.oa3d-field dd {
+  margin: 0;
+  font-size: 12px;
+  color: #ffffff;
+}
+
+.oa3d-subhead {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #7ef7ff;
+  margin-bottom: 6px;
+}
+
+.oa3d-card-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oa3d-dock,
+  .oa3d-popover,
+  .oa3d-card,
+  .oa3d-card-ribbon,
+  .oa3d-ribbon-btn {
+    animation: none !important;
+    transition: none !important;
+  }
+}

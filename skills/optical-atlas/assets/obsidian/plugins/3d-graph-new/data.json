@@ -1,0 +1,188 @@
+{
+  "savedSettings": [
+    {
+      "title": "Optical Atlas Bipartite Sphere (Radial In)",
+      "id": "optical-atlas-bipartite-radialin",
+      "type": "global",
+      "setting": {
+        "filter": {
+          "searchQuery": "path:Vault -path:Vault/Media/Photos -path:Vault/Media/Video -path:Vault/Media/Screenshots",
+          "showOrphans": false,
+          "showAttachments": false
+        },
+        "groups": [
+          { "query": "path:Vault/Vanguard", "color": "#C084FC" },
+          { "query": "path:Vault/Notes", "color": "#A478FF" },
+          { "query": "path:Vault/Research", "color": "#22D3EE" },
+          { "query": "path:Vault/Academic", "color": "#7EE6FF" },
+          { "query": "path:Vault/Media/Documents", "color": "#38BDF8" },
+          { "query": "path:Vault/Daily", "color": "#818CF8" },
+          { "query": "path:Vault/Personal", "color": "#F05AC8" }
+        ],
+        "display": {
+          "nodeSize": 5,
+          "linkThickness": 1.6,
+          "linkDistance": 120,
+          "nodeRepulsion": 1350,
+          "distanceFromFocal": 310,
+          "nodeHoverColor": "#7EF7FF",
+          "nodeHoverNeighbourColor": "#C4A3FF",
+          "linkHoverColor": "#22D3EE",
+          "showExtension": false,
+          "showFullPath": false,
+          "showCenterCoordinates": false,
+          "showLinkArrow": true,
+          "dontMoveWhenDrag": false,
+          "dagOrientation": "radialin"
+        }
+      }
+    },
+    {
+      "title": "Optical Atlas Bipartite Hub (Radial Out)",
+      "id": "optical-atlas-bipartite-radialout",
+      "type": "global",
+      "setting": {
+        "filter": {
+          "searchQuery": "path:Vault -path:Vault/Media/Photos -path:Vault/Media/Video -path:Vault/Media/Screenshots",
+          "showOrphans": false,
+          "showAttachments": false
+        },
+        "groups": [
+          { "query": "path:Vault/Vanguard", "color": "#C084FC" },
+          { "query": "path:Vault/Notes", "color": "#A478FF" },
+          { "query": "path:Vault/Research", "color": "#22D3EE" },
+          { "query": "path:Vault/Academic", "color": "#7EE6FF" },
+          { "query": "path:Vault/Media/Documents", "color": "#38BDF8" },
+          { "query": "path:Vault/Daily", "color": "#818CF8" },
+          { "query": "path:Vault/Personal", "color": "#F05AC8" }
+        ],
+        "display": {
+          "nodeSize": 5,
+          "linkThickness": 1.6,
+          "linkDistance": 120,
+          "nodeRepulsion": 1350,
+          "distanceFromFocal": 310,
+          "nodeHoverColor": "#7EF7FF",
+          "nodeHoverNeighbourColor": "#C4A3FF",
+          "linkHoverColor": "#22D3EE",
+          "showExtension": false,
+          "showFullPath": false,
+          "showCenterCoordinates": false,
+          "showLinkArrow": true,
+          "dontMoveWhenDrag": false,
+          "dagOrientation": "radialout"
+        }
+      }
+    },
+    {
+      "title": "Optical Atlas Cyan-Purple Force Globe",
+      "id": "optical-atlas-free3d",
+      "type": "global",
+      "setting": {
+        "filter": {
+          "searchQuery": "path:Vault -path:Vault/Media/Photos -path:Vault/Media/Video -path:Vault/Media/Screenshots",
+          "showOrphans": false,
+          "showAttachments": false
+        },
+        "groups": [
+          { "query": "path:Vault/Vanguard", "color": "#C084FC" },
+          { "query": "path:Vault/Notes", "color": "#A478FF" },
+          { "query": "path:Vault/Research", "color": "#22D3EE" },
+          { "query": "path:Vault/Academic", "color": "#7EE6FF" },
+          { "query": "path:Vault/Media/Documents", "color": "#38BDF8" },
+          { "query": "path:Vault/Daily", "color": "#818CF8" },
+          { "query": "path:Vault/Personal", "color": "#F05AC8" }
+        ],
+        "display": {
+          "nodeSize": 5,
+          "linkThickness": 1.6,
+          "linkDistance": 120,
+          "nodeRepulsion": 1350,
+          "distanceFromFocal": 310,
+          "nodeHoverColor": "#7EF7FF",
+          "nodeHoverNeighbourColor": "#C4A3FF",
+          "linkHoverColor": "#22D3EE",
+          "showExtension": false,
+          "showFullPath": false,
+          "showCenterCoordinates": false,
+          "showLinkArrow": true,
+          "dontMoveWhenDrag": false,
+          "dagOrientation": "null"
+        }
+      }
+    }
+  ],
+  "temporaryLocalGraphSetting": {
+    "filter": {
+      "searchQuery": "",
+      "showOrphans": false,
+      "showAttachments": false,
+      "depth": 2,
+      "linkType": "both"
+    },
+    "groups": [
+      { "query": "path:Vault/Vanguard", "color": "#C084FC" },
+      { "query": "path:Vault/Notes", "color": "#A478FF" },
+      { "query": "path:Vault/Research", "color": "#22D3EE" },
+      { "query": "path:Vault/Academic", "color": "#7EE6FF" },
+      { "query": "path:Vault/Media/Documents", "color": "#38BDF8" },
+      { "query": "path:Vault/Daily", "color": "#818CF8" },
+      { "query": "path:Vault/Personal", "color": "#F05AC8" }
+    ],
+    "display": {
+      "nodeSize": 5,
+      "linkThickness": 1.6,
+      "linkDistance": 105,
+      "nodeRepulsion": 1300,
+      "distanceFromFocal": 270,
+      "nodeHoverColor": "#7EF7FF",
+      "nodeHoverNeighbourColor": "#C4A3FF",
+      "linkHoverColor": "#22D3EE",
+      "showExtension": false,
+      "showFullPath": false,
+      "showCenterCoordinates": false,
+      "showLinkArrow": true,
+      "dontMoveWhenDrag": false,
+      "dagOrientation": "radialin"
+    }
+  },
+  "temporaryGlobalGraphSetting": {
+    "filter": {
+      "searchQuery": "path:Vault -path:Vault/Media/Photos -path:Vault/Media/Video -path:Vault/Media/Screenshots",
+      "showOrphans": false,
+      "showAttachments": false
+    },
+    "groups": [
+      { "query": "path:Vault/Vanguard", "color": "#C084FC" },
+      { "query": "path:Vault/Notes", "color": "#A478FF" },
+      { "query": "path:Vault/Research", "color": "#22D3EE" },
+      { "query": "path:Vault/Academic", "color": "#7EE6FF" },
+      { "query": "path:Vault/Media/Documents", "color": "#38BDF8" },
+      { "query": "path:Vault/Daily", "color": "#818CF8" },
+      { "query": "path:Vault/Personal", "color": "#F05AC8" }
+    ],
+    "display": {
+      "nodeSize": 5,
+      "linkThickness": 1.6,
+      "linkDistance": 120,
+      "nodeRepulsion": 1350,
+      "distanceFromFocal": 310,
+      "nodeHoverColor": "#7EF7FF",
+      "nodeHoverNeighbourColor": "#C4A3FF",
+      "linkHoverColor": "#22D3EE",
+      "showExtension": false,
+      "showFullPath": false,
+      "showCenterCoordinates": false,
+      "showLinkArrow": true,
+      "dontMoveWhenDrag": false,
+      "dagOrientation": "radialin"
+    }
+  },
+  "pluginSetting": {
+    "maxNodeNumber": 15000,
+    "searchEngine": "default",
+    "rightClickToPan": false,
+    "commandLeftClickNode": "openNodeInNewTab",
+    "commandRightClickNode": "focusNode"
+  }
+}

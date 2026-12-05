@@ -1,0 +1,24 @@
+{
+  "filters": {
+    "doShowOrphans": false,
+    "doShowAttachments": false
+  },
+  "groups": {
+    "groups": [
+      { "query": "Vault/Vanguard", "color": "#C084FC" },
+      { "query": "Vault/Notes", "color": "#A478FF" },
+      { "query": "Vault/Research", "color": "#22D3EE" },
+      { "query": "Vault/Academic", "color": "#7EE6FF" },
+      { "query": "Vault/Media", "color": "#38BDF8" },
+      { "query": "Vault/Daily", "color": "#818CF8" },
+      { "query": "Vault/Personal", "color": "#F05AC8" },
+      { "query": "Projects", "color": "#67E8F9" }
+    ]
+  },
+  "display": {
+    "nodeSize": 5,
+    "linkThickness": 2,
+    "particleSize": 5,
+    "particleCount": 4
+  }
+}

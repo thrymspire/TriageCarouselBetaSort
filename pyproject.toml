@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "triage-carousel-beta-sort"
+version = "1.0.0"
+description = "TriageCarouselBetaSort — Final Release (Vanguard Passive Archive Manipulator, 4-Way Rotating Triage Carousel HUD, Optical Atlas 06 Main Theme & 3D Globe, and Obsidian 3D Bipartite Pack)."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "PyYAML>=6.0.2",
+    "pypdf>=5.0.0",
+    "Pillow>=11.0.0",
+]
+
+[project.scripts]
+bipartite = "bipartite.cli:main"
+vanguard = "bipartite.vanguard:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["tools/bipartite"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tools"]

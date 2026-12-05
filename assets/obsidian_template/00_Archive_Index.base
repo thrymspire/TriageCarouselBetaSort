@@ -1,0 +1,67 @@
+filters:
+  or:
+    - file.inFolder("03_Sources")
+    - file.inFolder("03_Entities")
+    - file.inFolder("01_Daily")
+views:
+  - type: table
+    name: Organized Sources (Partition V)
+    filters:
+      and:
+        - graph_partition == "V"
+        - source_kind != "daily"
+    order:
+      - file.name
+      - domain
+      - media_class
+      - sensitivity
+      - organized_path
+      - rag_status
+      - size_bytes
+      - created
+  - type: table
+    name: Partition U Hubs
+    filters:
+      and:
+        - graph_partition == "U"
+    order:
+      - file.name
+      - entity_kind
+      - domain
+      - status
+      - updated
+  - type: table
+    name: Future RAG Queue (Eligible Pending)
+    filters:
+      and:
+        - graph_partition == "V"
+        - rag_policy == "rag_eligible"
+        - rag_status == "pending"
+    order:
+      - file.name
+      - domain
+      - media_class
+      - organized_path
+      - sha256
+  - type: table
+    name: Future SeaweedFS Sync Candidates
+    filters:
+      and:
+        - graph_partition == "V"
+        - seaweedfs_sync_allowed == true
+    order:
+      - file.name
+      - media_class
+      - organized_path
+      - seaweedfs_bucket_key
+      - size_bytes
+  - type: table
+    name: Live Daily Anchors
+    filters:
+      and:
+        - source_kind == "daily"
+    order:
+      - file.name
+      - organized_today
+      - quarantined_today
+      - created

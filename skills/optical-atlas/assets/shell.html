@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>__PAGE_TITLE__</title>
+  <style>__CSS__</style>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header>
+    <div class="brand">
+      <span id="base-emblem" class="atlas-seal" aria-hidden="true"></span>
+      <span id="optical-emblem"></span>
+      <div>
+        <strong>OPTICAL ATLAS <em>06</em></strong>
+        <small id="edition"></small>
+      </div>
+    </div>
+    <div class="tools">
+      <div id="hostControls" class="host-controls" hidden>
+        <label class="sr" for="contextSwitcher">Switch dataset</label>
+        <select id="contextSwitcher" class="host-select" title="Switch active context"></select>
+        <button id="exportHtmlBtn" type="button" data-glass title="Download standalone offline HTML">↓ Export</button>
+      </div>
+      <button id="labBtn" type="button" data-glass>Optics lab</button>
+      <span id="lab-mount"></span>
+      <button id="searchBtn" type="button" data-glass>⌕ <span>Find</span></button>
+      <span id="tactile-mount"></span>
+      <button id="settingsBtn" type="button" data-glass aria-label="Display settings">⚙</button>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="intro">
+      <div class="intro-copy">
+        <p class="eyebrow" id="kicker"></p>
+        <h1 id="title"></h1>
+        <p id="description"></p>
+      </div>
+      <div class="progress" data-glass>
+        <span data-atlas-seal><span id="count"></span></span>
+        <progress id="progress" aria-label="Review progress"></progress>
+      </div>
+    </section>
+
+    <nav class="bar" aria-label="Views">
+      <div id="views" class="segmented"></div>
+      <div id="motion-tabs"></div>
+      <label class="layer">Layer <select id="layer"></select></label>
+    </nav>
+
+    <section id="atlas" class="workspace">
+      <div class="stage" id="stage">
+        <canvas id="scene" aria-hidden="true"></canvas>
+        <canvas id="optic" aria-hidden="true"></canvas>
+        <div id="nodes" aria-label="Visible atlas entries"></div>
+        <div id="nodeRibbon" class="action-ribbon" role="group" aria-label="Globe node ribbon" hidden></div>
+        <div class="stage-top">
+          <div class="stage-badge" data-atlas-seal>
+            <button class="chip" id="layerTag" type="button"></button>
+          </div>
+          <div class="stage-tools">
+            <span class="chip" id="engine" aria-live="polite">Static optics</span>
+            <button id="atlasActions" type="button" class="chip" aria-label="Selected entry quick actions" aria-haspopup="menu" aria-expanded="false">•••</button>
+          </div>
+        </div>
+        <div class="stage-bottom">
+          <span>Drag to rotate · right-click a node for actions</span>
+          <div class="zoom">
+            <button id="left" type="button" aria-label="Rotate left">‹</button>
+            <button id="right" type="button" aria-label="Rotate right">›</button>
+            <button id="minus" type="button" aria-label="Zoom out">−</button>
+            <button id="plus" type="button" aria-label="Zoom in">+</button>
+            <button id="home" type="button">Reset</button>
+          </div>
+        </div>
+      </div>
+      <aside class="panel" id="detail" aria-label="Selected entry"></aside>
+    </section>
+
+    <section id="atlas-controls" class="panel field-controls" aria-label="Atlas tools">
+      <div class="field-head">
+        <div>
+          <p class="eyebrow" data-atlas-seal>ATLAS TOOLS</p>
+          <h2>Explore the network</h2>
+        </div>
+        <div class="details-row">
+          <button id="tourBtn" type="button" data-glass>Start tour</button>
+          <button id="traceBtn" type="button" data-glass>Trace a route</button>
+          <button id="compareBtn" type="button" data-glass>Compare entries</button>
+          <button id="expandBtn" type="button" data-glass>Expand globe</button>
+          <button id="ledgerBtn" type="button" data-glass>Session log</button>
+        </div>
+      </div>
+      <div id="readout" class="readout" aria-label="Visible dataset summary"></div>
+      <section id="tourPanel" hidden aria-label="Guided tour">
+        <div id="tourText"></div>
+        <div class="details-row">
+          <button id="prevStop" type="button">Previous stop</button>
+          <button id="nextStop" type="button">Next stop</button>
+          <button id="endTour" type="button">End tour</button>
+        </div>
+      </section>
+      <section id="tracePanel" hidden aria-label="Active trace">
+        <div id="traceOutput"></div>
+        <button id="clearTrace" type="button">Clear route</button>
+      </section>
+    </section>
+
+    <section id="catalog" class="panel" hidden>
+      <div class="index-head">
+        <div>
+          <p class="eyebrow" data-atlas-seal>FIELD CARDS</p>
+          <h2>Browse the index</h2>
+        </div>
+        <div class="index-head-actions">
+          <div class="density-group" role="group" aria-label="Card density">
+            <button type="button" class="density-btn" data-density="compact" aria-pressed="false">Compact</button>
+            <button type="button" class="density-btn active" data-density="standard" aria-pressed="true">Standard</button>
+            <button type="button" class="density-btn" data-density="detailed" aria-pressed="false">Detailed</button>
+          </div>
+          <button id="deckBtn" type="button" data-glass>Study deck</button>
+        </div>
+      </div>
+
+      <div class="index-toolbar">
+        <div class="filter-wrap">
+          <label class="sr" for="filter">Filter entries</label>
+          <input id="filter" type="search" placeholder="Search title, symbol, tag, or definition">
+        </div>
+        <div class="filter-toggles">
+          <label class="saved-filter"><input id="onlySaved" type="checkbox"> Saved only</label>
+          <label class="saved-filter"><input id="onlyUnreviewed" type="checkbox"> Unreviewed only</label>
+          <span id="gridCount" class="chip grid-count" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <div id="groupPills" class="group-pills" role="group" aria-label="Filter by group"></div>
+      <div class="grid" id="grid" data-density="standard"></div>
+    </section>
+
+    <section id="practice" class="panel" hidden>
+      <div id="quiz"></div>
+    </section>
+
+    <div id="status" class="sr" role="status"></div>
+  </main>
+
+  <footer>
+    <span id="foot"></span>
+    <button class="quiet" type="button" id="aboutBtn">About this artifact</button>
+  </footer>
+
+  <dialog id="find">
+    <div class="dialog-head">
+      <h2 data-atlas-seal>Find an entry</h2>
+      <button type="button" data-close aria-label="Close search">×</button>
+    </div>
+    <label class="sr" for="findInput">Search entries</label>
+    <input id="findInput" type="search" placeholder="Type a name, symbol, or keyword">
+    <p class="muted search-hint">Enter opens a result · arrow keys move between results</p>
+    <div id="results"></div>
+  </dialog>
+
+  <dialog id="settings">
+    <div class="dialog-head">
+      <h2 data-atlas-seal>Display settings</h2>
+      <button type="button" data-close aria-label="Close settings">×</button>
+    </div>
+    <label>Palette <select id="palette"></select></label>
+    <label><input type="checkbox" id="optics"> Live optical lens</label>
+    <div id="glin-mount"></div>
+    <label><input type="checkbox" id="motion"> Reduce motion</label>
+    <p class="muted">Visual settings never change the content.</p>
+  </dialog>
+
+  <div id="nodePeek" hidden role="tooltip"></div>
+  <div id="quickMenu" popover="auto" role="menu" aria-label="Entry actions" hidden></div>
+
+  <dialog id="entryCard" class="card-dialog" aria-label="Entry card">
+    <div class="dialog-head">
+      <p class="eyebrow" data-atlas-seal>ENTRY CARD</p>
+      <button type="button" data-close aria-label="Close entry card">×</button>
+    </div>
+    <div class="card-hero-shell">
+      <div id="spotlightMount"></div>
+      <section id="cardHero" class="spot-card"></section>
+      <div class="card-ribbon-stage">
+        <div id="cardActions" class="card-ribbon" role="group" aria-label="Card action ribbon"></div>
+      </div>
+    </div>
+    <div id="cardBody"></div>
+  </dialog>
+
+  <dialog id="studyDeck" class="card-dialog" aria-labelledby="deckTitle">
+    <div class="dialog-head">
+      <h2 data-atlas-seal id="deckTitle">Study deck</h2>
+      <button type="button" data-close aria-label="Close study deck">×</button>
+    </div>
+    <p id="deckCount" class="eyebrow"></p>
+    <div id="deckDraw"></div>
+    <p id="deckStatus" class="sr" role="status"></p>
+    <div class="details-row">
+      <button id="previousCard" type="button">Previous</button>
+      <button id="nextCard" type="button">Next</button>
+      <button id="shuffleCards" type="button" data-glass>Shuffle</button>
+      <button id="deckReview" type="button" data-glass>Mark reviewed</button>
+    </div>
+  </dialog>
+
+  <dialog id="expanded">
+    <div class="dialog-head">
+      <h2 data-atlas-seal>Globe workbench</h2>
+      <div class="details-row">
+        <button id="capture" type="button">Save PNG</button>
+        <button type="button" data-close aria-label="Close globe workbench">×</button>
+      </div>
+    </div>
+    <div id="expandedStage"></div>
+    <p class="muted" id="expandedReadout"></p>
+  </dialog>
+
+  <dialog id="ledger">
+    <div class="dialog-head">
+      <h2 data-atlas-seal>Session log</h2>
+      <button type="button" data-close aria-label="Close session log">×</button>
+    </div>
+    <p class="muted">Actions recorded in this active session. Standalone offline logs clear on reload.</p>
+    <ol id="ledgerRows"></ol>
+  </dialog>
+
+  <dialog id="lab">
+    <div class="dialog-head">
+      <h2 data-atlas-seal>Optics lab</h2>
+      <button type="button" data-close aria-label="Close optics lab">×</button>
+    </div>
+    <p class="muted">Tune how the 3D scene and glass optics respond. Settings take effect immediately.</p>
+    <div class="presets">
+      <button id="presetAurora" type="button" data-glass>Aurora</button>
+      <button id="presetPrism" type="button" data-glass>Prism</button>
+      <button id="presetQuiet" type="button" data-glass>Quiet</button>
+    </div>
+    <label for="bloom">Route bloom <output id="bloom-out"></output></label>
+    <input type="range" id="bloom" min="0" max="100">
+    <label for="dispersion">Prism dispersion <output id="dispersion-out"></output></label>
+    <input type="range" id="dispersion" min="0" max="100">
+    <label for="signals">Signal speed <output id="signals-out"></output></label>
+    <input type="range" id="signals" min="0" max="100">
+    <div class="lab-switches">
+      <label><input id="gridlines" type="checkbox"> Globe grid</label>
+      <label><input id="autorotate" type="checkbox"> Slow orbit</label>
+    </div>
+    <p class="muted">Reduced motion overrides orbit, moving signals, and spring shockwaves.</p>
+  </dialog>
+
+  <dialog id="trace">
+    <div class="dialog-head">
+      <h2 data-atlas-seal>Trace a route</h2>
+      <button type="button" data-close aria-label="Close route dialog">×</button>
+    </div>
+    <p class="muted">Find the shortest chain of documented links. It does not infer a relationship between disconnected entries.</p>
+    <label>From <select id="traceFrom"></select></label>
+    <label>To <select id="traceTo"></select></label>
+    <button id="runTrace" type="button" data-glass>Show route</button>
+    <p id="traceError" role="status"></p>
+  </dialog>
+
+  <dialog id="compare">
+    <div class="dialog-head">
+      <h2 data-atlas-seal>Compare entries</h2>
+      <button type="button" data-close aria-label="Close comparison">×</button>
+    </div>
+    <div class="compare-grid">
+      <label>First <select id="compareA"></select></label>
+      <label>Second <select id="compareB"></select></label>
+    </div>
+    <div id="comparison" class="compare-grid"></div>
+  </dialog>
+
+  <svg id="bodyThread" class="optical-thread" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="rootSignal" x1="0%" y1="0%" x2="100%" y2="20%">
+        <stop offset="0%" stop-color="#52f3ff"/>
+        <stop offset="52%" stop-color="#579bff"/>
+        <stop offset="100%" stop-color="#cb92ff"/>
+      </linearGradient>
+    </defs>
+    <g style="display:none">
+      <path class="thread-halo" stroke="url(#rootSignal)" fill="none"/>
+      <path class="thread-line" stroke="url(#rootSignal)" fill="none" pathLength="1"/>
+      <circle r="3" fill="#a5f5ff"/>
+      <circle r="3.5" fill="#cfabff"/>
+    </g>
+  </svg>
+
+  <div id="popupThread" popover="manual" aria-hidden="true" hidden>
+    <svg id="popupThreadSvg" class="optical-thread" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="popupSignal" x1="0%" y1="0%" x2="100%" y2="20%">
+          <stop offset="0%" stop-color="#52f3ff"/>
+          <stop offset="52%" stop-color="#579bff"/>
+          <stop offset="100%" stop-color="#cb92ff"/>
+        </linearGradient>
+      </defs>
+      <g style="display:none">
+        <path class="thread-halo" stroke="url(#popupSignal)" fill="none"/>
+        <path class="thread-line" stroke="url(#popupSignal)" fill="none" pathLength="1"/>
+        <circle class="thread-dot-a" r="3.2" fill="#a5f5ff"/>
+        <circle class="thread-dot-b" r="3.8" fill="#cfabff"/>
+      </g>
+    </svg>
+  </div>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <dialog id="about">
+    <div class="dialog-head">
+      <h2 data-atlas-seal>About this artifact</h2>
+      <button type="button" data-close aria-label="Close about">×</button>
+    </div>
+    <p id="aboutText"></p>
+    <ul id="sources"></ul>
+    <p class="muted" id="runtimeModeNote">Review progress stays in this browser when local storage is available. Standalone artifacts make no network requests.</p>
+  </dialog>
+
+  <script id="atlas-data" type="application/json">__DATA__</script>
+  <script id="atlas-runtime-config" type="application/json">__RUNTIME_CONFIG__</script>
+  <script>__APP__</script>
+  __NOTICES__
+</body>
+</html>

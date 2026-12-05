@@ -1,0 +1,584 @@
+{
+  "id": "greek-ethics",
+  "title": "Greek & Ethics Atlas",
+  "edition": "Optical Threads edition · 05",
+  "kicker": "LANGUAGE / PHILOSOPHY",
+  "description": "Explore all 24 Greek letters and 12 ethics concepts. Trace their connections, compare entries, or run an eight-question practice session.",
+  "about": "The Greek layer connects neighboring letters in alphabetic order. The ethics layer links related and contrasting ideas. Orbital distance is a visual layout choice, not a claim about conceptual closeness.",
+  "footer": "Optical Atlas · Optical Threads edition",
+  "groups": [
+    {
+      "id": "alphabet",
+      "label": "Greek alphabet"
+    },
+    {
+      "id": "ethics",
+      "label": "Ethics"
+    }
+  ],
+  "entries": [
+    {
+      "id": "alpha",
+      "group": "alphabet",
+      "title": "Alpha",
+      "symbol": "Α α",
+      "summary": "The first letter.",
+      "example": "In mathematics, α often denotes an angle or parameter.",
+      "links": [
+        "beta"
+      ]
+    },
+    {
+      "id": "beta",
+      "group": "alphabet",
+      "title": "Beta",
+      "symbol": "Β β",
+      "summary": "The second letter.",
+      "example": "In a glossary, β can point to the second item in a sequence.",
+      "links": [
+        "alpha",
+        "gamma"
+      ]
+    },
+    {
+      "id": "gamma",
+      "group": "alphabet",
+      "title": "Gamma",
+      "symbol": "Γ γ",
+      "summary": "The third letter.",
+      "example": "The uppercase Γ often names the gamma function.",
+      "links": [
+        "beta",
+        "delta"
+      ]
+    },
+    {
+      "id": "delta",
+      "group": "alphabet",
+      "title": "Delta",
+      "symbol": "Δ δ",
+      "summary": "The fourth letter.",
+      "example": "Uppercase Δ often indicates a difference or change.",
+      "links": [
+        "gamma",
+        "epsilon"
+      ]
+    },
+    {
+      "id": "epsilon",
+      "group": "alphabet",
+      "title": "Epsilon",
+      "symbol": "Ε ε",
+      "summary": "The fifth letter.",
+      "example": "In mathematical analysis, ε often denotes a small positive quantity.",
+      "links": [
+        "delta",
+        "zeta"
+      ]
+    },
+    {
+      "id": "zeta",
+      "group": "alphabet",
+      "title": "Zeta",
+      "symbol": "Ζ ζ",
+      "summary": "The sixth letter.",
+      "example": "The zeta function is written ζ.",
+      "links": [
+        "epsilon",
+        "eta"
+      ]
+    },
+    {
+      "id": "eta",
+      "group": "alphabet",
+      "title": "Eta",
+      "symbol": "Η η",
+      "summary": "The seventh letter.",
+      "example": "Distinguish lowercase η from the Latin letter n.",
+      "links": [
+        "zeta",
+        "theta"
+      ]
+    },
+    {
+      "id": "theta",
+      "group": "alphabet",
+      "title": "Theta",
+      "symbol": "Θ θ",
+      "summary": "The eighth letter.",
+      "example": "Lowercase θ is often used for an angle.",
+      "links": [
+        "eta",
+        "iota"
+      ]
+    },
+    {
+      "id": "iota",
+      "group": "alphabet",
+      "title": "Iota",
+      "symbol": "Ι ι",
+      "summary": "The ninth letter.",
+      "example": "Uppercase Ι resembles a Latin I, but it is a different character.",
+      "links": [
+        "theta",
+        "kappa"
+      ]
+    },
+    {
+      "id": "kappa",
+      "group": "alphabet",
+      "title": "Kappa",
+      "symbol": "Κ κ",
+      "summary": "The tenth letter.",
+      "example": "Uppercase Κ resembles Latin K; look for κ in lowercase.",
+      "links": [
+        "iota",
+        "lambda"
+      ]
+    },
+    {
+      "id": "lambda",
+      "group": "alphabet",
+      "title": "Lambda",
+      "symbol": "Λ λ",
+      "summary": "The eleventh letter.",
+      "example": "Lowercase λ often denotes wavelength.",
+      "links": [
+        "kappa",
+        "mu"
+      ]
+    },
+    {
+      "id": "mu",
+      "group": "alphabet",
+      "title": "Mu",
+      "symbol": "Μ μ",
+      "summary": "The twelfth letter.",
+      "example": "The lowercase μ is used in units such as μm.",
+      "links": [
+        "lambda",
+        "nu"
+      ]
+    },
+    {
+      "id": "nu",
+      "group": "alphabet",
+      "title": "Nu",
+      "symbol": "Ν ν",
+      "summary": "The thirteenth letter.",
+      "example": "Lowercase ν resembles Latin v and often denotes frequency.",
+      "links": [
+        "mu",
+        "xi"
+      ]
+    },
+    {
+      "id": "xi",
+      "group": "alphabet",
+      "title": "Xi",
+      "symbol": "Ξ ξ",
+      "summary": "The fourteenth letter.",
+      "example": "Uppercase Ξ has three horizontal strokes.",
+      "links": [
+        "nu",
+        "omicron"
+      ]
+    },
+    {
+      "id": "omicron",
+      "group": "alphabet",
+      "title": "Omicron",
+      "symbol": "Ο ο",
+      "summary": "The fifteenth letter.",
+      "example": "Uppercase Ο resembles Latin O; compare with Ω.",
+      "links": [
+        "xi",
+        "pi"
+      ]
+    },
+    {
+      "id": "pi",
+      "group": "alphabet",
+      "title": "Pi",
+      "symbol": "Π π",
+      "summary": "The sixteenth letter.",
+      "example": "Lowercase π represents the ratio of a circle’s circumference to its diameter.",
+      "links": [
+        "omicron",
+        "rho"
+      ]
+    },
+    {
+      "id": "rho",
+      "group": "alphabet",
+      "title": "Rho",
+      "symbol": "Ρ ρ",
+      "summary": "The seventeenth letter.",
+      "example": "Uppercase Ρ resembles Latin P, but its name is rho.",
+      "links": [
+        "pi",
+        "sigma"
+      ]
+    },
+    {
+      "id": "sigma",
+      "group": "alphabet",
+      "title": "Sigma",
+      "symbol": "Σ σ ς",
+      "summary": "The eighteenth letter. The lowercase form ς is used at the end of a word; σ elsewhere.",
+      "example": "In λόγος, the last letter is final sigma; uppercase Σ often signals summation.",
+      "links": [
+        "rho",
+        "tau"
+      ]
+    },
+    {
+      "id": "tau",
+      "group": "alphabet",
+      "title": "Tau",
+      "symbol": "Τ τ",
+      "summary": "The nineteenth letter.",
+      "example": "Lowercase τ can represent a time constant.",
+      "links": [
+        "sigma",
+        "upsilon"
+      ]
+    },
+    {
+      "id": "upsilon",
+      "group": "alphabet",
+      "title": "Upsilon",
+      "symbol": "Υ υ",
+      "summary": "The twentieth letter.",
+      "example": "Lowercase υ can resemble Latin u.",
+      "links": [
+        "tau",
+        "phi"
+      ]
+    },
+    {
+      "id": "phi",
+      "group": "alphabet",
+      "title": "Phi",
+      "symbol": "Φ φ",
+      "summary": "The twenty-first letter.",
+      "example": "Lowercase phi also appears in the variant form ϕ.",
+      "links": [
+        "upsilon",
+        "chi"
+      ]
+    },
+    {
+      "id": "chi",
+      "group": "alphabet",
+      "title": "Chi",
+      "symbol": "Χ χ",
+      "summary": "The twenty-second letter.",
+      "example": "Lowercase χ appears in the chi-square notation χ².",
+      "links": [
+        "phi",
+        "psi"
+      ]
+    },
+    {
+      "id": "psi",
+      "group": "alphabet",
+      "title": "Psi",
+      "symbol": "Ψ ψ",
+      "summary": "The twenty-third letter.",
+      "example": "Uppercase Ψ has three rising branches.",
+      "links": [
+        "chi",
+        "omega"
+      ]
+    },
+    {
+      "id": "omega",
+      "group": "alphabet",
+      "title": "Omega",
+      "symbol": "Ω ω",
+      "summary": "The final letter.",
+      "example": "Uppercase Ω is also the symbol for the ohm.",
+      "links": [
+        "psi"
+      ]
+    },
+    {
+      "id": "normative-ethics",
+      "group": "ethics",
+      "title": "Normative ethics",
+      "symbol": "NE",
+      "summary": "Asks what we ought to do and what makes actions, rules, or character good.",
+      "example": "Example: Is keeping a promise normally required even when breaking it would help someone?",
+      "links": [
+        "consequentialism",
+        "deontology",
+        "virtue-ethics"
+      ]
+    },
+    {
+      "id": "metaethics",
+      "group": "ethics",
+      "title": "Metaethics",
+      "symbol": "ME",
+      "summary": "Asks what moral claims mean, whether they are true, and how we could know.",
+      "example": "Example: Is “cruelty is wrong” expressing a fact, an attitude, or something else?",
+      "links": [
+        "normative-ethics",
+        "descriptive-ethics"
+      ]
+    },
+    {
+      "id": "descriptive-ethics",
+      "group": "ethics",
+      "title": "Descriptive ethics",
+      "symbol": "DE",
+      "summary": "Studies what people and groups actually believe or practice, without settling whether they should.",
+      "example": "Example: A survey measures how people judge broken promises.",
+      "links": [
+        "metaethics",
+        "normative-ethics"
+      ]
+    },
+    {
+      "id": "consequentialism",
+      "group": "ethics",
+      "title": "Consequentialism",
+      "symbol": "CO",
+      "summary": "A family of views on which what makes an action right depends only on its consequences, directly or indirectly.",
+      "example": "Example: Compare who would be helped or harmed by two possible decisions.",
+      "links": [
+        "utilitarianism",
+        "deontology"
+      ]
+    },
+    {
+      "id": "utilitarianism",
+      "group": "ethics",
+      "title": "Utilitarianism",
+      "symbol": "UT",
+      "summary": "A consequentialist family that evaluates options by how well they promote overall well-being.",
+      "example": "Example: Compare a policy’s effects on everyone affected rather than only its benefit to the decision-maker.",
+      "links": [
+        "consequentialism",
+        "welfare"
+      ]
+    },
+    {
+      "id": "deontology",
+      "group": "ethics",
+      "title": "Deontology",
+      "symbol": "DO",
+      "summary": "A family of views on which duties, rights, or constraints can matter independently of producing the best outcome.",
+      "example": "Example: A clinician respects a patient’s refusal even when agreeing would be medically beneficial.",
+      "links": [
+        "autonomy",
+        "consequentialism",
+        "prima-facie-duty"
+      ]
+    },
+    {
+      "id": "virtue-ethics",
+      "group": "ethics",
+      "title": "Virtue ethics",
+      "symbol": "VE",
+      "summary": "A family of approaches that centers character, virtues, and practical judgment.",
+      "example": "Example: Ask what honesty and courage call for in a difficult conversation.",
+      "links": [
+        "practical-wisdom",
+        "normative-ethics"
+      ]
+    },
+    {
+      "id": "practical-wisdom",
+      "group": "ethics",
+      "title": "Practical wisdom",
+      "symbol": "PW",
+      "summary": "The ability to deliberate well about how to act in particular circumstances; often translated from phronēsis in Aristotelian ethics.",
+      "example": "Example: Decide how to tell a hard truth without using honesty as an excuse for cruelty.",
+      "links": [
+        "virtue-ethics"
+      ]
+    },
+    {
+      "id": "autonomy",
+      "group": "ethics",
+      "title": "Autonomy",
+      "symbol": "AU",
+      "summary": "Self-governance: the capacity or authority to make one’s considered choices.",
+      "example": "Example: Discuss a patient’s options and obtain voluntary consent rather than assuming the decision.",
+      "links": [
+        "deontology",
+        "welfare"
+      ]
+    },
+    {
+      "id": "welfare",
+      "group": "ethics",
+      "title": "Welfare",
+      "symbol": "WE",
+      "summary": "How well a person’s life goes for that person. Different theories disagree about what constitutes it.",
+      "example": "Example: Compare whether pleasure, fulfilled preferences, or objective goods explain a benefit.",
+      "links": [
+        "utilitarianism",
+        "autonomy"
+      ]
+    },
+    {
+      "id": "prima-facie-duty",
+      "group": "ethics",
+      "title": "Prima facie duty",
+      "symbol": "PD",
+      "summary": "In Ross-style ethics, a genuine duty that can be outweighed by a stronger duty in the circumstances; also called a pro tanto duty in much contemporary usage.",
+      "example": "Example: Helping someone in immediate danger can outweigh keeping an ordinary appointment.",
+      "links": [
+        "deontology",
+        "practical-wisdom"
+      ]
+    },
+    {
+      "id": "moral-dilemma",
+      "group": "ethics",
+      "title": "Moral dilemma",
+      "symbol": "MD",
+      "summary": "A conflict of moral requirements where no option can satisfy them all. Philosophers disagree about whether genuine, irresolvable dilemmas occur.",
+      "example": "Example: Two incompatible commitments each carry serious moral weight; identify what would have to be sacrificed.",
+      "links": [
+        "prima-facie-duty",
+        "normative-ethics"
+      ]
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "Which symbol is lowercase theta?",
+      "choices": [
+        "δ",
+        "θ",
+        "φ",
+        "ξ"
+      ],
+      "answer": 1,
+      "explanation": "Theta is Θ in uppercase and θ in lowercase."
+    },
+    {
+      "prompt": "What is the last letter in λόγος?",
+      "choices": [
+        "Ordinary sigma",
+        "Tau",
+        "Final sigma",
+        "Omega"
+      ],
+      "answer": 2,
+      "explanation": "The letter ς is the word-final lowercase form of sigma."
+    },
+    {
+      "prompt": "What kind of question is ‘What makes a promise morally binding?’",
+      "choices": [
+        "Descriptive ethics",
+        "Normative ethics",
+        "Letter recognition",
+        "None of these"
+      ],
+      "answer": 1,
+      "explanation": "It asks for a standard or justification, not just a report of beliefs."
+    },
+    {
+      "prompt": "What does a utilitarian assessment compare?",
+      "choices": [
+        "People’s overall well-being",
+        "Only the decision-maker’s intention",
+        "Only what local rules state",
+        "The alphabetical order of options"
+      ],
+      "answer": 0,
+      "explanation": "Utilitarian views make overall well-being central."
+    },
+    {
+      "prompt": "Which approach places the most emphasis on developing good character?",
+      "choices": [
+        "Descriptive ethics",
+        "Metaethics",
+        "Virtue ethics",
+        "All approaches equally"
+      ],
+      "answer": 2,
+      "explanation": "Virtue ethics centers virtues and the judgment that applies them."
+    },
+    {
+      "prompt": "What describes a genuine duty that can be outweighed?",
+      "choices": [
+        "Autonomy",
+        "A prima facie duty",
+        "Descriptive ethics",
+        "A visual analogy"
+      ],
+      "answer": 1,
+      "explanation": "For Ross, the duty counts morally even when another duty takes priority."
+    },
+    {
+      "prompt": "Which question is metaethical?",
+      "choices": [
+        "Which option promotes the most welfare?",
+        "How often do people break promises?",
+        "Can a moral claim be objectively true?",
+        "Which letter follows delta?"
+      ],
+      "answer": 2,
+      "explanation": "Metaethics examines what moral claims are and how they can be justified or known."
+    },
+    {
+      "prompt": "A doctor asks what a patient wants after explaining the alternatives. Which principle is most directly at work?",
+      "choices": [
+        "Autonomy",
+        "Character recognition",
+        "Alphabetical indexing",
+        "Moral skepticism"
+      ],
+      "answer": 0,
+      "explanation": "Giving the patient an informed, voluntary choice respects self-governance."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Tactile Glass UI",
+      "url": "https://github.com/uixninja/tactile-glass-ui"
+    },
+    {
+      "label": "Glin UI components",
+      "url": "https://www.glinui.com/docs/components"
+    },
+    {
+      "label": "Glin UI repository",
+      "url": "https://github.com/glincker/glinui"
+    },
+    {
+      "label": "Global Optical Backbone case study",
+      "url": "https://uixninja.com/global-optical-backbone/"
+    },
+    {
+      "label": "Greek and Coptic character chart",
+      "url": "https://www.unicode.org/charts/PDF/U0370.pdf"
+    },
+    {
+      "label": "Stanford Encyclopedia of Philosophy: Metaethics",
+      "url": "https://plato.stanford.edu/entries/metaethics/"
+    },
+    {
+      "label": "Stanford Encyclopedia of Philosophy: Consequentialism",
+      "url": "https://plato.stanford.edu/entries/consequentialism/"
+    },
+    {
+      "label": "Stanford Encyclopedia of Philosophy: Deontological Ethics",
+      "url": "https://plato.stanford.edu/entries/ethics-deontological/"
+    },
+    {
+      "label": "Stanford Encyclopedia of Philosophy: Virtue Ethics",
+      "url": "https://plato.stanford.edu/entries/ethics-virtue/"
+    },
+    {
+      "label": "Stanford Encyclopedia of Philosophy: William David Ross",
+      "url": "https://plato.stanford.edu/entries/william-david-ross/"
+    }
+  ]
+}

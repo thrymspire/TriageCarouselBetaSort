@@ -1,0 +1,749 @@
+/**
+ * =============================================================================
+ *  Optical Atlas × uixNinja Tactile Glass — Vivid Cyan & Purple Practical UI
+ *  - Works immediately in active Obsidian sessions (overrides both .theme-dark
+ *    and .theme-light so there is zero mode mismatch).
+ *  - Vivid cyan-to-purple atmospheric gradient canvas with bright #FFFFFF /
+ *    #E8F9FF WCAG AAA practical typography.
+ *  - Sets --graph-node / --graph-line / --graph-text for 2D & 3D Bipartite
+ *    graphs and paints a luminous cyan-purple nebula behind the transparent
+ *    WebGL 3D sphere (zero backdrop-filter over WebGL or scrolling editors).
+ *  - Includes shared round cyan-violet Optical Seals, orbiting cyan-purple
+ *    glowing edge beams (@property --edge-angle), and full spring pop-outs.
+ * =============================================================================
+ */
+
+@property --edge-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes oa-edge-orbit {
+  from { --edge-angle: 0deg; }
+  to   { --edge-angle: 360deg; }
+}
+
+@keyframes oa-pop-spring {
+  0% {
+    opacity: 0;
+    transform: perspective(920px) translate3d(0, 14px, 0) scale(0.9) rotateX(4deg);
+  }
+  56% {
+    opacity: 1;
+    transform: perspective(920px) translate3d(0, -3px, 0) scale(1.03) rotateX(-0.8deg);
+  }
+  78% {
+    transform: perspective(920px) translate3d(0, 1px, 0) scale(0.992);
+  }
+  91% {
+    transform: perspective(920px) translate3d(0, -0.4px, 0) scale(1.004);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes oa-ribbon-bounce {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0) scaleX(0.76) scaleY(0.82);
+  }
+  46% {
+    opacity: 1;
+    transform: translate3d(0, 3px, 0) scaleX(1.055) scaleY(1.06);
+  }
+  72% {
+    transform: translate3d(0, -1.5px, 0) scaleX(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes oa-pill-pop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0) scale(0.78);
+  }
+  62% {
+    opacity: 1;
+    transform: translate3d(0, 1.5px, 0) scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ── 1. OPTICAL ATLAS DESIGN TOKENS (BRIGHT CYAN-PURPLE PRACTICAL SCHEMA) ── */
+:root,
+body,
+body.theme-dark,
+body.theme-light {
+  --oa-bg: #082d4d;
+  --oa-surface: #121c4a;
+  --oa-elevated: #1c1956;
+  --oa-text: #ffffff;
+  --oa-muted: #e2f7ff;
+  --oa-faint: #bcd9fc;
+  --oa-a: #4ff3ff;
+  --oa-b: #c08cff;
+  --oa-c: #ff77e9;
+  --oa-border: rgba(146, 226, 255, 0.36);
+  --oa-border-strong: rgba(130, 244, 255, 0.72);
+  --oa-spring: cubic-bezier(0.22, 1.38, 0.36, 1);
+  --oa-bounce: cubic-bezier(0.34, 1.56, 0.44, 1);
+
+  /* Override base theme void variables too */
+  --void: #082b4a !important;
+  --void-deeper: #06213c !important;
+  --thrym-bg-base: #082b4a !important;
+  --thrym-bg-surface: #121d4a !important;
+
+  /* Core Obsidian Theme Overrides — High-Contrast Practical Typography */
+  --background-primary: #092c4d !important;
+  --background-primary-alt: #12214f !important;
+  --background-secondary: #101d48 !important;
+  --background-secondary-alt: #1e1852 !important;
+  --background-modifier-border: rgba(146, 226, 255, 0.32) !important;
+  --background-modifier-border-hover: rgba(79, 243, 255, 0.72) !important;
+  --background-modifier-border-focus: #4ff3ff !important;
+  --background-modifier-hover: rgba(79, 243, 255, 0.18) !important;
+  --background-modifier-active-hover: rgba(192, 140, 255, 0.26) !important;
+  --background-modifier-form-field: rgba(8, 22, 52, 0.86) !important;
+  --background-modifier-cover: rgba(8, 12, 38, 0.56) !important;
+
+  --text-normal: #ffffff !important;
+  --text-muted: #e2f7ff !important;
+  --text-faint: #bcd9fc !important;
+  --text-accent: #7ef7ff !important;
+  --text-accent-hover: #f2c8ff !important;
+  --text-selection: rgba(79, 243, 255, 0.34) !important;
+  --text-highlight-bg: rgba(79, 243, 255, 0.28) !important;
+
+  --interactive-normal: rgba(18, 38, 78, 0.9) !important;
+  --interactive-hover: rgba(28, 56, 108, 0.96) !important;
+  --interactive-accent: #4ff3ff !important;
+  --interactive-accent-hover: #c08cff !important;
+  --text-on-accent: #051126 !important;
+  --caret-color: #7ef7ff !important;
+
+  --icon-color: #d8f1ff !important;
+  --icon-color-hover: #7ef7ff !important;
+  --icon-color-active: #ffffff !important;
+  --icon-color-focused: #7ef7ff !important;
+
+  /* 2D & 3D Graph Core Palette Variables */
+  --graph-node: #7ee6ff !important;
+  --graph-node-unresolved: #9ca8e6 !important;
+  --graph-node-focused: #22d3ee !important;
+  --graph-node-tag: #c084fc !important;
+  --graph-node-attachment: #38bdf8 !important;
+  --graph-line: rgba(164, 120, 255, 0.58) !important;
+  --graph-text: #ffffff !important;
+
+  /* Bright Practical Heading Hierarchy */
+  --h1-color: #ffffff !important;
+  --h2-color: #84f8ff !important;
+  --h3-color: #e6caff !important;
+  --h4-color: #ffbcf7 !important;
+  --h5-color: #bcf5ff !important;
+  --h6-color: #ded0ff !important;
+  --bold-color: #ffffff !important;
+  --italic-color: #c8f9ff !important;
+  --code-normal: #a8fcff !important;
+  --code-background: rgba(6, 20, 46, 0.84) !important;
+  --link-color: #7ef7ff !important;
+  --link-color-hover: #f4ccff !important;
+  --link-unresolved-color: #d6c0ff !important;
+
+  --tag-color: #ffffff !important;
+  --tag-background: linear-gradient(105deg, rgba(14, 82, 120, 0.82), rgba(92, 40, 148, 0.82)) !important;
+  --tag-background-hover: rgba(79, 243, 255, 0.32) !important;
+  --tag-border-color: rgba(146, 242, 255, 0.58) !important;
+  --tag-border-width: 1px !important;
+  --tag-radius: 999px !important;
+
+  --checkbox-color: #4ff3ff !important;
+  --checkbox-color-hover: #9cfbff !important;
+  --checkbox-border-color: rgba(190, 240, 255, 0.72) !important;
+  --checkbox-radius: 5px !important;
+
+  --radius-s: 12px !important;
+  --radius-m: 18px !important;
+  --radius-l: 22px !important;
+  --modal-radius: 22px !important;
+  --tab-radius: 999px !important;
+  --tab-radius-active: 999px !important;
+  --input-radius: 14px !important;
+  --button-radius: 999px !important;
+
+  --titlebar-background: linear-gradient(90deg, #083b5e 0%, #17245c 50%, #341663 100%) !important;
+  --titlebar-background-focused: linear-gradient(90deg, #083b5e 0%, #17245c 50%, #341663 100%) !important;
+  --tab-container-background: transparent !important;
+  --ribbon-background: linear-gradient(180deg, #083b5e 0%, #1c1f5c 54%, #351666 100%) !important;
+  --ribbon-background-collapsed: linear-gradient(180deg, #083b5e 0%, #1c1f5c 54%, #351666 100%) !important;
+
+  --nav-item-color: #eef9ff !important;
+  --nav-item-color-hover: #ffffff !important;
+  --nav-item-color-active: #ffffff !important;
+  --nav-item-background-hover: rgba(79, 243, 255, 0.18) !important;
+  --nav-item-background-active: linear-gradient(104deg, rgba(16, 126, 166, 0.76), rgba(116, 54, 194, 0.76)) !important;
+}
+
+/* ── 2. VIVID CYAN & PURPLE WORKSPACE & EDITOR CANVAS ────────────────────── */
+body .app-container,
+body .workspace {
+  background-color: #0b294c !important;
+  background-image:
+    radial-gradient(ellipse 80% 62% at 10% 10%, rgba(0, 218, 255, 0.52), transparent 58%),
+    radial-gradient(ellipse 78% 64% at 88% 14%, rgba(166, 86, 255, 0.56), transparent 60%),
+    radial-gradient(ellipse 72% 58% at 52% 96%, rgba(208, 78, 255, 0.42), transparent 62%),
+    linear-gradient(135deg, #073e62 0%, #12265c 42%, #2a1460 74%, #3f1672 100%) !important;
+}
+
+body .workspace-split.mod-root,
+body .workspace-tabs,
+body .workspace-leaf,
+body .workspace-leaf-content[data-type="markdown"],
+body .workspace-leaf-content[data-type="empty"] {
+  background-color: transparent !important;
+  background-image:
+    radial-gradient(ellipse 68% 50% at 8% 12%, rgba(0, 216, 255, 0.34), transparent 56%),
+    radial-gradient(ellipse 68% 54% at 92% 86%, rgba(170, 88, 255, 0.4), transparent 58%),
+    linear-gradient(138deg, #08395b 0%, #122456 44%, #261359 76%, #391569 100%) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Keep inner editor layers transparent so the rich cyan-purple leaf canvas shines through */
+body .workspace-leaf-content[data-type="markdown"] .view-content,
+body .markdown-source-view.mod-cm6,
+body .markdown-preview-view,
+body .markdown-rendered,
+body .cm-editor,
+body .cm-scroller {
+  background: transparent !important;
+  color: #ffffff !important;
+}
+
+body .markdown-source-view,
+body .markdown-preview-view,
+body .empty-state-title,
+body .empty-state-action {
+  color: #ffffff !important;
+  text-shadow: 0 1px 2px rgba(4, 10, 32, 0.42);
+}
+
+/* 3D Bipartite Sphere & 2D Graph Stage — Luminous Cyan-Purple Nebula Behind Transparent WebGL */
+body.theme-dark .workspace-leaf-content[data-type="3d_graph_view"],
+body.theme-dark .workspace-leaf-content[data-type="3d-graph-view-global"],
+body.theme-dark .workspace-leaf-content[data-type="3d-graph-view-local"],
+body.theme-dark .workspace-leaf-content[data-type="graph"],
+body.theme-dark .workspace-leaf-content[data-type="localgraph"],
+body.theme-light .workspace-leaf-content[data-type="3d_graph_view"],
+body.theme-light .workspace-leaf-content[data-type="3d-graph-view-global"],
+body.theme-light .workspace-leaf-content[data-type="3d-graph-view-local"],
+body.theme-light .workspace-leaf-content[data-type="graph"],
+body.theme-light .workspace-leaf-content[data-type="localgraph"] {
+  background-color: #072848 !important;
+  background-image:
+    radial-gradient(circle at 22% 24%, rgba(34, 211, 238, 0.34), transparent 52%),
+    radial-gradient(circle at 78% 76%, rgba(164, 120, 255, 0.4), transparent 54%),
+    radial-gradient(circle at 50% 50%, rgba(79, 243, 255, 0.14), transparent 62%),
+    linear-gradient(140deg, #062f50 0%, #101e4e 48%, #2a115c 100%) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-radius: 18px !important;
+}
+
+/* 3D Graph Floating Controls & Node Tooltips — Bright Practical Readability, Zero Blur Over WebGL */
+body .workspace-leaf-content[data-type*="3d"] .graph-controls,
+body .workspace-leaf-content[data-type*="3d"] .graph-control-button,
+body .workspace-leaf-content[data-type*="3d"] .scene-tooltip,
+body .workspace-leaf-content[data-type="graph"] .graph-controls {
+  background: linear-gradient(145deg, rgba(10, 44, 76, 0.92), rgba(34, 18, 72, 0.94)) !important;
+  color: #ffffff !important;
+  border: 1.5px solid rgba(110, 236, 255, 0.56) !important;
+  border-radius: 16px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(226, 252, 255, 0.42),
+    0 8px 24px rgba(2, 8, 28, 0.65) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Sidebars & Inspector Panes — Translucent Cyan-Purple Glass */
+body .workspace-ribbon.mod-left {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  background: linear-gradient(180deg, rgba(7, 58, 92, 0.94) 0%, rgba(20, 28, 76, 0.95) 52%, rgba(52, 20, 96, 0.95) 100%) !important;
+  border-right: 1px solid rgba(130, 236, 255, 0.34) !important;
+}
+
+body .workspace-ribbon .side-dock-ribbon-action,
+body .sidebar-toggle-button {
+  color: #e4f7ff !important;
+  border-radius: 12px !important;
+  transition: transform 0.22s var(--oa-bounce), background 0.18s ease, box-shadow 0.2s ease, color 0.18s ease !important;
+}
+
+body .workspace-ribbon .side-dock-ribbon-action:hover,
+body .sidebar-toggle-button:hover {
+  color: #ffffff !important;
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.32), rgba(164, 120, 255, 0.38)) !important;
+  box-shadow: inset 0 1px 0 rgba(240, 252, 255, 0.4), 0 0 14px rgba(79, 243, 255, 0.38) !important;
+  transform: scale(1.08) !important;
+}
+
+body .workspace-split.mod-left-split,
+body .workspace-split.mod-right-split {
+  background:
+    linear-gradient(164deg, rgba(7, 58, 92, 0.9) 0%, rgba(20, 28, 74, 0.92) 50%, rgba(52, 20, 96, 0.92) 100%) !important;
+  border-color: rgba(146, 226, 255, 0.34) !important;
+  backdrop-filter: blur(8px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(8px) saturate(140%) !important;
+}
+
+body .titlebar,
+body .workspace-tab-header-container {
+  background: linear-gradient(90deg, rgba(7, 56, 90, 0.92) 0%, rgba(20, 30, 80, 0.92) 52%, rgba(50, 20, 94, 0.92) 100%) !important;
+  border-bottom: 1px solid rgba(126, 236, 255, 0.36) !important;
+}
+
+body .view-header {
+  background: linear-gradient(90deg, rgba(8, 52, 86, 0.72), rgba(36, 20, 76, 0.72)) !important;
+  border-bottom: 1px solid rgba(130, 236, 255, 0.3) !important;
+}
+
+body .view-header-title {
+  color: #ffffff !important;
+  font-weight: 600 !important;
+}
+
+/* ── 3. SHARED ROUND CYAN-VIOLET OPTICAL SEAL (.atlas-seal) ──────────────── */
+body .inline-title,
+body .modal-title,
+body .metadata-properties-heading,
+body .callout-title {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+body .inline-title::before,
+body .modal-title::before,
+body .metadata-properties-heading::before,
+body .workspace-tab-header.is-active .workspace-tab-header-inner-title::before {
+  content: "";
+  display: inline-block;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  vertical-align: middle;
+  background:
+    radial-gradient(circle at 32% 28%, #e4feff 0%, #4ff3ff 26%, #0d2b48 48%, #1c0f3c 68%, transparent 70%),
+    conic-gradient(from -40deg, #ecfeff, #22d3ee 25%, #1c6d9e 44%, #a478ff 75%, #d6beff 88%, #ecfeff);
+  box-shadow:
+    inset 0 0 0 2px rgba(9, 26, 50, 0.7),
+    0 0 12px rgba(79, 243, 255, 0.58),
+    0 1px 4px rgba(0, 0, 0, 0.7);
+}
+
+body .inline-title::before {
+  width: 26px;
+  height: 26px;
+}
+
+body .modal-title::before {
+  width: 22px;
+  height: 22px;
+}
+
+body .metadata-properties-heading::before {
+  width: 17px;
+  height: 17px;
+}
+
+body .workspace-tab-header.is-active .workspace-tab-header-inner-title::before {
+  width: 14px;
+  height: 14px;
+  margin-right: 7px;
+  transform: translateY(-1px);
+}
+
+/* Bright Optical Atlas Display Headings */
+body .inline-title,
+body .markdown-rendered h1,
+body .cm-header-1 {
+  letter-spacing: -0.025em;
+  background: linear-gradient(100deg, #ffffff 12%, #c4faff 50%, #ebd2ff 96%) !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+body .markdown-rendered h2,
+body .cm-header-2 {
+  color: #84f8ff !important;
+}
+
+body .markdown-rendered h3,
+body .cm-header-3 {
+  color: #e6caff !important;
+}
+
+body .markdown-rendered strong,
+body .cm-strong {
+  color: #ffffff !important;
+}
+
+body .markdown-rendered em,
+body .cm-em {
+  color: #c8f9ff !important;
+}
+
+/* ── 4. MORPHING GLASS TABS & SUSPENDED ACTION RIBBONS ───────────────────── */
+body .workspace-tab-header-container-inner {
+  gap: 5px;
+  padding-block: 4px;
+}
+
+body .workspace-tab-header {
+  border-radius: 999px !important;
+  color: #e2f7ff !important;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.22s var(--oa-spring) !important;
+}
+
+body .workspace-tab-header.is-active {
+  --edge-angle: 0deg;
+  border: 1.5px solid transparent !important;
+  border-radius: 999px !important;
+  color: #ffffff !important;
+  background:
+    linear-gradient(108deg, rgba(12, 74, 110, 0.96), rgba(60, 34, 118, 0.96)) padding-box,
+    conic-gradient(
+      from var(--edge-angle),
+      rgba(155, 169, 248, 0.3) 0deg,
+      rgba(155, 169, 248, 0.2) 215deg,
+      #c08cff 296deg,
+      #4ff3ff 344deg,
+      #ffffff 355deg,
+      rgba(155, 169, 248, 0.3) 360deg
+    ) border-box !important;
+  box-shadow:
+    inset 0 1px 0 rgba(235, 252, 255, 0.42),
+    0 0 20px rgba(79, 243, 255, 0.3) !important;
+  animation: oa-edge-orbit 4.4s linear infinite !important;
+  backdrop-filter: none !important;
+}
+
+body .workspace-tab-header.is-active::before,
+body .workspace-tab-header.is-active::after {
+  display: none !important;
+}
+
+/* Suspended Capsule Action Ribbons */
+body .view-actions,
+body .nav-buttons-container {
+  --edge-angle: 0deg;
+  display: inline-flex !important;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 6px !important;
+  border-radius: 999px !important;
+  border: 1.5px solid transparent !important;
+  background:
+    linear-gradient(104deg, rgba(14, 72, 108, 0.95) 0%, rgba(30, 30, 86, 0.95) 48%, rgba(78, 36, 124, 0.95) 100%) padding-box,
+    conic-gradient(
+      from var(--edge-angle),
+      rgba(168, 158, 255, 0.34) 0deg,
+      rgba(168, 158, 255, 0.22) 220deg,
+      #c08cff 295deg,
+      #4ff3ff 342deg,
+      #ffffff 355deg,
+      rgba(168, 158, 255, 0.34) 360deg
+    ) border-box !important;
+  box-shadow:
+    inset 0 1px 0 rgba(230, 250, 255, 0.38),
+    0 0 20px rgba(108, 76, 232, 0.34),
+    0 6px 16px rgba(2, 8, 26, 0.52) !important;
+  animation: oa-edge-orbit 4.2s linear infinite !important;
+}
+
+body .view-actions .clickable-icon,
+body .nav-buttons-container .clickable-icon {
+  border-radius: 999px !important;
+  padding: 5px 7px !important;
+  color: #e8f9ff !important;
+  background: rgba(12, 26, 58, 0.72) !important;
+  border: 1px solid rgba(193, 232, 255, 0.28) !important;
+  transition:
+    transform 0.24s var(--oa-bounce),
+    border-color 0.18s ease,
+    box-shadow 0.2s ease,
+    color 0.18s ease !important;
+}
+
+body .view-actions .clickable-icon:hover,
+body .nav-buttons-container .clickable-icon:hover,
+body .nav-buttons-container .clickable-icon.is-active {
+  color: #ffffff !important;
+  border-color: #4ff3ff !important;
+  background: rgba(16, 62, 98, 0.9) !important;
+  transform: translateY(-1.5px) scale(1.08) !important;
+  box-shadow: 0 0 14px rgba(79, 243, 255, 0.44) !important;
+}
+
+body .view-actions .clickable-icon:active,
+body .nav-buttons-container .clickable-icon:active {
+  transform: scale(0.92) !important;
+}
+
+/* ── 5. TRAVERSING CYAN-PURPLE EDGE GLOW & SPRING POP-OUT CARDS ──────────── */
+body .modal,
+body .prompt {
+  --edge-angle: 0deg;
+  border-radius: 22px !important;
+  border: 1.5px solid transparent !important;
+  color: #ffffff !important;
+  background:
+    radial-gradient(ellipse 80% 50% at 15% 0%, rgba(79, 243, 255, 0.2), transparent 55%) padding-box,
+    linear-gradient(150deg, #0e284c 0%, #151946 56%, #281554 100%) padding-box,
+    conic-gradient(
+      from var(--edge-angle),
+      rgba(154, 174, 255, 0.28) 0deg,
+      rgba(154, 174, 255, 0.18) 130deg,
+      rgba(192, 140, 255, 0.78) 162deg,
+      #c08cff 184deg,
+      rgba(154, 174, 255, 0.22) 208deg,
+      rgba(154, 174, 255, 0.18) 270deg,
+      #c08cff 306deg,
+      #63c2ff 330deg,
+      #4ff3ff 347deg,
+      #ffffff 356deg,
+      rgba(154, 174, 255, 0.28) 360deg
+    ) border-box !important;
+  box-shadow:
+    inset 0 1px 0 rgba(235, 250, 255, 0.3),
+    0 0 84px rgba(102, 36, 200, 0.45),
+    0 24px 80px rgba(0, 4, 20, 0.8) !important;
+  animation:
+    oa-pop-spring 0.44s cubic-bezier(0.2, 0.88, 0.28, 1) both,
+    oa-edge-orbit 4.8s linear infinite !important;
+}
+
+body .modal-button-container {
+  animation: oa-ribbon-bounce 0.56s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+body .popover.hover-popover,
+body .menu,
+body .suggestion-container {
+  --edge-angle: 0deg;
+  border-radius: 19px !important;
+  border: 1.5px solid transparent !important;
+  color: #ffffff !important;
+  background:
+    radial-gradient(240px circle at 22% 14%, rgba(79, 243, 255, 0.22), transparent 64%) padding-box,
+    linear-gradient(142deg, rgba(14, 52, 86, 0.97), rgba(20, 22, 58, 0.98) 58%, rgba(44, 22, 82, 0.98)) padding-box,
+    conic-gradient(
+      from var(--edge-angle),
+      rgba(155, 172, 255, 0.3) 0deg,
+      rgba(155, 172, 255, 0.2) 215deg,
+      #c08cff 294deg,
+      #63c2ff 324deg,
+      #4ff3ff 344deg,
+      #ffffff 355deg,
+      rgba(155, 172, 255, 0.3) 360deg
+    ) border-box !important;
+  box-shadow:
+    inset 0 1px 0 rgba(235, 252, 255, 0.34),
+    0 0 36px rgba(79, 243, 255, 0.28),
+    0 16px 42px rgba(1, 6, 24, 0.76) !important;
+  animation:
+    oa-pop-spring 0.36s cubic-bezier(0.22, 1.32, 0.36, 1) both,
+    oa-edge-orbit 3.6s linear infinite !important;
+}
+
+body .menu-item {
+  border-radius: 11px !important;
+  border: 1px solid transparent;
+  color: #f4fbff !important;
+  transition: background 0.16s ease, border-color 0.16s ease, transform 0.2s var(--oa-spring);
+  animation: oa-pill-pop 0.3s var(--oa-spring) both;
+}
+
+body .menu-item.selected,
+body .menu-item:hover {
+  background: rgba(56, 102, 160, 0.54) !important;
+  border-color: rgba(130, 240, 255, 0.58) !important;
+}
+
+body .metadata-container,
+body .callout,
+body .canvas-node-content {
+  --edge-angle: 0deg;
+  border-radius: 20px !important;
+  border: 1.5px solid transparent !important;
+  color: #ffffff !important;
+  background:
+    radial-gradient(240px circle at 18% 12%, rgba(79, 243, 255, 0.2), transparent 64%) padding-box,
+    linear-gradient(148deg, rgba(16, 58, 92, 0.86), rgba(18, 22, 56, 0.92) 58%, rgba(44, 22, 82, 0.92)) padding-box,
+    conic-gradient(
+      from var(--edge-angle),
+      rgba(153, 137, 247, 0.32) 0deg,
+      rgba(153, 137, 247, 0.2) 220deg,
+      rgba(192, 140, 255, 0.78) 278deg,
+      #c08cff 310deg,
+      #4ff3ff 344deg,
+      #ffffff 355deg,
+      rgba(153, 137, 247, 0.32) 360deg
+    ) border-box !important;
+  box-shadow:
+    inset 0 1px 0 rgba(232, 248, 255, 0.32),
+    inset 0 -1px 0 rgba(6, 6, 26, 0.7),
+    0 10px 26px rgba(2, 8, 26, 0.55) !important;
+  animation: oa-edge-orbit 6s linear infinite !important;
+  transition: transform 0.22s var(--oa-spring), box-shadow 0.22s ease !important;
+}
+
+body .metadata-container:hover,
+body .callout:hover,
+body .canvas-node.is-focused .canvas-node-content,
+body .canvas-node:hover .canvas-node-content {
+  animation-duration: 2.8s !important;
+  box-shadow:
+    inset 0 1px 0 rgba(240, 252, 255, 0.44),
+    0 0 30px rgba(79, 243, 255, 0.3),
+    0 14px 36px rgba(1, 6, 22, 0.66) !important;
+}
+
+body .metadata-container {
+  padding: 14px 16px !important;
+}
+
+body .callout {
+  padding: 13px 16px !important;
+}
+
+/* ── 6. INTERACTIVE CONTROLS, NAV ITEMS, CODE & TABLES ───────────────────── */
+body button,
+body select.dropdown {
+  border-radius: 999px !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(154, 226, 255, 0.38) !important;
+  background: linear-gradient(148deg, rgba(255, 255, 255, 0.1), rgba(16, 36, 74, 0.92)) !important;
+  box-shadow: inset 0 1px 0 rgba(235, 250, 255, 0.24) !important;
+  transition: border-color 0.18s ease, box-shadow 0.2s ease, transform 0.18s var(--oa-spring) !important;
+}
+
+body button:hover,
+body select.dropdown:hover {
+  border-color: #4ff3ff !important;
+  box-shadow: 0 0 16px rgba(79, 243, 255, 0.32) !important;
+}
+
+body button.mod-cta {
+  background: linear-gradient(108deg, #0d6e96, #532c9e) !important;
+  color: #ffffff !important;
+  border-color: rgba(146, 244, 255, 0.68) !important;
+}
+
+body input[type="search"],
+body input[type="text"],
+body .prompt-input {
+  border-radius: 14px !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(154, 226, 255, 0.36) !important;
+  background: rgba(6, 18, 44, 0.88) !important;
+}
+
+body input[type="search"]:focus,
+body input[type="text"]:focus,
+body .prompt-input:focus {
+  border-color: #4ff3ff !important;
+  box-shadow: 0 0 0 3px rgba(79, 243, 255, 0.22) !important;
+}
+
+body .nav-file-title,
+body .nav-folder-title,
+body .tree-item-self {
+  border-radius: 12px !important;
+  color: #eef9ff !important;
+  border: 1px solid transparent;
+  transition: background 0.16s ease, border-color 0.16s ease, transform 0.18s var(--oa-spring);
+}
+
+body .nav-file-title:hover,
+body .nav-folder-title:hover,
+body .tree-item-self:hover {
+  color: #ffffff !important;
+  border-color: rgba(79, 243, 255, 0.42);
+}
+
+body .nav-file-title.is-active,
+body .tree-item-self.is-active {
+  background: linear-gradient(104deg, rgba(16, 114, 152, 0.78), rgba(102, 48, 178, 0.78)) !important;
+  border-color: rgba(146, 244, 255, 0.68) !important;
+  color: #ffffff !important;
+  box-shadow: inset 0 1px 0 rgba(240, 252, 255, 0.32), 0 0 16px rgba(79, 243, 255, 0.26) !important;
+}
+
+body .markdown-rendered pre,
+body .HyperMD-codeblock {
+  background-color: rgba(5, 16, 40, 0.9) !important;
+  border-color: rgba(146, 226, 255, 0.32) !important;
+  border-radius: 14px;
+}
+
+body .markdown-rendered blockquote {
+  border-left: 3px solid #4ff3ff !important;
+  background: rgba(79, 243, 255, 0.1) !important;
+  border-radius: 0 14px 14px 0 !important;
+  padding: 0.65rem 1rem !important;
+}
+
+body .markdown-rendered table {
+  border: 1px solid rgba(146, 226, 255, 0.36) !important;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+body .markdown-rendered th {
+  background: linear-gradient(105deg, rgba(14, 78, 116, 0.8), rgba(76, 36, 134, 0.8)) !important;
+  color: #ffffff !important;
+}
+
+body .status-bar {
+  background: linear-gradient(90deg, rgba(7, 58, 92, 0.94), rgba(50, 20, 94, 0.94)) !important;
+  border-top: 1px solid rgba(146, 226, 255, 0.38) !important;
+  color: #e8f9ff !important;
+  backdrop-filter: blur(8px) saturate(140%) !important;
+}
+
+/* ── 7. REDUCED MOTION COMPLIANCE ────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  body .modal,
+  body .prompt,
+  body .popover.hover-popover,
+  body .menu,
+  body .suggestion-container,
+  body .metadata-container,
+  body .callout,
+  body .canvas-node-content,
+  body .workspace-tab-header.is-active,
+  body .view-actions,
+  body .nav-buttons-container,
+  body .modal-button-container,
+  body .menu-item {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,588 @@
+.\" Manpage for bipartite-ingest(1)
+.\" View locally with: man -l man/man1/bipartite-ingest.1
+.TH BIPARTITE-INGEST 1 "2026-11-29" "obsidian-bipartite-vault 0.2.0" "Vanguard Vault Manual"
+.SH NAME
+bipartite-ingest \- universal drop-in file ingestion, content-addressed blob storage, and edge-case handling for the 3D Spherical Bipartite Obsidian Vault
+.SH SYNOPSIS
+.B uv run bipartite
+.RB [ \-\-vault
+.IR DIR ]
+.B ingest
+.RI [ INPUT_PATH ]
+.RB [ \-r | \-\-recursive ]
+.RB [ \-\-partition
+.BR U | V | daily ]
+.RB [ \-\-entities
+.IR ENTITY ... ]
+.RB [ \-\-tags
+.IR TAG ... ]
+.RB [ \-\-dry\-run ]
+.RB [ \-\-archive ]
+.br
+.B uv run bipartite
+.RB [ \-\-vault
+.IR DIR ]
+.B hud
+.RB [ \-\-host
+.BR 127.0.0.1 | ::1 ]
+.RB [ \-\-port
+.IR PORT ]
+.br
+.B uv run bipartite
+.RB [ \-\-vault
+.IR DIR ]
+.B catalog
+.RB [ \-\-media
+.IR CLASS ]
+.RB [ \-\-json ]
+.br
+.B uv run bipartite
+.RB [ \-\-vault
+.IR DIR ]
+.B audit
+.RB [ \-\-strict ]
+.RB [ \-\-max\-stub\-kb
+.IR N ]
+.RB [ \-\-json ]
+.br
+.B uv run bipartite
+.RB [ \-\-vault
+.IR DIR ]
+.B fix\-uu
+.RB [ \-\-dry\-run | \-\-apply ]
+.SH DESCRIPTION
+.B bipartite ingest
+is the universal file-intake pipeline for the
+.B obsidianSkeleton
+bipartite knowledge vault.
+It accepts arbitrary local files (PDFs, photos, HTML archives, Office documents,
+structured data, source code, audio, video, archives, raw Markdown, and
+structured JSON/JSONL/CSV drop-in manifests), organizes them without bloating
+Obsidian's markdown index, and enforces the strict bipartite graph invariant
+(\fIU\fR \(<> \fIV\fR only).
+.PP
+Raw binary payloads are stream-hashed with SHA-256 and stored immutably in a
+SeaweedFS-ready content-addressed blob store
+.RI ( _blobs/sha256/aa/bb/<sha256><ext> ),
+indexed in
+.IR _catalog/manifest.jsonl ,
+and represented inside Obsidian solely by lightweight Partition
+.I V
+metadata stubs (< 64 KB) under
+.IR 03_Sources/ .
+Each stub links strictly outward (\fIV\fR \(-> \fIU\fR) to one or more
+Partition
+.I U
+entity notes under
+.IR 03_Entities/
+(auto-scaffolding media collection hubs such as
+.I Collection \- PDF Documents
+when no custom entity is supplied).
+.PP
+This system is intentionally engineered as a lightweight
+.B organize-and-present skeleton
+ready to scale into ranking and Retrieval-Augmented Generation (RAG).
+Every stub and catalog entry embeds inert pipeline hooks:
+.IP
+.EX
+pipeline:
+  stage: organized
+  rag_status: pending
+  rank_score: null
+  embedding_model: null
+  chunk_count: 0
+.EE
+.SH OPTIONS
+.TP
+.BI \-\-vault " DIR"
+Path to the Obsidian vault root. Defaults to the current working directory.
+.TP
+.I INPUT_PATH
+Single file or directory to ingest. Defaults to
+.IR 00_Inbox .
+.TP
+.BR \-r ", " \-\-recursive
+Recursively descend subdirectories of
+.IR INPUT_PATH .
+Each nested subdirectory automatically adds a Partition
+.I U
+topic entity named
+.RI \(lq Folder\ \-\ <subpath> \(rq
+so folder hierarchy is preserved on the 3D bipartite sphere.
+.TP
+.BI \-\-partition " U|V|daily"
+Override destination partition when ingesting raw Markdown
+.RI ( .md )
+files:
+.B U
+routes to
+.IR 03_Entities/ ,
+.B V
+routes to
+.IR 03_Sources/ ,
+and
+.B daily
+routes to
+.IR 01_Daily/ .
+Ignored for non-Markdown universal files (which always materialize as Partition
+.I V
+stubs).
+.TP
+.BI \-\-entities " ENTITY ..."
+One or more Partition
+.I U
+entity names to tether every ingested file stub to, in addition to its default
+media-collection entity. Missing entities are auto-scaffolded in
+.IR 03_Entities/ .
+.TP
+.BI \-\-tags " TAG ..."
+Additional frontmatter tags appended to generated stubs and catalog entries.
+.TP
+.B \-\-dry\-run
+Simulate ingestion and print planned blob, stub, entity, and archive actions
+without writing to disk or mutating
+.IR _blobs/ ,
+.IR _catalog/ ,
+or vault notes.
+.TP
+.B \-\-archive
+Move successfully processed drop-in files into
+.I 00_Inbox/_processed/<UTC_TIMESTAMP>_<filename>
+after ingestion.
+.SH SUPPORTED FILE CLASSES
+Files are classified by lowercase extension and MIME type in
+.IR tools/bipartite/extractors.py :
+.TP
+.B pdf (.pdf)
+Extracts page count, encryption flag, PDF title/author/subject, and a first-page
+text preview (capped at 500 characters) via
+.BR pypdf .
+Default hub:
+.IR "Collection - PDF Documents" .
+.TP
+.B photo (.jpg .jpeg .png .webp .gif .bmp .tif .tiff .svg .avif .heic .heif .ico)
+Extracts pixel dimensions, aspect ratio, format, color mode, and GPS-stripped
+EXIF camera tags via
+.B Pillow
+(or
+.I viewBox/width/height
+for SVG).
+Default hub:
+.IR "Collection - Visual Media" .
+.TP
+.B html (.html .htm .xhtml .mhtml)
+Extracts
+.IR <title> ,
+meta description, canonical URL, top
+.I h1/h2
+headings, and script-free readable excerpt using stdlib
+.BR html.parser .
+Default hub:
+.IR "Collection - Web Archives" .
+.TP
+.B document (.txt .rtf .rst .docx .xlsx .pptx .odt .epub)
+Extracts ZIP-XML core metadata (title, creator, slide/sheet count) for Office
+files or line/character counts and snippet for plain text.
+Default hub:
+.IR "Collection - Documents" .
+.TP
+.B data (.json .jsonl .csv .tsv .yaml .yml .toml .xml .sql)
+Structured payloads conforming to
+.I schemas/dropin.schema.json
+or bipartite edge CSV headers are expanded into Partition
+.I U/V
+records; arbitrary data dumps are stored as content-addressed
+.B data
+stubs.
+Default hub:
+.IR "Collection - Structured Data" .
+.TP
+.B code, audio, video, archive
+Classified into respective collections
+.RI ( "Collection - Source Code" ,
+.IR "Collection - Audio Media" ,
+.IR "Collection - Video Media" ,
+.IR "Collection - Archives" )
+with content-addressed storage and MIME/size metadata.
+.SH EDGE CASES AND UNPREPARED FILE BEHAVIOR
+This section documents exact system behavior when encountering unexpected,
+malformed, hostile, oversized, or unsupported files.
+.SS 1. Unknown Extensions and Extensionless Binaries
+Files with unrecognized extensions (e.g.,
+.IR .dwg ,
+.IR .psd ,
+.IR .bin ,
+proprietary instrument dumps) or no extension at all are
+.B never rejected
+by CLI ingestion.
+They fall back to:
+.RS
+.IP \(bu 2
+.BR media_class :
+.I file
+.IP \(bu 2
+.BR content_type :
+.I application/octet-stream
+(or OS MIME guess if registered)
+.IP \(bu 2
+.BR default_entity :
+.I Collection \- General Files
+.RE
+The raw bytes are stream-hashed, stored verbatim under
+.IR _blobs/sha256/ ,
+indexed in
+.IR _catalog/manifest.jsonl ,
+and given a clean Partition
+.I V
+stub so no dropped data is silently lost.
+.SS 2. Extension-vs-Content Mismatch and Corrupted Files
+If a file is misnamed (e.g., an HTML error page saved as
+.IR paper.pdf ,
+or a truncated
+.IR photo.jpg ),
+the format-specific extractor catches all parser exceptions without aborting
+the batch.
+The stub is still created, the blob is still preserved verbatim, and
+.I media_meta.extractor_note
+records the fallback reason (for example,
+.I "Fallback PDF metadata only (PdfStreamError)"
+or
+.IR "Image metadata fallback (UnidentifiedImageError)" ).
+.SS 3. Encrypted or Scanned Image-Only PDFs
+.IP \(bu 2
+.B Encrypted PDFs:
+Detected via
+.IR reader.is_encrypted .
+Text extraction is skipped cleanly,
+.I media_meta.encrypted
+is set to
+.IR true ,
+and the encrypted binary is preserved untouched in
+.IR _blobs/ .
+.IP \(bu 2
+.B Scanned / OCR-needed PDFs:
+Produce an empty
+.I preview_excerpt
+while retaining page count, SHA-256, and
+.IR pipeline.rag_status:\ pending
+so downstream OCR/RAG workers can process them later without blocking
+organization today.
+.SS 4. Modern or Exotic Image Codecs (HEIC, HEIF, AVIF, Camera RAW)
+Because optional native C codecs (such as
+.I pillow-heif
+or
+.IR rawpy )
+are intentionally omitted from the minimal skeleton environment,
+.B Pillow
+may raise
+.I UnidentifiedImageError
+for HEIC/AVIF/CR3/NEF files.
+The file is still classified as
+.B photo
+(or
+.B file
+for RAW), stored in
+.IR _blobs/ ,
+and cataloged with
+.IR media_meta.extractor_note .
+Note that browsers may not render inline thumbnails for un-transcoded HEIC/RAW
+blobs in the HUD; clicking
+.I "Open Raw Local Blob"
+still retrieves the original file.
+.SS 5. Sensitive EXIF Metadata (GPS Stripping vs. Immutable Blobs)
+Photo metadata extraction uses a strict allow-list
+.RI ( Make ,
+.IR Model ,
+.IR DateTimeOriginal ,
+.IR DateTime ,
+.IR Software ,
+.IR LensModel ).
+GPS coordinates
+.RI ( GPSInfo )
+and maker notes are
+.B stripped
+from generated Markdown stubs and
+.IR _catalog/manifest.jsonl .
+.B IMPORTANT:
+The raw binary stored in
+.I _blobs/sha256/
+is kept bit-for-bit identical to preserve cryptographic SHA-256 integrity;
+if strict binary scrubbing is required prior to archival, strip EXIF before
+dropping files into
+.IR 00_Inbox/ .
+.SS 6. Zero-Byte (Empty) Files
+.IP \(bu 2
+.B CLI ingestion:
+Zero-byte files hash to the empty SHA-256 digest
+.RI ( e3b0c44298fc1c14... ),
+deduplicate to a single 0-byte blob, and generate a valid stub.
+.IP \(bu 2
+.B Vanguard HUD (POST /api/ingest):
+Explicitly rejects empty uploads with
+.B HTTP 400 Bad Request
+.RI ( "Empty upload body" ).
+.SS 7. Oversized Files and Memory / WebGL Guardrails
+.IP \(bu 2
+.B Large text/code/JSON/CSV files (> 5 MB):
+Skip in-memory text excerpting to prevent memory spikes and oversized stubs;
+only SHA-256, MIME type, and byte size are recorded.
+.IP \(bu 2
+.B Large HUD uploads (> 100 MB):
+Rejected with
+.B HTTP 413 Request Entity Too Large
+.RI ( MAX_UPLOAD_BYTES ).
+Ingest multi-hundred-MB or multi-GB media/archives via the CLI
+.RB ( "uv run bipartite ingest" ),
+which stream-hashes in 64 KB chunks with constant memory usage.
+.IP \(bu 2
+.B Oversized Markdown notes (> 64 KB in 03_Sources/):
+Flagged with warning
+.I OVERSIZED_SOURCE_STUB
+by
+.B bipartite audit
+to keep Obsidian's Three.js 3D Graph locked at 60 FPS.
+.SS 8. Untrusted HTML, SVG, and Wikilink Injection
+.IP \(bu 2
+.B Script/style stripping:
+HTML extraction ignores
+.IR <script> ,
+.IR <style> ,
+.IR <noscript> ,
+and inline
+.IR <svg>
+tags.
+.IP \(bu 2
+.B Wikilink sanitization:
+Double-bracket tokens
+.RI ( [[
+and
+.IR ]] )
+are stripped from extracted preview excerpts before writing Markdown stubs so
+untrusted PDFs or HTML pages cannot inject accidental or illegal graph edges.
+.IP \(bu 2
+.B Sandboxed HUD blob serving:
+When serving
+.I text/html
+or
+.I image/svg+xml
+via
+.IR /api/blob/<sha256> ,
+the HUD sets
+.I "Content-Security-Policy: sandbox"
+and
+.I "X-Content-Type-Options: nosniff"
+so archived web payloads cannot execute scripts against the local HUD origin.
+.SS 9. Arbitrary JSON/CSV Files vs. Bipartite Drop-In Manifests
+Before expanding a
+.IR .json ,
+.IR .jsonl ,
+or
+.I .csv
+file as a batch manifest,
+.BR is_bipartite_dropin_manifest ()
+inspects its schema markers
+.RI ( record_type ,
+bundle keys
+.IR entities/sources/daily ,
+or CSV columns
+.IR source_title / entity_title / source / entity ).
+.IP \(bu 2
+Files
+.B not
+matching the manifest heuristic (such as telemetry dumps, exported datasets, or
+config files) are safely routed to universal file ingestion as
+.B data
+stubs.
+.IP \(bu 2
+Manifest files containing malformed JSON lines emit a non-fatal warning
+.RI ( "invalid JSON" )
+and skip only the broken line.
+.IP \(bu 2
+CSV files whose columns accidentally include a column named
+.I source
+or
+.I entity
+will trigger manifest expansion; wrap or rename headers if you want the raw
+CSV stored as an opaque
+.B data
+blob instead.
+.SS 10. Duplicate Content and Filename Collisions
+.IP \(bu 2
+.B Byte-identical duplicates:
+Detected by SHA-256. No second copy is written to
+.IR _blobs/ ,
+the report logs
+.IR "Deduplicated existing blob" ,
+and the stub/catalog entry is idempotently updated without clobbering existing
+human prose in linked Partition
+.I U
+entities.
+.IP \(bu 2
+.B Different files sharing a filename (e.g., IMG_0001.jpg):
+.BR _choose_collision_free_stem ()
+compares the incoming SHA-256 against the existing stub's
+.I seaweedfs.sha256
+field. When hashes differ, the new stub is named
+.RI \(lq <Title>\ (<sha256[:8]>).md \(rq
+so neither file overwrites the other.
+.SS 11. Hostile Filenames, Unicode, and Non-UTF8 Text
+.IP \(bu 2
+Obsidian-illegal and filesystem-unsafe characters
+.RI ( \e\ /\ :\ *\ ?\ "\ <\ >\ |\ #\ ^\ [\ ] )
+are collapsed to spaces via
+.BR safe_filename (),
+falling back to
+.I Untitled
+if nothing remains.
+.IP \(bu 2
+Text/HTML/JSON readers decode using UTF-8 with
+.I errors="ignore"
+so legacy Latin-1, Windows-1252, or mixed-encoding files never crash ingestion.
+.SS 12. Raw Markdown with Corrupt Frontmatter or Illegal Links
+When raw
+.I .md
+files are dropped into
+.IR 00_Inbox/ :
+.IP \(bu 2
+Malformed YAML frontmatter emits a warning and regenerates clean compliant
+frontmatter without discarding the note body.
+.IP \(bu 2
+Same-partition links (\fIU\fR \(-> \fIU\fR or \fIV\fR \(-> \fIV\fR) emit an
+ingestion warning; run
+.B "uv run bipartite audit --strict"
+to inspect violations and
+.B "uv run bipartite fix-uu --apply"
+to convert illegal entity-to-entity links into mediated
+.I U \(<> V \(<> U
+bridges under
+.IR 03_Sources/MED_*.md .
+.SS 13. Ignored Inbox Paths, Symlinks, and Archive Collisions
+.IP \(bu 2
+Directory scans automatically skip hidden dotfiles
+.RI ( .* )
+and reserved folders
+.RI ( _processed/ ,
+.IR examples/ ,
+.IR _attachments/ ).
+Pass an explicit file path to ingest a file stored inside those directories.
+.IP \(bu 2
+With
+.BR \-\-archive ,
+consumed files are prefixed with a UTC timestamp
+.RI ( YYYYMMDDTHHMMSSZ_ )
+in
+.I 00_Inbox/_processed/
+to avoid overwriting previously archived files of the same name.
+.SS 14. Vanguard Network Isolation Violations (HUD)
+Per
+.BR vanguard-sovereign-telemetry-isolation ,
+.B bipartite hud
+strictly validates its bind address with
+.BR validate_loopback_host ().
+Passing
+.IR 0.0.0.0 ,
+an empty string, a LAN IP (e.g.
+.IR 10.10.10.233 ),
+or any public hostname aborts immediately with exit status
+.B 2
+and
+.IR "[VANGUARD ISOLATION BLOCK]" .
+Only
+.I 127.0.0.1
+(or
+.I localhost
+normalized to
+.IR 127.0.0.1 )
+and
+.I ::1
+are permitted.
+.SH FILES
+.TP
+.I 00_Inbox/
+Staging drop-in directory for incoming raw files and manifests.
+.TP
+.I 00_Inbox/_processed/
+Timestamped archive for drop-in files moved when
+.B \-\-archive
+is specified.
+.TP
+.I _blobs/sha256/<aa>/<bb>/<sha256><ext>
+Immutable content-addressed local binary store (SeaweedFS 1:1 sync ready).
+Excluded from Git and Obsidian indexing via
+.I .gitignore
+and
+.I .obsidian/app.json
+.RI ( userIgnoreFilters ).
+.TP
+.I _catalog/manifest.jsonl
+Deduplicated JSONL inventory of organized files, extracted metadata, and inert
+RAG/ranking hooks.
+.TP
+.I 03_Sources/
+Partition
+.I V
+lightweight provenance stubs (< 64 KB) and
+.I MED_*.md
+mediation bridges.
+.TP
+.I 03_Entities/
+Partition
+.I U
+canonical synthesis entities and auto-managed media collection hubs.
+.TP
+.I 01_Daily/
+Partition
+.I V
+temporal execution anchor notes.
+.SH EXIT STATUS
+.TP
+.B 0
+Command completed cleanly (or
+.B audit
+found zero errors, and zero warnings under
+.BR \-\-strict ).
+.TP
+.B 1
+.B audit
+detected bipartite invariant violations, frontmatter errors, or (with
+.BR \-\-strict )
+warnings such as dangling links or oversized stubs.
+.TP
+.B 2
+Invalid input path (file/directory not found) or
+.B Vanguard Isolation Block
+triggered by a non-loopback HUD bind address.
+.SH EXAMPLES
+Preview recursive ingestion of mixed files dropped into
+.IR 00_Inbox/ :
+.PP
+.EX
+uv run bipartite ingest 00_Inbox --recursive --dry-run
+.EE
+.PP
+Ingest a folder of PDFs, photos, and HTML snapshots, tether to a custom
+Partition
+.I U
+entity, archive consumed files, and verify strict bipartite compliance:
+.PP
+.EX
+uv run bipartite ingest 00_Inbox --recursive --entities "Field Archive" --archive
+uv run bipartite audit --strict
+.EE
+.PP
+Inspect organized PDFs ready for future RAG chunking as JSON:
+.PP
+.EX
+uv run bipartite catalog --media pdf --json
+.EE
+.PP
+Launch the strictly loopback Vanguard Tactile Glass presentation HUD:
+.PP
+.EX
+uv run bipartite hud --host 127.0.0.1 --port 8088
+.EE
+.SH SEE ALSO
+.BR AGENTS.md ,
+.BR README.md ,
+.BR docs/3D_GRAPH_SETUP.md ,
+.BR schemas/dropin.schema.json

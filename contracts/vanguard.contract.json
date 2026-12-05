@@ -1,0 +1,98 @@
+{
+  "contract_version": "2.0.0",
+  "system": "vanguard-passive-archive-manipulator",
+  "mode": "passive-archive-hover-organize-detach",
+  "description": "Hard operational, security, ontological, Obsidian Properties, storage, and future-scaling boundary contracts for Vanguard v3 Passive Archive Manipulator.",
+  "boundaries": {
+    "network_isolation": {
+      "id": "BND-NET-01",
+      "policy": "vanguard-sovereign-telemetry-isolation",
+      "allowed_bind_hosts": ["127.0.0.1", "::1"],
+      "prohibited_bind_hosts": ["0.0.0.0", "", "::", "LAN_IP", "PUBLIC_IP"],
+      "html_svg_preview_csp": "sandbox",
+      "nosniff_header": true,
+      "enforcement": "Hard fail with exit code 2 before socket creation on any non-loopback host."
+    },
+    "filesystem_scope": {
+      "id": "BND-FS-02",
+      "write_root": "TARGET_ARCHIVE_ROOT_ONLY",
+      "tool_code_in_archive": "PROHIBITED",
+      "managed_directories": [
+        "01_Daily/",
+        "02_Files/",
+        "03_Entities/",
+        "03_Sources/",
+        "99_Templates/",
+        "_catalog/",
+        "_quarantine/",
+        "_deferred/"
+      ],
+      "obsidian_ignored_directories": [
+        "_blobs/",
+        "_catalog/",
+        "_quarantine/",
+        "_deferred/"
+      ],
+      "enforcement": "All writes stay strictly inside the hovered --target archive. System roots, protected obsidian_Main, and the tool's own source directory are hard-blocked. Zero manipulator code is copied into target archives."
+    },
+    "bipartite_ontology": {
+      "id": "BND-GRAPH-03",
+      "invariant": "dichotomia (strict bipartite U <-> V) + flat Obsidian Properties",
+      "partitions": {
+        "U": {
+          "directory": "03_Entities/",
+          "required_frontmatter": { "type": "entity", "graph_partition": "U" },
+          "manifest_note": "03_Entities/Archive Manifest.md",
+          "color_hex": "#DC2626"
+        },
+        "V_sources": {
+          "directory": "03_Sources/",
+          "required_frontmatter": { "type": "source", "graph_partition": "V" },
+          "color_hex": "#3DFAFF"
+        },
+        "V_daily": {
+          "directory": "01_Daily/",
+          "required_frontmatter": { "type": "source", "graph_partition": "V", "source_kind": "daily" },
+          "color_hex": "#FFD46D"
+        }
+      },
+      "allowed_edges": ["V -> U", "U -> V"],
+      "prohibited_edges": ["U -> U", "V -> V"],
+      "obsidian_properties": "FLAT_SCALAR_OR_LIST_ONLY (zero nested YAML dicts)",
+      "remediation": "Automatic U -> U conversion into mediated 03_Sources/MED_<A>__<B>.md Partition V bridges."
+    },
+    "storage_and_webgl_performance": {
+      "id": "BND-STORE-04",
+      "organized_file_template": "02_Files/<Domain>/<MediaClass>/<filename>",
+      "source_stub_template": "03_Sources/<Domain>/<MediaClass>/<stem>.md",
+      "optional_blob_mirror": "_blobs/sha256/<aa>/<bb>/<sha256><ext>",
+      "seaweedfs_key_template": "blobs/<media_class>/<sha256><ext>",
+      "max_source_stub_bytes": 65536,
+      "max_inline_text_extract_bytes": 5242880,
+      "exif_gps_in_metadata": "STRIPPED",
+      "binary_immutability": "BIT_EXACT_SHA256",
+      "enforcement": "Verify command re-hashes every organized file in 02_Files/ (and optional _blobs/) against manifest SHA-256; audit warns on > 64 KB stubs."
+    },
+    "future_rag_and_seaweedfs_hooks": {
+      "id": "BND-SCALE-05",
+      "status": "FUTURE_OPTIONAL_INERT_HOOKS",
+      "current_stage": "organized",
+      "obsidian_manifest_path": "03_Entities/Archive Manifest.md",
+      "obsidian_base_path": "00_Archive_Index.base",
+      "catalog_stream_path": "_catalog/manifest.jsonl",
+      "session_receipts_path": "_catalog/sessions/",
+      "future_features_plan": "docs/FUTURE_FEATURES_PLAN.md",
+      "pipeline_hook_schema": {
+        "pipeline_stage": ["staged", "organized", "indexed", "ranked"],
+        "rag_policy": ["rag_eligible", "metadata_only", "rag_blocked"],
+        "rag_status": ["pending", "metadata_only", "blocked", "chunked", "embedded", "failed"],
+        "rank_score": "float | null",
+        "embedding_model": "string | null",
+        "chunk_count": "integer >= 0",
+        "seaweedfs_bucket_key": "string",
+        "seaweedfs_sync_allowed": "boolean"
+      },
+      "extension_contract": "Future SeaweedFS offload and RAG/ranking workers MUST consume _catalog/manifest.jsonl and 02_Files/ read-only, respect rag_policy and seaweedfs_sync_allowed gates, and never touch _quarantine/ or break BND-GRAPH-03."
+    }
+  }
+}

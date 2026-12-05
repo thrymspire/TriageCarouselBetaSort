@@ -1,0 +1,531 @@
+/* ==========================================================================
+   Optical Atlas — uixNinja Tactile Glass Motion, Full Ribbon Bounce & Threads
+   ========================================================================== */
+
+/* Houdini typed angle for smooth 60fps cyan-violet perimeter edge beams */
+@property --edge-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes edge-beam-orbit {
+  from {
+    --edge-angle: 0deg;
+  }
+  to {
+    --edge-angle: 360deg;
+  }
+}
+
+/* Traversing Cyan-Violet Glowing Edge Beam (Card Dialog, Spotlight, Tiles, Ribbons, Study) */
+.card-dialog,
+.spot-card,
+.catalog-tile,
+.study-card {
+  --edge-angle: 0deg;
+}
+
+/* Popped-out Entry Card & Spotlight Hero: continuous orbiting cyan + violet edge beam */
+.card-dialog {
+  border: 1.5px solid transparent;
+  background:
+    radial-gradient(ellipse 80% 50% at 15% 0%, rgba(34, 211, 238, 0.14), transparent 55%) padding-box,
+    linear-gradient(152deg, #111b3a 0%, #13112d 60%, #1a1236 100%) padding-box,
+    conic-gradient(
+      from var(--edge-angle),
+      rgba(154, 174, 255, 0.24) 0deg,
+      rgba(154, 174, 255, 0.18) 125deg,
+      color-mix(in srgb, var(--b) 72%, transparent) 160deg,
+      var(--b) 182deg,
+      rgba(154, 174, 255, 0.2) 205deg,
+      rgba(154, 174, 255, 0.18) 268deg,
+      var(--b) 305deg,
+      #5ab8ff 330deg,
+      var(--a) 347deg,
+      #ecfeff 356deg,
+      rgba(154, 174, 255, 0.24) 360deg
+    ) border-box;
+  animation: edge-beam-orbit 5.2s linear infinite;
+}
+
+.spot-card {
+  border: 1.5px solid transparent;
+  background:
+    radial-gradient(260px circle at var(--px, 22%) var(--py, 18%), rgba(68, 226, 255, 0.22), transparent 64%) padding-box,
+    linear-gradient(126deg, rgba(20, 102, 134, 0.44), rgba(62, 34, 114, 0.58) 76%) padding-box,
+    linear-gradient(#131b3c, #131b3c) padding-box,
+    conic-gradient(
+      from var(--edge-angle),
+      rgba(155, 172, 255, 0.24) 0deg,
+      rgba(155, 172, 255, 0.16) 200deg,
+      color-mix(in srgb, var(--b) 65%, transparent) 248deg,
+      var(--b) 288deg,
+      #5bbaff 322deg,
+      var(--a) 344deg,
+      #f0feff 355deg,
+      rgba(155, 172, 255, 0.24) 360deg
+    ) border-box;
+  animation: edge-beam-orbit 3.6s linear infinite;
+}
+
+/* Soft luminous cyan-violet halo hugging the spotlight card border */
+.spot-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2.5px;
+  pointer-events: none;
+  z-index: 2;
+  background: conic-gradient(
+    from var(--edge-angle),
+    transparent 0deg,
+    transparent 225deg,
+    color-mix(in srgb, var(--b) 80%, transparent) 278deg,
+    #58b8ff 318deg,
+    var(--a) 342deg,
+    #f0feff 355deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  filter: blur(2.5px) drop-shadow(0 0 9px color-mix(in srgb, var(--a) 80%, transparent));
+  animation: edge-beam-orbit 3.6s linear infinite;
+}
+
+/* Index Field Cards: subtle slow cyan-purple edge trace at rest, vivid orbiting beam on hover/focus */
+.catalog-tile {
+  border: 1.5px solid transparent;
+  background:
+    radial-gradient(240px circle at var(--px, 30%) var(--py, 10%), color-mix(in srgb, var(--a) 22%, rgba(130, 135, 255, 0.2)), transparent 66%) padding-box,
+    linear-gradient(148deg, rgba(22, 56, 86, 0.62), rgba(16, 16, 40, 0.94) 62%, rgba(36, 20, 62, 0.94)) padding-box,
+    conic-gradient(
+      from var(--edge-angle),
+      rgba(153, 137, 247, 0.28) 0deg,
+      rgba(153, 137, 247, 0.2) 220deg,
+      color-mix(in srgb, var(--b) 60%, transparent) 275deg,
+      var(--b) 310deg,
+      var(--a) 345deg,
+      #e8fdff 355deg,
+      rgba(153, 137, 247, 0.28) 360deg
+    ) border-box;
+  animation: edge-beam-orbit 7.5s linear infinite;
+}
+
+.catalog-tile::before {
+  inset: -2px;
+  padding: 2.5px;
+  background: conic-gradient(
+    from var(--edge-angle),
+    transparent 0deg,
+    transparent 215deg,
+    color-mix(in srgb, var(--b) 72%, transparent) 272deg,
+    #58b8ff 316deg,
+    var(--a) 344deg,
+    #f2feff 355deg,
+    transparent 360deg
+  );
+  filter: blur(3.5px) drop-shadow(0 0 8px color-mix(in srgb, var(--a) 70%, transparent));
+  opacity: 0.35;
+  animation: edge-beam-orbit 7.5s linear infinite;
+}
+
+.catalog-tile:hover,
+.catalog-tile:focus-within {
+  border-color: transparent;
+  animation-duration: 2.8s;
+}
+
+.catalog-tile:hover::before,
+.catalog-tile:focus-within::before {
+  opacity: 1;
+  animation-duration: 2.8s;
+}
+
+/* Study Deck Card & Suspended Action Ribbons: matching cyan-violet perimeter beam */
+.study-card {
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(145deg, #103c66, #2a184d) padding-box,
+    conic-gradient(
+      from var(--edge-angle),
+      rgba(145, 168, 255, 0.26) 0deg,
+      rgba(145, 168, 255, 0.18) 215deg,
+      var(--b) 295deg,
+      var(--a) 344deg,
+      #ecfeff 355deg,
+      rgba(145, 168, 255, 0.26) 360deg
+    ) border-box;
+  animation: edge-beam-orbit 4.4s linear infinite;
+}
+
+.study-card[data-side="back"] {
+  background:
+    linear-gradient(145deg, #213468, #422266) padding-box,
+    conic-gradient(
+      from var(--edge-angle),
+      rgba(145, 168, 255, 0.26) 0deg,
+      rgba(145, 168, 255, 0.18) 215deg,
+      var(--a) 295deg,
+      var(--b) 344deg,
+      #f5e8ff 355deg,
+      rgba(145, 168, 255, 0.26) 360deg
+    ) border-box;
+}
+
+.action-ribbon,
+.card-ribbon {
+  --edge-angle: 0deg;
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(104deg, rgba(16, 54, 86, 0.96) 0%, rgba(28, 26, 72, 0.96) 48%, rgba(68, 34, 102, 0.96) 100%) padding-box,
+    conic-gradient(
+      from var(--edge-angle),
+      rgba(168, 158, 255, 0.34) 0deg,
+      rgba(168, 158, 255, 0.22) 225deg,
+      var(--b) 295deg,
+      var(--a) 342deg,
+      #edfeff 355deg,
+      rgba(168, 158, 255, 0.34) 360deg
+    ) border-box;
+  animation: edge-beam-orbit 4.2s linear infinite;
+}
+
+/* Live SVG Tether Layers */
+.optical-thread,
+#popupThread {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  pointer-events: none !important;
+  overflow: visible;
+  max-width: none;
+  max-height: none;
+}
+
+.optical-thread {
+  z-index: 11;
+  color: var(--a);
+}
+
+#popupThread .optical-thread {
+  position: fixed;
+}
+
+#popupThread[data-fallback="true"] {
+  z-index: 35;
+}
+
+.thread-line {
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 4px rgba(119, 214, 255, 0.88));
+}
+
+.thread-halo {
+  stroke-width: 7.5;
+  opacity: 0.28;
+  filter: blur(2.4px);
+}
+
+.optical-thread circle {
+  filter: drop-shadow(0 0 5px #8bf3ff);
+}
+
+#bodyThread .thread-line {
+  opacity: 0.72;
+}
+
+.thread-ignite .thread-line {
+  stroke-dasharray: 1;
+  animation: spin-thread 0.42s cubic-bezier(0.22, 0.85, 0.28, 1) both;
+}
+
+.thread-ignite circle {
+  animation: ignite-dot 0.34s 0.08s var(--ease-spring) both;
+}
+
+@keyframes spin-thread {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0.25;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes ignite-dot {
+  from {
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: scale(0.2);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.45);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ==========================================================================
+   Full Ribbon Bounce Choreography on Card Pop-Out
+   ========================================================================== */
+
+#entryCard[data-ribbon-bounce="in"] #cardActions {
+  transform-origin: 18% top;
+  animation:
+    ribbon-pop-bounce 0.64s cubic-bezier(0.22, 1, 0.36, 1) 0.075s both,
+    edge-beam-orbit 3.6s linear infinite;
+}
+
+#entryCard[data-ribbon-bounce="in"] #cardActions::before {
+  animation: ribbon-sheen-sweep 0.78s ease-out 0.18s both;
+}
+
+#entryCard[data-ribbon-bounce="in"] #cardActions button {
+  animation: ribbon-pill-pop 0.48s cubic-bezier(0.22, 1.38, 0.36, 1) calc(var(--i, 0) * 40ms + 115ms) both;
+}
+
+#entryCard[data-ribbon-bounce="out"] #cardActions {
+  transform-origin: 18% top;
+  animation:
+    ribbon-tuck-out 0.16s var(--ease-tuck) both,
+    edge-beam-orbit 3.6s linear infinite;
+}
+
+@keyframes ribbon-pop-bounce {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -22px, 0) scaleX(0.62) scaleY(0.72);
+    box-shadow: 0 0 0 rgba(34, 211, 238, 0);
+  }
+  42% {
+    opacity: 1;
+    transform: translate3d(0, 8px, 0) scaleX(1.07) scaleY(1.08);
+    box-shadow:
+      inset 0 1px 0 rgba(235, 252, 255, 0.55),
+      0 0 32px rgba(34, 211, 238, 0.52),
+      0 14px 28px rgba(1, 7, 22, 0.74);
+  }
+  64% {
+    transform: translate3d(0, -3.5px, 0) scaleX(0.975) scaleY(0.98);
+  }
+  81% {
+    transform: translate3d(0, 1.8px, 0) scaleX(1.016) scaleY(1.015);
+  }
+  92% {
+    transform: translate3d(0, -0.6px, 0) scaleX(0.996) scaleY(0.998);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes ribbon-tuck-out {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, -14px, 0) scaleX(0.78) scaleY(0.84);
+  }
+}
+
+@keyframes ribbon-pill-pop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0) scale(0.68);
+  }
+  58% {
+    opacity: 1;
+    transform: translate3d(0, 2.5px, 0) scale(1.1);
+  }
+  82% {
+    transform: translate3d(0, -1px, 0) scale(0.975);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes ribbon-sheen-sweep {
+  0% {
+    background-position: 120% 0;
+    opacity: 0.95;
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    background-position: -30% 0;
+    opacity: 0.52;
+  }
+}
+
+/* Spotlight Hero Specular Flash on Pop-Out */
+#entryCard[data-ribbon-bounce="in"] .spot-card {
+  animation:
+    hero-prism-pulse 0.54s var(--ease-out-expo) both,
+    edge-beam-orbit 3.6s linear infinite;
+}
+
+@keyframes hero-prism-pulse {
+  0% {
+    filter: brightness(1.18) saturate(1.15);
+  }
+  100% {
+    filter: brightness(1) saturate(1);
+  }
+}
+
+/* Globe Node Ribbon Elastic Pop-Out */
+#nodeRibbon[data-pop="bounce"] {
+  transform-origin: left center;
+  animation:
+    node-ribbon-pop 0.46s cubic-bezier(0.22, 1.38, 0.36, 1) both,
+    edge-beam-orbit 3.8s linear infinite;
+}
+
+#nodeRibbon[data-pop="bounce"] button {
+  animation: ribbon-pill-pop 0.38s cubic-bezier(0.22, 1.38, 0.36, 1) calc(var(--i, 0) * 35ms + 30ms) both;
+}
+
+@keyframes node-ribbon-pop {
+  0% {
+    opacity: 0;
+    transform: translate3d(-10px, 0, 0) scale(0.62);
+  }
+  54% {
+    opacity: 1;
+    transform: translate3d(4px, 0, 0) scale(1.08);
+  }
+  78% {
+    transform: translate3d(-1.5px, 0, 0) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* Peek & Quick Menu Tactile Pop */
+#nodePeek:not([hidden]),
+#quickMenu:not([hidden]) {
+  transform-origin: top left;
+  animation: tuck-in 0.28s var(--ease-spring) both;
+}
+
+@keyframes tuck-in {
+  0% {
+    opacity: 0;
+    transform: translateY(-7px) scale(0.9);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(1.5px) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Ribbon Action Micro-Bounce & Tactile Shockwave */
+.action-ribbon button:hover,
+.card-ribbon button:hover {
+  transform: translateY(-1.5px) scale(1.045);
+}
+
+.action-ribbon button:active,
+.card-ribbon button:active {
+  transform: translateY(0) scale(0.93);
+}
+
+.optical-wave {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  border: 2px solid color-mix(in srgb, var(--a) 80%, #fff);
+  animation: optical-shockwave 0.46s var(--ease-out-expo) forwards;
+}
+
+@keyframes optical-shockwave {
+  0% {
+    opacity: 0.85;
+    transform: scale(0.82);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.45);
+  }
+}
+
+/* Study Card Flip Reveal */
+.study-card[data-side="back"] {
+  animation:
+    reveal-card 0.34s var(--ease-spring) both,
+    edge-beam-orbit 4.4s linear infinite;
+}
+
+@keyframes reveal-card {
+  0% {
+    transform: perspective(760px) rotateX(-14deg) scale(0.96);
+    opacity: 0.65;
+  }
+  65% {
+    transform: perspective(760px) rotateX(2deg) scale(1.015);
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+/* ==========================================================================
+   Strict Reduced Motion Compliance
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+body.reduced *,
+body.reduced *::before,
+body.reduced *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+body.reduced .catalog-tile,
+body.reduced .study-card,
+body.reduced .glin-ripple span[aria-hidden] {
+  transform: none !important;
+}
+
+body.reduced .glin-ripple span[aria-hidden] {
+  display: none;
+}

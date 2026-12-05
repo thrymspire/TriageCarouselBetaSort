@@ -1,0 +1,94 @@
+/* ==========================================================================
+   Optical Atlas — Design Tokens & Tactile Glass Physics Variables
+   Cyan is the active signal; violet is the optical atmosphere; navy rests.
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+  --bg: #020617;
+  --surface: #0d112b;
+  --surface-elevated: #12183a;
+  --text: #f2f7ff;
+  --muted: #b8c7e4;
+  --a: #22d3ee;
+  --b: #a478ff;
+  --c: #f05ac8;
+  --border: rgba(155, 169, 248, 0.28);
+  --border-strong: rgba(130, 232, 255, 0.56);
+  --radius: 22px;
+  --radius-sm: 14px;
+  --radius-pill: 999px;
+
+  /* 5-layer optical glass surface physics */
+  --glass-bg: linear-gradient(
+      148deg,
+      rgba(255, 255, 255, 0.085) 0%,
+      rgba(148, 163, 255, 0.035) 38%,
+      rgba(8, 12, 34, 0.45) 100%
+    ),
+    color-mix(in srgb, var(--surface) 92%, transparent);
+  --glass-shadow:
+    inset 0 1px 0 rgba(232, 248, 255, 0.24),
+    inset 0 -1px 0 rgba(12, 6, 36, 0.65),
+    0 14px 36px rgba(1, 5, 18, 0.55);
+  --glass-shadow-hover:
+    inset 0 1px 0 rgba(235, 252, 255, 0.38),
+    inset 1px 0 0 rgba(34, 211, 238, 0.24),
+    inset -1px 0 0 rgba(164, 120, 255, 0.26),
+    0 0 28px color-mix(in srgb, var(--a) 24%, transparent),
+    0 16px 40px rgba(1, 5, 18, 0.68);
+
+  /* Tactile spring curves */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.22, 1.38, 0.36, 1);
+  --ease-bounce-ribbon: cubic-bezier(0.34, 1.56, 0.44, 1);
+  --ease-tuck: cubic-bezier(0.55, 0.04, 0.78, 0.22);
+
+  font: 100% / 1.52 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Palettes derived from reference decks */
+body[data-theme="aurora"] {
+  --bg: #020617;
+  --surface: #0e122d;
+  --surface-elevated: #141b40;
+  --a: #22d3ee;
+  --b: #a77bff;
+  --c: #f05ac8;
+}
+
+body[data-theme="abyss"] {
+  --bg: #020812;
+  --surface: #071b24;
+  --surface-elevated: #0c2734;
+  --a: #3cc2c4;
+  --b: #1aa77a;
+  --c: #84e1d9;
+}
+
+body[data-theme="arctic"] {
+  --bg: #020b18;
+  --surface: #081b37;
+  --surface-elevated: #0e284e;
+  --a: #7ee6ff;
+  --b: #9793ff;
+  --c: #c9a6ff;
+}
+
+body[data-theme="ocean"] {
+  --bg: #050718;
+  --surface: #121532;
+  --surface-elevated: #1a1f47;
+  --a: #3fd8e8;
+  --b: #8b3dff;
+  --c: #ff4fd8;
+}
+
+body[data-theme="violet"] {
+  --bg: #0a0418;
+  --surface: #1d1033;
+  --surface-elevated: #281645;
+  --a: #e2a6ff;
+  --b: #7a1fff;
+  --c: #f05ac8;
+}

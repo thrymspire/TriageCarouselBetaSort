@@ -1,0 +1,19 @@
+{
+  "useMarkdownLinks": false,
+  "newLinkFormat": "shortest",
+  "newFileLocation": "folder",
+  "newFileFolderPath": "01_Daily",
+  "attachmentFolderPath": "02_Files/_attachments",
+  "showUnsupportedFiles": true,
+  "strictLineBreaks": false,
+  "propertiesInDocument": "visible",
+  "vimMode": true,
+  "showLineNumber": true,
+  "userIgnoreFilters": [
+    "_blobs/",
+    "_catalog/",
+    "_quarantine/",
+    "_deferred/",
+    "_trash/"
+  ]
+}

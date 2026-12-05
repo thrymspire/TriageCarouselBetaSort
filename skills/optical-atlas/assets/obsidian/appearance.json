@@ -1,0 +1,10 @@
+{
+  "theme": "obsidian",
+  "cssTheme": "Thrym Vanguard Abduction Glass",
+  "accentColor": "#4ff3ff",
+  "enabledCssSnippets": [
+    "vanguard-bipartite-3d-pulse",
+    "optical-atlas-ui"
+  ],
+  "showRibbon": true
+}

@@ -1,0 +1,939 @@
+/* ==========================================================================
+   Optical Atlas — Scalable Field Cards, Spotlight Pop-Outs, Ribbons & Menus
+   ========================================================================== */
+
+.index-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.index-head h2 {
+  margin: 0;
+}
+
+.index-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Scalable Density Switcher */
+.density-group {
+  display: inline-flex;
+  padding: 3px;
+  gap: 3px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg) 72%, var(--surface));
+}
+
+.density-btn {
+  min-height: 36px;
+  padding: 0.25rem 0.72rem;
+  font-size: 0.79rem;
+  border-color: transparent;
+  background: transparent;
+}
+
+/* Search, Quick Filters & Group Pills */
+.index-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.filter-wrap {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+.filter-toggles {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.saved-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.86rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.grid-count {
+  font-variant-numeric: tabular-nums;
+}
+
+.group-pills {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.group-pill {
+  min-height: 36px;
+  padding: 0.28rem 0.82rem;
+  font-size: 0.82rem;
+  background: color-mix(in srgb, var(--surface-elevated) 72%, transparent);
+}
+
+.group-pill .pill-count {
+  display: inline-block;
+  margin-left: 0.38rem;
+  font-size: 0.73rem;
+  opacity: 0.78;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Responsive Scalable Grid */
+#grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(228px, 100%), 1fr));
+  gap: 14px;
+  row-gap: 22px;
+}
+
+#grid[data-density="compact"] {
+  grid-template-columns: repeat(auto-fill, minmax(min(176px, 100%), 1fr));
+  gap: 10px;
+  row-gap: 18px;
+}
+
+#grid[data-density="detailed"] {
+  grid-template-columns: repeat(auto-fill, minmax(min(295px, 100%), 1fr));
+  gap: 16px;
+  row-gap: 24px;
+}
+
+/* ==========================================================================
+   Index Tactile Glass Card Tile
+   ========================================================================== */
+
+.catalog-tile {
+  position: relative;
+  min-width: 0;
+  padding: 12px 14px 42px;
+  border: 1px solid rgba(153, 137, 247, 0.42);
+  border-radius: 20px;
+  background:
+    radial-gradient(240px circle at var(--px, 30%) var(--py, 10%), color-mix(in srgb, var(--a) 22%, rgba(130, 135, 255, 0.2)), transparent 66%),
+    linear-gradient(148deg, rgba(22, 56, 86, 0.62), rgba(16, 16, 40, 0.94) 62%, rgba(36, 20, 62, 0.94));
+  box-shadow:
+    inset 0 1px 0 rgba(227, 242, 255, 0.26),
+    inset 0 -1px 0 rgba(5, 4, 22, 0.72),
+    0 9px 22px rgba(2, 6, 21, 0.56);
+  transform: perspective(650px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(0);
+  transition:
+    transform 0.22s var(--ease-out-expo),
+    border-color 0.18s ease,
+    box-shadow 0.22s ease;
+  will-change: transform;
+}
+
+.catalog-tile::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    132deg,
+    rgba(130, 238, 255, 0.48),
+    rgba(155, 130, 255, 0.14) 45%,
+    rgba(240, 90, 200, 0.24) 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.42;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+
+.catalog-tile:hover,
+.catalog-tile:focus-within {
+  border-color: rgba(155, 239, 255, 0.74);
+  box-shadow: var(--glass-shadow-hover);
+}
+
+.catalog-tile:hover::before,
+.catalog-tile:focus-within::before {
+  opacity: 1;
+}
+
+.tile-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+
+.tile-kind {
+  font-size: 0.75rem;
+  line-height: 1.24;
+  color: #b8dff5;
+  letter-spacing: 0.04em;
+}
+
+.tile-kind .atlas-seal {
+  --seal-size: 17px;
+}
+
+#grid .tile-open {
+  display: block;
+  width: 100%;
+  min-height: 118px;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  text-align: left;
+  padding: 6px 0 8px;
+  border-radius: 10px;
+}
+
+#grid .tile-open:hover,
+#grid .tile-open:active {
+  transform: none;
+  box-shadow: none;
+}
+
+#grid[data-density="compact"] .tile-open {
+  min-height: 82px;
+}
+
+#grid[data-density="compact"] .tile-copy {
+  -webkit-line-clamp: 1;
+  min-height: 1.3em;
+}
+
+#grid[data-density="detailed"] .tile-copy {
+  -webkit-line-clamp: 4;
+}
+
+#grid .tile-open strong {
+  display: block;
+  font-size: 1.06rem;
+  color: var(--text);
+}
+
+#grid .tile-open .tile-sigil {
+  font: 1.75rem Georgia, serif;
+  color: var(--a);
+  text-shadow: 0 0 16px color-mix(in srgb, var(--a) 46%, transparent);
+  display: block;
+  margin: 0.2rem 0 0.35rem;
+}
+
+.tile-copy {
+  color: var(--muted);
+  font-size: 0.85rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-top: 5px;
+  min-height: 2.55em;
+}
+
+.tile-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.entry-badge {
+  font-size: 0.7rem;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(132, 224, 255, 0.34);
+  background: rgba(16, 36, 66, 0.72);
+  color: #cff6ff;
+}
+
+.tile-flags {
+  display: block;
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  color: #cdbaff;
+  margin-top: 4px;
+  margin-inline-end: 4px;
+}
+
+/* ==========================================================================
+   Action Ribbons (Card, Tile, and Globe Node)
+   ========================================================================== */
+
+.action-ribbon,
+.card-ribbon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px;
+  border: 1px solid rgba(168, 158, 255, 0.58);
+  border-radius: var(--radius-pill);
+  color: #edf9ff;
+  background: linear-gradient(104deg, rgba(16, 54, 86, 0.96) 0%, rgba(28, 26, 72, 0.96) 48%, rgba(68, 34, 102, 0.96) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(225, 248, 255, 0.38),
+    inset 0 -1px 0 rgba(6, 4, 24, 0.72),
+    0 0 22px rgba(96, 68, 214, 0.38),
+    0 8px 20px rgba(1, 7, 22, 0.64);
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.action-ribbon::before,
+.card-ribbon::before {
+  position: absolute;
+  content: "";
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0.52;
+  z-index: 0;
+  background: linear-gradient(
+    108deg,
+    transparent 8%,
+    rgba(66, 221, 244, 0.28) 32%,
+    rgba(214, 152, 255, 0.44) 50%,
+    transparent 82%
+  );
+  background-size: 230% 100%;
+  background-position: 100% 0;
+  transition: background-position 0.48s ease, opacity 0.24s ease;
+}
+
+.action-ribbon:hover::before,
+.action-ribbon:focus-within::before,
+.card-ribbon:hover::before,
+.card-ribbon:focus-within::before {
+  background-position: 0 0;
+  opacity: 1;
+}
+
+.action-ribbon button,
+.card-ribbon button {
+  position: relative;
+  z-index: 1;
+  background: rgba(12, 22, 48, 0.78);
+  border-color: rgba(193, 223, 255, 0.32);
+  border-radius: var(--radius-pill);
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.action-ribbon button:hover,
+.card-ribbon button:hover,
+.action-ribbon button[aria-pressed="true"],
+.card-ribbon button[aria-pressed="true"] {
+  border-color: var(--a);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--a) 34%, transparent);
+}
+
+/* Globe Node Floating Ribbon */
+#nodeRibbon {
+  position: absolute;
+  z-index: 6;
+  pointer-events: auto;
+  white-space: nowrap;
+}
+
+#nodeRibbon button {
+  inline-size: 38px;
+  min-block-size: 38px;
+  padding: 0;
+  font-size: 1.1rem;
+}
+
+#nodeRibbon button:first-child {
+  color: #7cf1ff;
+}
+
+/* Index Tile Docked Ribbon */
+#grid .tile-ribbon {
+  position: absolute;
+  z-index: 3;
+  bottom: -1px;
+  right: -1px;
+  border-radius: 999px 0 19px 999px;
+  transform: translate3d(0, 26%, 0) scale(0.95);
+  transition:
+    transform 0.38s var(--ease-bounce-ribbon),
+    box-shadow 0.22s ease,
+    border-color 0.2s ease;
+}
+
+#grid .catalog-tile:hover .tile-ribbon,
+#grid .catalog-tile:focus-within .tile-ribbon {
+  transform: translate3d(0, 8%, 0) scale(1.03);
+  box-shadow:
+    inset 0 1px 0 rgba(235, 252, 255, 0.45),
+    0 0 20px rgba(140, 114, 255, 0.56),
+    0 8px 18px rgba(1, 6, 22, 0.62);
+}
+
+#grid .tile-ribbon .ribbon-action {
+  min-width: 39px;
+  min-height: 39px;
+  height: 39px;
+  padding: 0 0.28rem;
+  text-align: center;
+  font-size: 0.92rem;
+}
+
+#grid .tile-menu {
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+/* ==========================================================================
+   Spotlight Entry Card Dialog & Suspended Action Ribbon
+   ========================================================================== */
+
+.card-dialog {
+  width: min(615px, calc(100% - 24px));
+  max-height: 88dvh;
+  border-color: rgba(154, 174, 255, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(232, 248, 255, 0.28),
+    0 0 90px rgba(85, 24, 170, 0.4),
+    0 26px 86px rgba(0, 3, 16, 0.84);
+  background:
+    radial-gradient(ellipse 80% 50% at 15% 0%, rgba(34, 211, 238, 0.14), transparent 55%),
+    linear-gradient(152deg, #111b3a 0%, #13112d 60%, #1a1236 100%);
+  overflow-x: hidden;
+}
+
+.card-dialog > .dialog-head .eyebrow {
+  margin: 0;
+}
+
+.card-hero-shell {
+  position: relative;
+  margin-bottom: 14px;
+}
+
+.spot-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid rgba(155, 172, 255, 0.54);
+  border-radius: 20px;
+  padding: 18px 18px 34px;
+  background:
+    radial-gradient(260px circle at var(--px, 22%) var(--py, 18%), rgba(68, 226, 255, 0.22), transparent 64%),
+    linear-gradient(126deg, rgba(20, 102, 134, 0.44), rgba(62, 34, 114, 0.58) 76%),
+    #131b3c;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 10px 28px rgba(2, 6, 24, 0.5);
+  min-height: 138px;
+}
+
+.spot-card[data-spotlight-active="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background: radial-gradient(
+    220px circle at var(--spot-x, 50%) var(--spot-y, 40%),
+    rgba(104, 220, 255, 0.32),
+    rgba(174, 123, 255, 0.12) 55%,
+    transparent 100%
+  );
+}
+
+.hero-sigil {
+  font: clamp(2.35rem, 6.8vw, 3.8rem) / 1.04 Georgia, serif;
+  color: #a6f0ff;
+  text-shadow: 0 0 26px rgba(30, 189, 255, 0.56);
+  display: block;
+  margin: 0.12em 0;
+}
+
+.spot-card h2,
+.spot-card p:last-child {
+  margin: 0;
+}
+
+.hero-state {
+  font-size: 0.86rem;
+  color: #d9ceff;
+  margin-top: 8px !important;
+}
+
+/* Suspended Card Ribbon Container — keeps sleek single-row capsule on desktop & mobile */
+.card-ribbon-stage {
+  position: relative;
+  z-index: 4;
+  margin-top: -19px;
+  padding-inline: 10px;
+  display: flex;
+  justify-content: flex-start;
+}
+
+#entryCard #cardActions {
+  max-width: 100%;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+#entryCard #cardActions::-webkit-scrollbar {
+  display: none;
+}
+
+#entryCard #cardActions button {
+  min-height: 40px;
+  padding: 0.34rem 0.82rem;
+  font-size: 0.88rem;
+  flex: 0 0 auto;
+}
+
+#entryCard.source-positioned {
+  position: fixed;
+  inset: auto;
+  top: var(--dialog-y);
+  left: var(--dialog-x);
+  margin: 0;
+}
+
+#entryCard::backdrop {
+  background: rgba(2, 6, 26, 0.54);
+  backdrop-filter: blur(5px);
+}
+
+.card-definition {
+  font-size: 1.04rem;
+  line-height: 1.56;
+  margin: 10px 0 14px;
+}
+
+/* Extensible Key-Value Metadata Fields Slot (scales to any future domain) */
+.card-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px;
+  margin: 0 0 14px;
+}
+
+.card-field {
+  padding: 9px 11px;
+  border-radius: 13px;
+  border: 1px solid rgba(155, 169, 248, 0.24);
+  background: rgba(15, 25, 52, 0.72);
+}
+
+.card-field dt {
+  font-size: 0.71rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--a);
+  margin-bottom: 3px;
+}
+
+.card-field dd {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text);
+}
+
+.card-expand {
+  border: 1px solid var(--border);
+  padding: 10px 13px;
+  border-radius: 14px;
+  margin-bottom: 14px;
+  background: rgba(17, 29, 58, 0.78);
+}
+
+.card-expand summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.card-expand p {
+  margin: 0.6rem 0 0;
+}
+
+.card-custom-slot {
+  margin-top: 12px;
+}
+
+/* Universal Rich Content Blocks (code, callouts, checklists, metrics, resources) */
+.card-subtitle {
+  font-size: 0.92rem;
+  color: #cdeaff;
+  margin: 0.25rem 0 0;
+}
+
+.card-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 8px;
+  margin: 0 0 14px;
+}
+
+.card-metric {
+  padding: 9px 11px;
+  border-radius: 13px;
+  border: 1px solid color-mix(in srgb, var(--a) 34%, var(--border));
+  background: linear-gradient(145deg, rgba(16, 40, 68, 0.72), rgba(26, 18, 56, 0.78));
+}
+
+.card-metric strong {
+  display: block;
+  color: var(--a);
+  font: 700 1.12rem ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.card-metric small {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.card-callout {
+  padding: 11px 14px;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--a) 42%, var(--border));
+  border-left: 3px solid var(--a);
+  background: color-mix(in srgb, var(--a) 9%, rgba(14, 22, 48, 0.8));
+  margin: 0 0 14px;
+}
+
+.card-callout[data-tone="important"] {
+  border-color: color-mix(in srgb, var(--b) 48%, var(--border));
+  border-left-color: var(--b);
+  background: color-mix(in srgb, var(--b) 11%, rgba(20, 14, 48, 0.82));
+}
+
+.card-callout[data-tone="warning"] {
+  border-color: rgba(255, 200, 92, 0.45);
+  border-left-color: #ffd46d;
+  background: rgba(54, 38, 16, 0.55);
+}
+
+.card-callout strong {
+  display: block;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--a);
+  margin-bottom: 4px;
+}
+
+.card-callout[data-tone="important"] strong {
+  color: #d6b8ff;
+}
+
+.card-callout[data-tone="warning"] strong {
+  color: #ffd46d;
+}
+
+.card-callout p {
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+.card-code-wrap {
+  margin: 0 0 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: rgba(4, 9, 24, 0.86);
+  overflow: hidden;
+}
+
+.card-code-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.card-code-copy {
+  min-height: 30px;
+  padding: 0.15rem 0.65rem;
+  font-size: 0.75rem;
+}
+
+.card-code {
+  margin: 0;
+  padding: 12px 14px;
+  overflow-x: auto;
+  font: 0.85rem / 1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: #d7f6ff;
+}
+
+.card-checklist {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: rgba(12, 22, 48, 0.68);
+  display: grid;
+  gap: 8px;
+}
+
+.card-checklist label {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 0;
+  cursor: pointer;
+  font-size: 0.92rem;
+}
+
+.card-checklist input:checked + span {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.card-resources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 0 0 14px;
+}
+
+.resource-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0.3rem 0.82rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid color-mix(in srgb, var(--a) 42%, var(--border));
+  background: rgba(14, 30, 58, 0.78);
+  color: #ccf7ff;
+  text-decoration: none;
+  font-size: 0.84rem;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.resource-link:hover {
+  border-color: var(--a);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--a) 28%, transparent);
+}
+
+/* ==========================================================================
+   Hover Peek, Quick Menu & Study Deck
+   ========================================================================== */
+
+#nodePeek,
+#quickMenu {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 30;
+  margin: 0;
+  padding: 12px;
+  border-radius: 18px;
+  max-width: calc(100vw - 20px);
+  color: var(--text);
+  border: 1px solid rgba(110, 221, 251, 0.56);
+  background: linear-gradient(138deg, rgba(16, 46, 74, 0.96), rgba(34, 22, 62, 0.97));
+  box-shadow:
+    inset 0 1px 0 rgba(242, 252, 255, 0.24),
+    0 0 28px rgba(76, 140, 238, 0.26),
+    0 14px 32px rgba(1, 5, 20, 0.74);
+  backdrop-filter: blur(16px);
+}
+
+#nodePeek {
+  width: 265px;
+  pointer-events: none;
+  font-size: 0.85rem;
+}
+
+#nodePeek .peek-lockup {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+#nodePeek .peek-symbol {
+  color: var(--a);
+  font: 1.25rem Georgia, serif;
+}
+
+#nodePeek p {
+  margin: 0.35em 0 0.55em;
+}
+
+#nodePeek small {
+  color: var(--muted);
+}
+
+#quickMenu {
+  width: 252px;
+  max-height: calc(100dvh - 20px);
+  overflow: auto;
+}
+
+.menu-title {
+  font-size: 0.8rem;
+  color: var(--a);
+  margin: 0 7px 0.45em;
+}
+
+#quickMenu .menu-title .atlas-seal {
+  --seal-size: 19px;
+}
+
+.menu-title + button {
+  border-top: 1px solid rgba(166, 200, 255, 0.28) !important;
+}
+
+#quickMenu button {
+  display: block;
+  width: 100%;
+  background: transparent;
+  border: 1px solid transparent;
+  text-align: left;
+  border-radius: 11px;
+  box-shadow: none;
+}
+
+#quickMenu button:focus-visible,
+#quickMenu button:hover {
+  background: rgba(57, 83, 134, 0.48);
+  border-color: rgba(167, 234, 255, 0.56);
+  outline: none;
+}
+
+/* Study Deck */
+.study-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  gap: 8px;
+  min-height: 196px;
+  border-radius: 22px;
+  padding: 20px;
+  margin-bottom: 14px;
+  background: linear-gradient(145deg, #103c66, #2a184d);
+  border-color: rgba(145, 168, 255, 0.48);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 12px 32px rgba(2, 6, 22, 0.56);
+}
+
+.study-card > .atlas-seal {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+}
+
+.study-card[data-side="back"] {
+  background: linear-gradient(145deg, #213468, #422266);
+}
+
+.study-card strong {
+  font-size: 1.2rem;
+}
+
+.study-card small,
+.study-answer {
+  color: #d6eaff;
+}
+
+.study-card[data-side="front"] .study-answer {
+  font-size: 0.87rem;
+}
+
+/* ==========================================================================
+   Responsive Mobile Polish
+   ========================================================================== */
+
+@media (max-width: 760px) {
+  #bodyThread {
+    display: none;
+  }
+  #nodeRibbon button {
+    inline-size: 36px;
+    min-block-size: 36px;
+  }
+  body #grid .tile-ribbon {
+    transform: translate3d(0, 14%, 0) scale(0.98);
+  }
+}
+
+@media (max-width: 530px) {
+  .card-dialog[open] {
+    inset: auto 0 0;
+    margin: 0;
+    max-inline-size: none;
+    width: 100%;
+    max-height: 88dvh;
+    border-inline: 0;
+    border-radius: 22px 22px 0 0;
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+  }
+  .card-ribbon-stage {
+    padding-inline: 2px;
+    margin-top: -16px;
+  }
+  #entryCard #cardActions {
+    width: 100%;
+    justify-content: space-between;
+    padding: 4px;
+    gap: 4px;
+  }
+  #entryCard #cardActions button {
+    min-height: 40px;
+    font-size: 0.8rem;
+    padding-inline: 0.62rem;
+  }
+  #grid,
+  #grid[data-density="standard"],
+  #grid[data-density="compact"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    row-gap: 18px;
+  }
+  #grid[data-density="detailed"] {
+    grid-template-columns: 1fr;
+  }
+  .catalog-tile {
+    padding: 10px 10px 40px;
+  }
+  .tile-kind {
+    font-size: 0.69rem;
+    gap: 0.28rem;
+  }
+  .tile-kind .atlas-seal {
+    --seal-size: 15px;
+  }
+  .tile-copy {
+    font-size: 0.8rem;
+  }
+  .index-head h2 {
+    font-size: 1.3rem;
+  }
+  .density-group {
+    display: none;
+  }
+}

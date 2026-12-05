@@ -1,0 +1,21 @@
+# Python & uv virtual environments
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# Local secrets, environment & personal logs
+.env
+.env.*
+*.pem
+*.key
+*.log
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.bak
+*.swp

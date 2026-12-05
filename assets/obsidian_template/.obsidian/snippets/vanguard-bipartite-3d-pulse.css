@@ -1,0 +1,189 @@
+/**
+ * =============================================================================
+ *  Vanguard 60 FPS GPU-Composited Crystal Glass + Pulsing 3D Bipartite Layer
+ *  - Preserves thrym_Main's exact Abduction Glass color schema + .vanguard-home
+ *  - Fixes GPU fill-rate & compositor stalls on AMD Phoenix1 / Wayland Electron:
+ *      1. Caps expensive 28px-36px backdrop-filter blurs to crisp 6px-10px
+ *      2. Removes backdrop-filter readbacks over live 3D WebGL & scrolling editors
+ *      3. Promotes 3D WebGL canvases to isolated GPU compositor layers
+ *      4. Animates ONLY GPU-composited `opacity` & `transform` (zero CPU box-shadow repaints)
+ * =============================================================================
+ */
+
+/* Preserve .vanguard-home dashboard accents (previously duplicated in vanguard-glow.css) */
+.vanguard-home .markdown-preview-view h1,
+.vanguard-home .cm-header-1 {
+  color: #c8a4ff;
+  text-shadow: 0 0 18px rgba(157, 92, 255, 0.55);
+  letter-spacing: 0.06em;
+}
+.vanguard-home .callout[data-callout="info"] {
+  border: 1px solid rgba(95, 251, 241, 0.7);
+  background: linear-gradient(135deg, rgba(157, 92, 255, 0.18), rgba(95, 251, 241, 0.08));
+}
+.vanguard-home .markdown-rendered table {
+  border: 1px solid rgba(157, 92, 255, 0.55);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.vanguard-home .markdown-rendered th {
+  color: #5ffbf1;
+  background: rgba(157, 92, 255, 0.18);
+}
+.vanguard-home .mermaid {
+  padding: 1rem;
+  border: 1px solid rgba(95, 251, 241, 0.3);
+  border-radius: 14px;
+  background: rgba(10, 5, 18, 0.75);
+}
+
+/* ── 1. CAP HEAVY BLUR RADII FOR 60 FPS GPU FILL-RATE ── */
+:root,
+body,
+.theme-dark {
+  --glin-blur-sm: 4px !important;
+  --glin-blur-md: 6px !important;
+  --glin-blur-lg: 8px !important;
+  --glin-blur-xl: 10px !important;
+  --glin-saturate: 145% !important;
+}
+
+/* GPU-composited opacity-only pulse (0% CPU repaint cost!) */
+@keyframes vanguardGpuHaloPulse {
+  0%, 100% { opacity: 0.35; }
+  50%      { opacity: 0.85; }
+}
+
+@keyframes vanguardGpuDotPulse {
+  0%, 100% { transform: scale(1) translateZ(0); opacity: 0.75; }
+  50%      { transform: scale(1.24) translateZ(0); opacity: 1; }
+}
+
+/* ── 2. ZERO-COPY GPU LAYER ISOLATION FOR 3D WEBGL & GRAPH CANVASES ── */
+.theme-dark .workspace-leaf-content[data-type="3d_graph_view"],
+.theme-dark .workspace-leaf-content[data-type="3d-graph-view-global"],
+.theme-dark .workspace-leaf-content[data-type="3d-graph-view-local"],
+.theme-dark .workspace-leaf-content[data-type="graph"],
+.theme-dark .workspace-leaf-content[data-type="localgraph"] {
+  position: relative;
+  background: #080510 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  contain: layout paint size;
+  isolation: isolate;
+}
+
+.theme-dark .workspace-leaf-content[data-type*="3d"] canvas,
+.theme-dark .workspace-leaf-content[data-type="graph"] canvas,
+.theme-dark .workspace-leaf-content[data-type="localgraph"] canvas {
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+/* Pure GPU-composited breathing rim halo (no box-shadow animation!) */
+.theme-dark .workspace-leaf-content[data-type="3d_graph_view"]::after,
+.theme-dark .workspace-leaf-content[data-type="3d-graph-view-global"]::after,
+.theme-dark .workspace-leaf-content[data-type="3d-graph-view-local"]::after,
+.theme-dark .workspace-leaf-content[data-type="graph"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: 14px;
+  border: 1.5px solid rgba(95, 251, 241, 0.55);
+  background: radial-gradient(circle at 50% 50%, transparent 62%, rgba(157, 92, 255, 0.14) 100%);
+  will-change: opacity;
+  animation: vanguardGpuHaloPulse 4.6s ease-in-out infinite;
+  z-index: 1;
+}
+
+/* Disable expensive backdrop-filter directly over WebGL canvases (prevents GPU readback stalls!) */
+.theme-dark .workspace-leaf-content[data-type*="3d"] .graph-controls,
+.theme-dark .workspace-leaf-content[data-type*="3d"] .graph-control-button,
+.theme-dark .workspace-leaf-content[data-type*="3d"] .scene-tooltip,
+.theme-dark .workspace-leaf-content[data-type="graph"] .graph-controls {
+  background: linear-gradient(145deg, rgba(24, 14, 48, 0.78), rgba(10, 5, 18, 0.86)) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid rgba(166, 255, 255, 0.36) !important;
+  border-radius: 14px !important;
+  box-shadow: inset 0 1px 0 rgba(166, 255, 255, 0.45) !important;
+}
+
+/* ── 3. CRYSTAL-TRANSPARENT GLASS CHROME (LOW-COST BLUR ON NON-CANVAS UI) ── */
+.theme-dark .workspace-tab-header.is-active {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.025)) !important;
+  backdrop-filter: blur(8px) saturate(150%) !important;
+  border: 1px solid rgba(166, 255, 255, 0.34) !important;
+  box-shadow: inset 0 1.5px 0 rgba(166, 255, 255, 0.52) !important;
+}
+
+.theme-dark .metadata-container {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.02)) !important;
+  backdrop-filter: blur(8px) saturate(150%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  border-radius: 18px !important;
+  box-shadow: inset 0 1.5px 0 rgba(166, 255, 255, 0.45) !important;
+}
+
+/* Remove blur overhead inside scrolling markdown panes */
+.theme-dark .cm-scroller,
+.theme-dark .markdown-preview-view {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* ── 4. BIPARTITE PARTITION CAPSULES & EXPLORER DOTS (GPU-ONLY) ── */
+.theme-dark a.tag[href="#partition/U"],
+.theme-dark .cm-hashtag[data-tag="partition/U"] {
+  background: linear-gradient(180deg, rgba(255, 92, 230, 0.24), rgba(157, 92, 255, 0.1)) !important;
+  border: 1px solid rgba(255, 92, 230, 0.72) !important;
+  color: #ffd4f8 !important;
+  border-radius: 9999px !important;
+  padding: 2px 11px !important;
+}
+
+.theme-dark a.tag[href="#partition/V"],
+.theme-dark .cm-hashtag[data-tag="partition/V"] {
+  background: linear-gradient(180deg, rgba(61, 250, 255, 0.22), rgba(95, 251, 241, 0.08)) !important;
+  border: 1px solid rgba(95, 251, 241, 0.74) !important;
+  color: #a6ffff !important;
+  border-radius: 9999px !important;
+  padding: 2px 11px !important;
+}
+
+.theme-dark .nav-folder-title[data-path="Vault/Vanguard"]::after,
+.theme-dark .nav-folder-title[data-path="Vault/Notes"]::after,
+.theme-dark .nav-folder-title[data-path="Vault/Research"]::after,
+.theme-dark .nav-folder-title[data-path="Vault/Academic"]::after,
+.theme-dark .nav-folder-title[data-path="Vault/Daily"]::after,
+.theme-dark .nav-folder-title[data-path="Vault/Personal"]::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-left: auto;
+  flex-shrink: 0;
+  will-change: transform, opacity;
+  animation: vanguardGpuDotPulse 3.2s ease-in-out infinite;
+}
+
+.theme-dark .nav-folder-title[data-path="Vault/Vanguard"] { color: #ff5ce6 !important; font-weight: 600; }
+.theme-dark .nav-folder-title[data-path="Vault/Vanguard"]::after { background: #ff5ce6; box-shadow: 0 0 8px #ff5ce6; }
+.theme-dark .nav-folder-title[data-path="Vault/Notes"] { color: #c084fc !important; font-weight: 600; }
+.theme-dark .nav-folder-title[data-path="Vault/Notes"]::after { background: #9d5cff; box-shadow: 0 0 8px #9d5cff; }
+.theme-dark .nav-folder-title[data-path="Vault/Research"] { color: #3dfaff !important; font-weight: 600; }
+.theme-dark .nav-folder-title[data-path="Vault/Research"]::after { background: #3dfaff; box-shadow: 0 0 8px #3dfaff; }
+.theme-dark .nav-folder-title[data-path="Vault/Academic"] { color: #5ffbf1 !important; font-weight: 600; }
+.theme-dark .nav-folder-title[data-path="Vault/Academic"]::after { background: #5ffbf1; box-shadow: 0 0 8px #5ffbf1; }
+.theme-dark .nav-folder-title[data-path="Vault/Daily"] { color: #ffd46d !important; font-weight: 600; }
+.theme-dark .nav-folder-title[data-path="Vault/Daily"]::after { background: #ffd46d; box-shadow: 0 0 8px #ffd46d; }
+.theme-dark .nav-folder-title[data-path="Vault/Personal"] { color: #ff7b9c !important; font-weight: 600; }
+.theme-dark .nav-folder-title[data-path="Vault/Personal"]::after { background: #ff3366; box-shadow: 0 0 8px #ff3366; }
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-dark .workspace-leaf-content::after,
+  .theme-dark .nav-folder-title::after {
+    animation: none !important;
+  }
+}
