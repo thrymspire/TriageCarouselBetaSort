@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680" role="img" aria-label="TriageCarouselBetaSort System Architecture Schema">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#020617"/>
+      <stop offset="100%" stop-color="#0a0e29"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#141b40" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#0a0f26" stop-opacity="0.96"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="50%" stop-color="#a77bff"/>
+      <stop offset="100%" stop-color="#f05ac8"/>
+    </linearGradient>
+    <marker id="arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22d3ee"/>
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#a77bff"/>
+    </marker>
+    <marker id="arrow-mint" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34f5c5"/>
+    </marker>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#9ba9f8" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="680" fill="url(#bg)"/>
+  <rect width="1200" height="680" fill="url(#grid)"/>
+  <rect x="16" y="16" width="1168" height="648" rx="22" fill="none" stroke="url(#beam)" stroke-opacity="0.45" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <g transform="translate(44, 42)">
+    <circle cx="14" cy="14" r="12" fill="#0d112b" stroke="#22d3ee" stroke-width="1.8"/>
+    <circle cx="14" cy="14" r="5" fill="#22d3ee"/>
+    <text x="38" y="19" fill="#f2f7ff" font-family="system-ui, sans-serif" font-size="20" font-weight="800">SYSTEM ARCHITECTURE SCHEMA</text>
+    <text x="38" y="38" fill="#b8c7e4" font-family="ui-monospace, Menlo, monospace" font-size="11.5">OPTICAL ATLAS 06 × VANGUARD PASSIVE ARCHIVE MANIPULATOR · STRICT 127.0.0.1 LOOPBACK</text>
+    <rect x="860" y="2" width="252" height="28" rx="14" fill="#22d3ee" fill-opacity="0.12" stroke="#22d3ee" stroke-opacity="0.5"/>
+    <text x="986" y="20" text-anchor="middle" fill="#22d3ee" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">ZERO TOOL CODE IN ARCHIVES</text>
+  </g>
+  <line x1="44" y1="94" x2="1156" y2="94" stroke="#9ba9f8" stroke-opacity="0.22"/>
+
+  <!-- LAYER 1: OPERATOR INTERFACES & PASSIVE HOVER -->
+  <g transform="translate(44, 114)">
+    <rect x="0" y="0" width="256" height="444" rx="18" fill="url(#card)" stroke="#22d3ee" stroke-opacity="0.5" stroke-width="1.4"/>
+    <rect x="14" y="14" width="228" height="28" rx="10" fill="#22d3ee" fill-opacity="0.14"/>
+    <text x="128" y="32" text-anchor="middle" fill="#22d3ee" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700">1. OPERATOR SURFACES</text>
+
+    <!-- CLI Box -->
+    <rect x="16" y="56" width="224" height="106" rx="14" fill="#090e24" stroke="#9ba9f8" stroke-opacity="0.32"/>
+    <text x="28" y="78" fill="#f2f7ff" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Vanguard &amp; Bipartite CLI</text>
+    <text x="28" y="96" fill="#22d3ee" font-family="ui-monospace, Menlo, monospace" font-size="10.5">vanguard.py · cli.py</text>
+    <text x="28" y="116" fill="#b8c7e4" font-family="ui-monospace, Menlo, monospace" font-size="10">hover · stage · resume · hud</text>
+    <text x="28" y="132" fill="#b8c7e4" font-family="ui-monospace, Menlo, monospace" font-size="10">organize · finalize · verify</text>
+    <text x="28" y="148" fill="#b8c7e4" font-family="ui-monospace, Menlo, monospace" font-size="10">atlas · apply-obsidian · doctor</text>
+
+    <!-- HUD Box -->
+    <rect x="16" y="176" width="224" height="132" rx="14" fill="#090e24" stroke="#a77bff" stroke-opacity="0.45"/>
+    <text x="28" y="198" fill="#f2f7ff" font-family="system-ui, sans-serif" font-size="13" font-weight="700">4-Way Triage Carousel HUD</text>
+    <text x="28" y="216" fill="#a77bff" font-family="ui-monospace, Menlo, monospace" font-size="10.5">hud.py · app.js · carousel.js</text>
+    <text x="28" y="236" fill="#b8c7e4" font-family="ui-monospace, Menlo, monospace" font-size="10">• 127.0.0.1 / ::1 ONLY (BND-NET-01)</text>
+    <text x="28" y="252" fill="#b8c7e4" font-family="ui-monospace, Menlo, monospace" font-size="10">• Sandboxed HTML/SVG CSP Preview</text>
+    <text x="28" y="268" fill="#b8c7e4" font-family="ui-monospace, Menlo, monospace" font-size="10">• Optical Atlas 06 5-Theme Tokens</text>
+    <text x="28" y="284" fill="#b8c7e4" font-family="ui-monospace, Menlo, monospace" font-size="10">• Embedded ◎ 3D Optical Globe</text>
+    <text x="28" y="300" fill="#b8c7e4" font-family="ui-monospace, Menlo, monospace" font-size="10">• Save-Position / Zero-Hover Pickup</text>
+
+    <!-- Security Boundary Box -->
+    <rect x="16" y="322" width="224" height="106" rx="14" fill="#210b1c" fill-opacity="0.72" stroke="#f43f5e" stroke-opacity="0.55"/>
+    <text x="28" y="344" fill="#fda4af" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700">Boundary Guardrails</text>
+    <text x="28" y="362" fill="#fb7185" font-family="ui-monospace, Menlo, monospace" font-size="10">contracts.py · archive.py</text>
+    <text x="28" y="382" fill="#e2e8f0" font-family="ui-monospace, Menlo, monospace" font-size="10">✗ Blocks 0.0.0.0 / LAN IPs (exit 2)</text>
+    <text x="28" y="398" fill="#e2e8f0" font-family="ui-monospace, Menlo, monospace" font-size="10">✗ Blocks /, /etc, obsidian_Main</text>
+    <text x="28" y="414" fill="#e2e8f0" font-family="ui-monospace, Menlo, monospace" font-size="10">✗ Blocks self-hovering tool dir</text>
+  </g>
+
+  <!-- LAYER 2: DETERMINISTIC ENGINE & MATERIALIZER -->
+  <g transform="translate(340, 114)">
+    <rect x="0" y="0" width="388" height="444" rx="18" fill="url(#card)" stroke="#a77bff" stroke-opacity="0.52" stroke-width="1.4"/>
+    <rect x="14" y="14" width="360" height="28" rx="10" fill="#a77bff" fill-opacity="0.16"/>
+    <text x="194" y="32" text-anchor="middle" fill="#d9c6ff" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700">2. CORE ENGINE (tools/bipartite/)</text>
+
+    <!-- Row 1 -->
+    <rect x="16" y="56" width="174" height="114" rx="14" fill="#090e24" stroke="#22d3ee" stroke-opacity="0.38"/>
+    <text x="28" y="78" fill="#22d3ee" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700">triage.py</text>
+    <text x="28" y="96" fill="#b8c7e4" font-family="system-ui, sans-serif" font-size="11.5">• 6-Axis Radio Spectrum</text>
+    <text x="28" y="114" fill="#b8c7e4" font-family="system-ui, sans-serif" font-size="11.5">• PII/Secret Heuristics</text>
+    <text x="28" y="132" fill="#b8c7e4" font-family="system-ui, sans-serif" font-size="11.5">• Collision-Safe Moves</text>
+    <text x="28" y="150" fill="#b8c7e4" font-family="system-ui, sans-serif" font-size="11.5">• Full Undo Stack (Z)</text>
+
+    <rect x="200" y="56" width="172" height="114" rx="14" fill="#090e24" stroke="#22d3ee" stroke-opacity="0.38"/>
+    <text x="212" y="78" fill="#22d3ee" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700">extractors &amp; preview</text>
+    <text x="212" y="96" fill="#b8c7e4" font-family="system-ui, sans-serif" font-size="11.5">• PDF / Image / HTML</text>
+    <text x="212" y="114" fill="#b8c7e4" font-family="system-ui, sans-serif" font-size="11.5">• Code / Data / Audio</text>
+    <text x="212" y="132" fill="#b8c7e4" font-family="system-ui, sans-serif" font-size="11.5">• EXIF GPS Stripping</text>
+    <text x="212" y="150" fill="#b8c7e4" font-family="system-ui, sans-serif" font-size="11.5">• HTTP Range Streaming</text>
+
+    <!-- Row 2 -->
+    <rect x="16" y="184" width="174" height="114" rx="14" fill="#090e24" stroke="#34f5c5" stroke-opacity="0.4"/>
+    <text x="28" y="206" fill="#34f5c5" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700">blobs.py &amp; ingest.py</text>
+    <text x="28" y="224" fill="#b8c7e4" font-family="system-ui, sans-serif" font-size="11.5">• Bit-Exact SHA-256</text>
+    <text x="28" y="242" fill="#b8c7e4" font-family="system-ui, sans-serif" font-size="11.5">• _catalog/manifest.jsonl</text>
+    <text x="28" y="260" fill="#b8c7e4" font-family="system-ui, sans-serif" font-size="11.5">• SeaweedFS Key Stamp</text>
+    <text x="28" y="278" fill="#b8c7e4" font-family="system-ui, sans-serif" font-size="11.5">• RAG Policy Hooks</text>
+
+    <rect x="200" y="184" width="172" height="114" rx="14" fill="#090e24" stroke="#fbbf24" stroke-opacity="0.4"/>
+    <text x="212" y="206" fill="#fbbf24" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700">audit · fix_uu · manifest</text>
+    <text x="212" y="224" fill="#b8c7e4" font-family="system-ui, sans-serif" font-size="11.5">• Strict U ↔ V Audit</text>
+    <text x="212" y="242" fill="#b8c7e4" font-family="system-ui, sans-serif" font-size="11.5">• U→U Mediation (V)</text>
+    <text x="212" y="260" fill="#b8c7e4" font-family="system-ui, sans-serif" font-size="11.5">• Flat YAML Properties</text>
+    <text x="212" y="278" fill="#b8c7e4" font-family="system-ui, sans-serif" font-size="11.5">• Archive Manifest &amp; Daily</text>
+
+    <!-- Row 3: Optical Atlas Bridge -->
+    <rect x="16" y="312" width="356" height="116" rx="14" fill="#130f33" stroke="#f05ac8" stroke-opacity="0.52"/>
+    <text x="28" y="334" fill="#f05ac8" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700">atlas.py  ↔  skills/optical-atlas/</text>
+    <text x="28" y="354" fill="#f2f7ff" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Universal Zero-Network HTML Compiler &amp; Obsidian Applier</text>
+    <text x="28" y="374" fill="#b8c7e4" font-family="ui-monospace, Menlo, monospace" font-size="10">Adapters: vanguard-archive · json · markdown · md-folder · csv · tsv · txt · python-hook</text>
+    <text x="28" y="392" fill="#b8c7e4" font-family="ui-monospace, Menlo, monospace" font-size="10">Outputs: Single-file offline 3D Globe HTML (zero CDN) · apply-obsidian 3d-graph-new</text>
+    <text x="28" y="410" fill="#34f5c5" font-family="ui-monospace, Menlo, monospace" font-size="10">Privacy Gate: Always excludes _quarantine/, _trash/, rag_blocked, restricted</text>
+  </g>
+
+  <!-- LAYER 3: TARGET ARCHIVE & PORTABLE ARTIFACTS -->
+  <g transform="translate(768, 114)">
+    <rect x="0" y="0" width="388" height="444" rx="18" fill="url(#card)" stroke="#34f5c5" stroke-opacity="0.5" stroke-width="1.4"/>
+    <rect x="14" y="14" width="360" height="28" rx="10" fill="#34f5c5" fill-opacity="0.14"/>
+    <text x="194" y="32" text-anchor="middle" fill="#34f5c5" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700">3. TARGET ARCHIVE &amp; ARTIFACTS</text>
+
+    <!-- Obsidian Bipartite Vault -->
+    <rect x="16" y="56" width="356" height="174" rx="14" fill="#090e24" stroke="#3DFAFF" stroke-opacity="0.4"/>
+    <text x="28" y="78" fill="#f2f7ff" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Hovered Target Archive (Zero Tool Code)</text>
+    <text x="28" y="98" fill="#34f5c5" font-family="ui-monospace, Menlo, monospace" font-size="10.5">02_Files/&lt;Domain&gt;/&lt;MediaClass&gt;/  ← Bit-exact files</text>
+    <text x="28" y="116" fill="#DC2626" font-family="ui-monospace, Menlo, monospace" font-size="10.5">03_Entities/ + Archive Manifest.md  ← Partition U</text>
+    <text x="28" y="134" fill="#3DFAFF" font-family="ui-monospace, Menlo, monospace" font-size="10.5">03_Sources/&lt;Domain&gt;/&lt;Media&gt;/*.md   ← Partition V (&lt;64KB)</text>
+    <text x="28" y="152" fill="#FFD46D" font-family="ui-monospace, Menlo, monospace" font-size="10.5">01_Daily/YYYY-MM-DD.md              ← Live Daily Anchor</text>
+    <text x="28" y="170" fill="#a77bff" font-family="ui-monospace, Menlo, monospace" font-size="10.5">.obsidian/plugins/3d-graph-new/     ← 3D Bipartite Pack</text>
+    <text x="28" y="188" fill="#94a3b8" font-family="ui-monospace, Menlo, monospace" font-size="10.5">_catalog/manifest.jsonl + sessions/ + pickup_checkpoint</text>
+    <text x="28" y="206" fill="#fb7185" font-family="ui-monospace, Menlo, monospace" font-size="10.5">_quarantine/ (uncompressed) · _deferred/ · _trash/</text>
+
+    <!-- Compiled Artifacts -->
+    <rect x="16" y="244" width="356" height="90" rx="14" fill="#090e24" stroke="#f05ac8" stroke-opacity="0.42"/>
+    <text x="28" y="266" fill="#f05ac8" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Zero-Network Optical Atlas HTML</text>
+    <text x="28" y="286" fill="#b8c7e4" font-family="ui-monospace, Menlo, monospace" font-size="10.5">• Self-contained single .html (offline 3D Globe + Study Deck)</text>
+    <text x="28" y="304" fill="#b8c7e4" font-family="ui-monospace, Menlo, monospace" font-size="10.5">• Inline CSS/JS, SVG Bezier tethers, BFS path tracer</text>
+    <text x="28" y="322" fill="#b8c7e4" font-family="ui-monospace, Menlo, monospace" font-size="10.5">• Portable .tar.gz bundle &amp; Obsidian vault deployment</text>
+
+    <!-- Inert Scaling Hooks -->
+    <rect x="16" y="348" width="356" height="80" rx="14" fill="#101531" stroke="#fbbf24" stroke-opacity="0.42" stroke-dasharray="5 4"/>
+    <text x="28" y="370" fill="#fbbf24" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700">BND-SCALE-05 Inert Future Worker Hooks</text>
+    <text x="28" y="390" fill="#b8c7e4" font-family="ui-monospace, Menlo, monospace" font-size="10">• SeaweedFS Plan: blobs/&lt;media&gt;/&lt;sha256&gt;&lt;ext&gt; (opt-in)</text>
+    <text x="28" y="408" fill="#b8c7e4" font-family="ui-monospace, Menlo, monospace" font-size="10">• Local RAG/Rank: rag_policy · chunk_count · rank_score</text>
+  </g>
+
+  <!-- Dataflow Arrows between Layers -->
+  <path d="M 300 220 L 336 220" stroke="#22d3ee" stroke-width="2.2" marker-end="url(#arrow-cyan)"/>
+  <path d="M 300 330 L 336 330" stroke="#a77bff" stroke-width="2.2" marker-end="url(#arrow-violet)"/>
+  <path d="M 728 210 L 764 210" stroke="#34f5c5" stroke-width="2.2" marker-end="url(#arrow-mint)"/>
+  <path d="M 728 370 L 764 295" stroke="#a77bff" stroke-width="2.2" marker-end="url(#arrow-violet)"/>
+  <path d="M 728 265 L 764 382" stroke="#22d3ee" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arrow-cyan)"/>
+
+  <!-- Bottom Boundary Contract Strip -->
+  <g transform="translate(44, 578)">
+    <rect x="0" y="0" width="1112" height="66" rx="16" fill="#0b1029" stroke="url(#beam)" stroke-opacity="0.45"/>
+    <text x="20" y="24" fill="#22d3ee" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">HARD OPERATIONAL CONTRACTS (contracts/vanguard.contract.json)</text>
+    <text x="20" y="47" fill="#f2f7ff" font-family="ui-monospace, Menlo, monospace" font-size="10.8">
+      BND-NET-01 Loopback Only  │  BND-FS-02 Passive Containment  │  BND-GRAPH-03 Strict U↔V  │  BND-STORE-04 SHA-256 &amp; Zero-Net  │  BND-SCALE-05 Inert Hooks
+    </text>
+  </g>
+</svg>

@@ -1,0 +1,39 @@
+name: Bug Report
+description: Report a defect in the Vanguard Triage Carousel HUD, CLI, Obsidian 3D pack, or Optical Atlas compiler
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: subsystem
+    attributes:
+      label: Affected Subsystem
+      options:
+        - "Vanguard CLI (./vanguard)"
+        - "4-Way Triage Carousel FSM & HUD (127.0.0.1)"
+        - "Bipartite Audit / Mediation (bipartite)"
+        - "Optical Atlas 06 HTML Compiler"
+        - "Obsidian 3D Bipartite Pack (3d-graph-new)"
+        - "Schemas / Boundary Contracts"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description & Steps to Reproduce
+      placeholder: Describe what happened and the exact command or HUD action used.
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Output of `./vanguard doctor`
+      render: shell
+  - type: checkboxes
+    id: boundaries
+    attributes:
+      label: Boundary Impact Check
+      options:
+        - label: Impacts loopback isolation (BND-NET-01)
+        - label: Impacts filesystem containment (BND-FS-02)
+        - label: Impacts bipartite U↔V / flat YAML properties (BND-GRAPH-03)
+        - label: Impacts quarantine privacy or zero-network HTML (BND-STORE-04)

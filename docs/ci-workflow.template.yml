@@ -1,0 +1,66 @@
+name: CI — Verify Contracts, Schemas, Tests & Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Sync dependencies & run doctor
+        run: |
+          uv sync
+          ./vanguard doctor
+
+      - name: Validate JSON schemas and boundary contracts
+        run: |
+          uv run python -c "
+          import json, pathlib
+          for p in sorted(pathlib.Path('schemas').glob('*.json')) + [pathlib.Path('contracts/vanguard.contract.json')]:
+              data = json.loads(p.read_text(encoding='utf-8'))
+              assert isinstance(data, dict) and data, f'Invalid JSON object: {p}'
+              print(f'OK: {p}')
+          tokens = json.loads(pathlib.Path('schemas/ui-theme-tokens.json').read_text(encoding='utf-8'))
+          css = pathlib.Path('styles/vanguard-tactile-tokens.css').read_text(encoding='utf-8')
+          for theme, pal in tokens['palettes'].items():
+              assert f'data-theme=\"{theme}\"' in css, f'Missing theme {theme} in CSS'
+              for key in ('bg', 'surface', 'surface_elevated', 'a', 'b', 'c'):
+                  assert pal[key].lower() in css.lower(), f'Token {theme}.{key}={pal[key]} missing from CSS'
+          print('UI token parity verified across all 5 palettes.')
+          "
+
+      - name: Syntax-check HUD JavaScript assets
+        run: |
+          node -c tools/bipartite/static/app.js
+          node -c tools/bipartite/static/carousel.js
+
+      - name: Run Vanguard pytest suite
+        run: uv run pytest -v
+
+      - name: Run Optical Atlas compiler & loopback test suite (7 tests)
+        run: python3 skills/optical-atlas/scripts/test_build.py -v
+
+      - name: Build Python wheel, sdist & smoke-compile Optical Atlas HTML
+        run: |
+          uv build
+          ./vanguard atlas skills/optical-atlas/examples/greek-ethics.json dist/greek-ethics-atlas.html --theme aurora
+          test -s dist/greek-ethics-atlas.html

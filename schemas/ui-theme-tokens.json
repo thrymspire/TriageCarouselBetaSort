@@ -1,0 +1,138 @@
+{
+  "schema_version": "1.0.0",
+  "system": "optical-atlas-06-x-vanguard",
+  "motto": "Cyan is the active signal; violet is the optical atmosphere; navy rests.",
+  "source_stylesheets": [
+    "styles/vanguard-tactile-tokens.css",
+    "skills/optical-atlas/assets/styles/tokens.css",
+    "tools/bipartite/static/app.css"
+  ],
+  "default_theme": "aurora",
+  "palettes": {
+    "aurora": {
+      "label": "Aurora (Default)",
+      "bg": "#020617",
+      "surface": "#0e122d",
+      "surface_elevated": "#141b40",
+      "a": "#22d3ee",
+      "b": "#a77bff",
+      "c": "#f05ac8"
+    },
+    "abyss": {
+      "label": "Abyss",
+      "bg": "#020812",
+      "surface": "#071b24",
+      "surface_elevated": "#0c2734",
+      "a": "#3cc2c4",
+      "b": "#1aa77a",
+      "c": "#84e1d9"
+    },
+    "arctic": {
+      "label": "Arctic",
+      "bg": "#020b18",
+      "surface": "#081b37",
+      "surface_elevated": "#0e284e",
+      "a": "#7ee6ff",
+      "b": "#9793ff",
+      "c": "#c9a6ff"
+    },
+    "ocean": {
+      "label": "Ocean",
+      "bg": "#050718",
+      "surface": "#121532",
+      "surface_elevated": "#1a1f47",
+      "a": "#3fd8e8",
+      "b": "#8b3dff",
+      "c": "#ff4fd8"
+    },
+    "violet": {
+      "label": "Violet",
+      "bg": "#0a0418",
+      "surface": "#1d1033",
+      "surface_elevated": "#281645",
+      "a": "#e2a6ff",
+      "b": "#7a1fff",
+      "c": "#f05ac8"
+    }
+  },
+  "semantic_tones": {
+    "text": "#f2f7ff",
+    "muted": "#b8c7e4",
+    "border": "rgba(155, 169, 248, 0.28)",
+    "border_strong": "rgba(130, 232, 255, 0.56)",
+    "hyper_mint": "#34f5c5",
+    "crimson": "#f43f5e",
+    "amber": "#fbbf24"
+  },
+  "bipartite_colors": {
+    "partition_u_entity": "#DC2626",
+    "partition_v_source": "#3DFAFF",
+    "partition_v_daily": "#FFD46D"
+  },
+  "surface_physics": {
+    "layers": 5,
+    "blur_crystal": "blur(18px) saturate(145%)",
+    "glass_bg": "linear-gradient(148deg, rgba(255, 255, 255, 0.085) 0%, rgba(148, 163, 255, 0.035) 38%, rgba(8, 12, 34, 0.45) 100%), color-mix(in srgb, var(--surface) 92%, transparent)",
+    "glass_shadow": "inset 0 1px 0 rgba(232, 248, 255, 0.24), inset 0 -1px 0 rgba(12, 6, 36, 0.65), 0 14px 36px rgba(1, 5, 18, 0.55)",
+    "glass_shadow_hover": "inset 0 1px 0 rgba(235, 252, 255, 0.38), inset 1px 0 0 rgba(34, 211, 238, 0.24), inset -1px 0 0 rgba(164, 120, 255, 0.26), 0 0 28px color-mix(in srgb, var(--a) 24%, transparent), 0 16px 40px rgba(1, 5, 18, 0.68)"
+  },
+  "motion_curves": {
+    "ease_out_expo": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "ease_spring": "cubic-bezier(0.22, 1.38, 0.36, 1)",
+    "ease_bounce_ribbon": "cubic-bezier(0.34, 1.56, 0.44, 1)",
+    "ease_tuck": "cubic-bezier(0.55, 0.04, 0.78, 0.22)"
+  },
+  "layout_grid": {
+    "base_unit_px": 4,
+    "spacing": {
+      "space-1": "4px",
+      "space-2": "8px",
+      "space-3": "12px",
+      "space-4": "16px",
+      "space-5": "20px",
+      "space-6": "24px"
+    },
+    "radii": {
+      "radius-sm": "14px",
+      "radius-md": "18px",
+      "radius-lg": "22px",
+      "radius-pill": "999px"
+    }
+  },
+  "typography": {
+    "sans": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+    "mono": "ui-monospace, \"JetBrains Mono\", \"Fira Code\", SFMono-Regular, Menlo, monospace"
+  },
+  "signature_primitives": [
+    {
+      "id": "optical-seal",
+      "css_hook": ".atlas-seal",
+      "role": "Shared concentric CSS mark placed at top-left of headers, metric cards, popups, inspectors, and exported globe snapshots.",
+      "reduced_motion_fallback": "Static concentric cyan-violet rings with crisp border contrast."
+    },
+    {
+      "id": "orbiting-edge-beam",
+      "css_hook": "@property --edge-angle",
+      "role": "Traversing cyan-to-violet luminous perimeter beam orbiting active cards, modals, and action ribbons.",
+      "reduced_motion_fallback": "Static gradient border along active surface edge."
+    },
+    {
+      "id": "ribbon-bounce-popout",
+      "css_hook": "--ease-bounce-ribbon / --i",
+      "role": "Source-anchored elastic spring launch and staggered pill cascade with reverse closing tuck.",
+      "reduced_motion_fallback": "Immediate opacity/position transition without spring overshoot."
+    },
+    {
+      "id": "bezier-svg-tether",
+      "css_hook": "#atlas-tether-layer.optical-thread",
+      "role": "Dual-layer glowing SVG Bezier thread connecting popped-out overlays to their origin trigger or selected globe node to its inspector.",
+      "reduced_motion_fallback": "Static curved path hidden when endpoints overlap or move off-screen."
+    },
+    {
+      "id": "triage-compass-hud",
+      "css_hook": ".carousel-compass / .compass-hud",
+      "role": "4-way cardinal directional badges (UP/DOWN/LEFT/RIGHT) morphing into granular inspectLabel descriptions when INSPECT_LOCKED.",
+      "reduced_motion_fallback": "Instant directional highlight and keyboard parity without drag inertia."
+    }
+  ]
+}

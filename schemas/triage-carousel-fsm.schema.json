@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/thrymspire/TriageCarouselBetaSort/schemas/triage-carousel-fsm.schema.json",
+  "title": "Timed 4-Way Rotating Triage Carousel FSM & Decision Spectrum Schema",
+  "description": "Formal JSON Schema for the deterministic 6-state triage carousel FSM (useTriageCarousel.ts / carousel.js) and the 6-axis full-spectrum radio decision model (triage.py).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["state", "activeSchema", "config", "decisionSpectrum"],
+  "properties": {
+    "state": { "$ref": "#/$defs/carouselState" },
+    "activeIndex": { "type": "integer", "minimum": 0 },
+    "remainingMs": { "type": "number", "minimum": 0 },
+    "durationMs": { "type": "number", "minimum": 250, "default": 4000 },
+    "progress": { "type": "number", "minimum": 0, "maximum": 1 },
+    "autoRotateEnabled": { "type": "boolean", "default": true },
+    "inspectSource": {
+      "type": "string",
+      "enum": ["none", "hover", "tap", "hold", "keyboard"]
+    },
+    "exitDirection": {
+      "oneOf": [
+        { "$ref": "#/$defs/cardinalDirection" },
+        { "type": "null" }
+      ]
+    },
+    "activeSchema": { "$ref": "#/$defs/schemaActionMap" },
+    "config": { "$ref": "#/$defs/carouselConfig" },
+    "metrics": { "$ref": "#/$defs/carouselMetrics" },
+    "decisionSpectrum": { "$ref": "#/$defs/decisionSelection" }
+  },
+  "$defs": {
+    "carouselState": {
+      "type": "string",
+      "enum": [
+        "INGEST_PREFETCH",
+        "ACTIVE_ROTATING",
+        "INSPECT_LOCKED",
+        "VECTOR_DRAGGING",
+        "COMMIT_TRANSITION",
+        "TIMEOUT_REQUEUE"
+      ]
+    },
+    "cardinalDirection": {
+      "type": "string",
+      "enum": ["UP", "DOWN", "LEFT", "RIGHT"]
+    },
+    "actionTone": {
+      "type": "string",
+      "enum": ["mint", "cyan", "amber", "crimson", "purple"]
+    },
+    "disposition": {
+      "type": "string",
+      "enum": [
+        "approve_ingest",
+        "stage_trash",
+        "defer_hold",
+        "quarantine_sensitive",
+        "requeue_local"
+      ]
+    },
+    "directionActionSpec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["direction", "label", "inspectLabel", "subAction", "tone", "disposition"],
+      "properties": {
+        "direction": { "$ref": "#/$defs/cardinalDirection" },
+        "label": { "type": "string", "minLength": 1 },
+        "inspectLabel": { "type": "string", "minLength": 1 },
+        "subAction": { "type": "string", "minLength": 1 },
+        "tone": { "$ref": "#/$defs/actionTone" },
+        "disposition": { "$ref": "#/$defs/disposition" },
+        "decisionPatch": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        }
+      }
+    },
+    "schemaActionMap": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["UP", "DOWN", "LEFT", "RIGHT"],
+      "properties": {
+        "UP": { "$ref": "#/$defs/directionActionSpec" },
+        "DOWN": { "$ref": "#/$defs/directionActionSpec" },
+        "LEFT": { "$ref": "#/$defs/directionActionSpec" },
+        "RIGHT": { "$ref": "#/$defs/directionActionSpec" }
+      }
+    },
+    "carouselConfig": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "durationMs": { "type": "integer", "default": 4000, "minimum": 250 },
+        "hoverGraceMs": { "type": "integer", "default": 400, "minimum": 0 },
+        "tapMaxMovePx": { "type": "number", "default": 10, "minimum": 0 },
+        "tapMaxDurationMs": { "type": "integer", "default": 250, "minimum": 50 },
+        "axisLockThresholdPx": { "type": "number", "default": 18, "minimum": 1 },
+        "commitDistancePx": { "type": "number", "default": 80, "minimum": 10 },
+        "commitVelocityPxPerMs": { "type": "number", "default": 0.5, "minimum": 0.05 },
+        "commitTransitionMs": { "type": "integer", "default": 180, "minimum": 0 },
+        "maxDeferHops": { "type": "integer", "default": 2, "minimum": 1 },
+        "prefetchCount": { "type": "integer", "default": 2, "minimum": 0 },
+        "autoRotateEnabled": { "type": "boolean", "default": true }
+      }
+    },
+    "carouselMetrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["commits", "timeouts", "routedToHolding", "lastCommitLatencyMs", "rollingLatencyMs"],
+      "properties": {
+        "commits": { "type": "integer", "minimum": 0 },
+        "timeouts": { "type": "integer", "minimum": 0 },
+        "routedToHolding": { "type": "integer", "minimum": 0 },
+        "lastCommitLatencyMs": { "type": "number", "minimum": 0 },
+        "rollingLatencyMs": { "type": "number", "minimum": 0 },
+        "latencySamples": {
+          "type": "array",
+          "items": { "type": "number", "minimum": 0 }
+        }
+      }
+    },
+    "decisionSelection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sensitivity",
+        "disposition",
+        "partition_role",
+        "retention_policy",
+        "rag_policy",
+        "domain"
+      ],
+      "properties": {
+        "sensitivity": {
+          "type": "string",
+          "enum": ["public", "internal", "private", "pii_financial", "strictly_confidential"]
+        },
+        "disposition": {
+          "type": "string",
+          "enum": ["approve_ingest", "quarantine_sensitive", "defer_hold", "stage_trash"]
+        },
+        "partition_role": {
+          "type": "string",
+          "enum": ["v_source_stub", "v_decision_record", "v_daily_log", "u_entity"]
+        },
+        "retention_policy": {
+          "type": "string",
+          "enum": ["seaweedfs_immutable", "local_only_no_sync", "ephemeral_staging", "purge_candidate"]
+        },
+        "rag_policy": {
+          "type": "string",
+          "enum": ["rag_eligible", "metadata_only", "rag_blocked"]
+        },
+        "domain": {
+          "type": "string",
+          "enum": ["research", "engineering", "operations", "personal", "finance_legal", "creative_media"]
+        }
+      }
+    }
+  }
+}

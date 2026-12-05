@@ -1,0 +1,25 @@
+name: Feature Request
+description: Propose an enhancement aligned with Optical Atlas 06 × Vanguard boundary contracts
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Target Area
+      options:
+        - "4-Way Triage Carousel UX / FSM"
+        - "Optical Atlas 06 Themes & 3D Globe"
+        - "Universal Content Adapters"
+        - "Obsidian 3D Bipartite Pack"
+        - "Optional SeaweedFS Worker (Phase 1A-1C)"
+        - "Optional Local RAG / Ranking Worker (Phase 2A-2C)"
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Technical Scope & Proposed Design
+      placeholder: Outline the problem, proposed CLI/API/schema changes, and how BND-NET-01..SCALE-05 are preserved.
+    validations:
+      required: true

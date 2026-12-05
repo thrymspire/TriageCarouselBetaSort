@@ -1,0 +1,211 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" role="img" aria-label="Timed 4-Way Rotating Triage Carousel Deterministic Finite State Machine Schema">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#020617"/>
+      <stop offset="100%" stop-color="#0c0824"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="50%" stop-color="#a77bff"/>
+      <stop offset="100%" stop-color="#f05ac8"/>
+    </linearGradient>
+    <marker id="arr-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22d3ee"/>
+    </marker>
+    <marker id="arr-v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#a77bff"/>
+    </marker>
+    <marker id="arr-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34f5c5"/>
+    </marker>
+    <marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#9ba9f8" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="620" fill="url(#bg)"/>
+  <rect width="1200" height="620" fill="url(#grid)"/>
+  <rect x="16" y="16" width="1168" height="588" rx="22" fill="none" stroke="url(#beam)" stroke-opacity="0.45" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <g transform="translate(44, 42)">
+    <circle cx="14" cy="14" r="12" fill="#0d112b" stroke="#22d3ee" stroke-width="1.8"/>
+    <circle cx="14" cy="14" r="5" fill="#22d3ee"/>
+    <text x="38" y="19" fill="#f2f7ff" font-family="system-ui, sans-serif" font-size="20" font-weight="800">4-WAY ROTATING TRIAGE CAROUSEL — DETERMINISTIC FSM</text>
+    <text x="38" y="38" fill="#b8c7e4" font-family="ui-monospace, Menlo, monospace" font-size="11.5">SOURCE: tools/bipartite/static/useTriageCarousel.ts &amp; carousel.js · UNIFIED POINTER EVENTS</text>
+  </g>
+  <line x1="44" y1="94" x2="1156" y2="94" stroke="#9ba9f8" stroke-opacity="0.22"/>
+
+  <!-- ==================== 6 FSM STATE NODES ==================== -->
+
+  <!-- State 1: INGEST_PREFETCH -->
+  <g transform="translate(48, 134)">
+    <rect x="0" y="0" width="214" height="106" rx="16" fill="#0e1433" stroke="#22d3ee" stroke-width="1.8"/>
+    <rect x="12" y="12" width="190" height="22" rx="8" fill="#22d3ee" fill-opacity="0.16"/>
+    <text x="107" y="27" text-anchor="middle" fill="#22d3ee" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">1. INGEST_PREFETCH</text>
+    <text x="14" y="54" fill="#f2f7ff" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Ring Buffer &amp; N+2 Preload</text>
+    <text x="14" y="73" fill="#b8c7e4" font-family="ui-monospace, Menlo, monospace" font-size="10">• prefetchCount = 2</text>
+    <text x="14" y="90" fill="#b8c7e4" font-family="ui-monospace, Menlo, monospace" font-size="10">• Resolves type schema map</text>
+  </g>
+
+  <!-- State 2: ACTIVE_ROTATING -->
+  <g transform="translate(324, 134)">
+    <rect x="0" y="0" width="236" height="106" rx="16" fill="#111940" stroke="#34f5c5" stroke-width="2"/>
+    <rect x="12" y="12" width="212" height="22" rx="8" fill="#34f5c5" fill-opacity="0.16"/>
+    <text x="118" y="27" text-anchor="middle" fill="#34f5c5" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">2. ACTIVE_ROTATING</text>
+    <text x="14" y="54" fill="#f2f7ff" font-family="system-ui, sans-serif" font-size="12" font-weight="600">4.0s Countdown Active</text>
+    <text x="14" y="73" fill="#b8c7e4" font-family="ui-monospace, Menlo, monospace" font-size="10">• durationMs = 4000 (toggleable)</text>
+    <text x="14" y="90" fill="#b8c7e4" font-family="ui-monospace, Menlo, monospace" font-size="10">• Hover grace = 400ms</text>
+  </g>
+
+  <!-- State 3: INSPECT_LOCKED -->
+  <g transform="translate(632, 134)">
+    <rect x="0" y="0" width="236" height="106" rx="16" fill="#17123a" stroke="#a77bff" stroke-width="1.8"/>
+    <rect x="12" y="12" width="212" height="22" rx="8" fill="#a77bff" fill-opacity="0.2"/>
+    <text x="118" y="27" text-anchor="middle" fill="#d9c6ff" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">3. INSPECT_LOCKED</text>
+    <text x="14" y="54" fill="#f2f7ff" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Timer Paused · Deep Inspect</text>
+    <text x="14" y="73" fill="#b8c7e4" font-family="ui-monospace, Menlo, monospace" font-size="10">• Hover / Tap(&lt;10px, &lt;250ms)</text>
+    <text x="14" y="90" fill="#b8c7e4" font-family="ui-monospace, Menlo, monospace" font-size="10">• Morphs compass → inspectLabel</text>
+  </g>
+
+  <!-- State 4: VECTOR_DRAGGING -->
+  <g transform="translate(324, 304)">
+    <rect x="0" y="0" width="236" height="114" rx="16" fill="#13163b" stroke="#f05ac8" stroke-width="1.8"/>
+    <rect x="12" y="12" width="212" height="22" rx="8" fill="#f05ac8" fill-opacity="0.18"/>
+    <text x="118" y="27" text-anchor="middle" fill="#f05ac8" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">4. VECTOR_DRAGGING</text>
+    <text x="14" y="54" fill="#f2f7ff" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Axis-Locked Cardinal Drag</text>
+    <text x="14" y="73" fill="#b8c7e4" font-family="ui-monospace, Menlo, monospace" font-size="10">• axisLockThresholdPx = 18px</text>
+    <text x="14" y="90" fill="#b8c7e4" font-family="ui-monospace, Menlo, monospace" font-size="10">• commitDistancePx = 80px</text>
+    <text x="14" y="106" fill="#b8c7e4" font-family="ui-monospace, Menlo, monospace" font-size="10">• commitVelocity = 0.5 px/ms</text>
+  </g>
+
+  <!-- State 5: COMMIT_TRANSITION -->
+  <g transform="translate(632, 304)">
+    <rect x="0" y="0" width="236" height="114" rx="16" fill="#092126" stroke="#34f5c5" stroke-width="1.8"/>
+    <rect x="12" y="12" width="212" height="22" rx="8" fill="#34f5c5" fill-opacity="0.18"/>
+    <text x="118" y="27" text-anchor="middle" fill="#34f5c5" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">5. COMMIT_TRANSITION</text>
+    <text x="14" y="54" fill="#f2f7ff" font-family="system-ui, sans-serif" font-size="12" font-weight="600">180ms Elastic Exit &amp; POST</text>
+    <text x="14" y="73" fill="#b8c7e4" font-family="ui-monospace, Menlo, monospace" font-size="10">• POST /api/triage/decide</text>
+    <text x="14" y="90" fill="#b8c7e4" font-family="ui-monospace, Menlo, monospace" font-size="10">• Records rolling latency ms</text>
+    <text x="14" y="106" fill="#b8c7e4" font-family="ui-monospace, Menlo, monospace" font-size="10">• Advances ring buffer → N+1</text>
+  </g>
+
+  <!-- State 6: TIMEOUT_REQUEUE -->
+  <g transform="translate(48, 304)">
+    <rect x="0" y="0" width="214" height="114" rx="16" fill="#21180b" stroke="#fbbf24" stroke-width="1.8"/>
+    <rect x="12" y="12" width="190" height="22" rx="8" fill="#fbbf24" fill-opacity="0.18"/>
+    <text x="107" y="27" text-anchor="middle" fill="#fbbf24" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">6. TIMEOUT_REQUEUE</text>
+    <text x="14" y="54" fill="#f2f7ff" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Bounded Defer Hysteresis</text>
+    <text x="14" y="73" fill="#b8c7e4" font-family="ui-monospace, Menlo, monospace" font-size="10">• deferCount &lt; 2 → Tail requeue</text>
+    <text x="14" y="90" fill="#b8c7e4" font-family="ui-monospace, Menlo, monospace" font-size="10">• deferCount ≥ 2 → Holding Queue</text>
+    <text x="14" y="106" fill="#fbbf24" font-family="ui-monospace, Menlo, monospace" font-size="10">• Prevents infinite spin-loops</text>
+  </g>
+
+  <!-- FSM Transition Arrows -->
+  <!-- 1 -> 2 -->
+  <path d="M 262 187 L 318 187" stroke="#22d3ee" stroke-width="2" marker-end="url(#arr-c)"/>
+  <text x="290" y="178" text-anchor="middle" fill="#22d3ee" font-family="ui-monospace, Menlo, monospace" font-size="9.5">ready</text>
+
+  <!-- 2 <-> 3 -->
+  <path d="M 560 172 L 626 172" stroke="#a77bff" stroke-width="2" marker-end="url(#arr-v)"/>
+  <text x="593" y="163" text-anchor="middle" fill="#d9c6ff" font-family="ui-monospace, Menlo, monospace" font-size="9">tap/hover</text>
+  <path d="M 626 202 L 560 202" stroke="#22d3ee" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr-c)"/>
+  <text x="593" y="217" text-anchor="middle" fill="#22d3ee" font-family="ui-monospace, Menlo, monospace" font-size="9">resume</text>
+
+  <!-- 2 -> 4 -->
+  <path d="M 426 240 L 426 298" stroke="#a77bff" stroke-width="2" marker-end="url(#arr-v)"/>
+  <text x="418" y="274" text-anchor="end" fill="#f05ac8" font-family="ui-monospace, Menlo, monospace" font-size="9.5">drag ≥ 18px</text>
+
+  <!-- 4 -> 2 (snap back) -->
+  <path d="M 456 298 L 456 240" stroke="#22d3ee" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arr-c)"/>
+  <text x="464" y="274" fill="#94a3b8" font-family="ui-monospace, Menlo, monospace" font-size="9.5">cancel / &lt;80px</text>
+
+  <!-- 3 -> 4 -->
+  <path d="M 672 240 L 564 326" stroke="#a77bff" stroke-width="1.6" marker-end="url(#arr-v)"/>
+
+  <!-- 4 -> 5 -->
+  <path d="M 560 361 L 626 361" stroke="#34f5c5" stroke-width="2.2" marker-end="url(#arr-m)"/>
+  <text x="593" y="352" text-anchor="middle" fill="#34f5c5" font-family="ui-monospace, Menlo, monospace" font-size="9">≥80px / ≥0.5v</text>
+
+  <!-- 2 -> 6 (timeout) -->
+  <path d="M 324 220 L 210 298" stroke="#fbbf24" stroke-width="2" marker-end="url(#arr-a)"/>
+  <text x="242" y="264" text-anchor="end" fill="#fbbf24" font-family="ui-monospace, Menlo, monospace" font-size="9.5">t = 0ms</text>
+
+  <!-- 6 -> 1 -->
+  <path d="M 155 304 L 155 246" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr-a)"/>
+  <text x="148" y="278" text-anchor="end" fill="#fbbf24" font-family="ui-monospace, Menlo, monospace" font-size="9">next card</text>
+
+  <!-- 5 -> 1 Loopback -->
+  <path d="M 750 418 L 750 446 L 106 446 L 106 424" fill="none" stroke="#34f5c5" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arr-m)"/>
+  <text x="450" y="440" text-anchor="middle" fill="#34f5c5" font-family="ui-monospace, Menlo, monospace" font-size="9.5">180ms transition complete → prefetch N+2 &amp; advance index</text>
+
+  <!-- ==================== RIGHT PANEL: TYPE-AWARE CARDINAL SCHEMA ==================== -->
+  <g transform="translate(904, 114)">
+    <rect x="0" y="0" width="252" height="466" rx="18" fill="#0b112c" stroke="#22d3ee" stroke-opacity="0.45" stroke-width="1.4"/>
+    <text x="16" y="28" fill="#22d3ee" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700">TYPE-AWARE 4-WAY MAP</text>
+    <text x="16" y="46" fill="#94a3b8" font-family="ui-monospace, Menlo, monospace" font-size="10">DEFAULT_SCHEMA_BY_TYPE</text>
+
+    <!-- UP -->
+    <rect x="14" y="62" width="224" height="84" rx="12" fill="#0c1b36" stroke="#22d3ee" stroke-opacity="0.5"/>
+    <text x="26" y="82" fill="#22d3ee" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">↑ UP  (Key: ↑ / W)</text>
+    <text x="26" y="100" fill="#f2f7ff" font-family="system-ui, sans-serif" font-size="11.5">pdf/code: Promote → SoT</text>
+    <text x="26" y="116" fill="#b8c7e4" font-family="system-ui, sans-serif" font-size="11">photo: Promote Canon (no EXIF)</text>
+    <text x="26" y="132" fill="#d9c6ff" font-family="system-ui, sans-serif" font-size="11">sensitive: Private Local-Only</text>
+
+    <!-- RIGHT -->
+    <rect x="14" y="158" width="224" height="84" rx="12" fill="#08242a" stroke="#34f5c5" stroke-opacity="0.5"/>
+    <text x="26" y="178" fill="#34f5c5" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">→ RIGHT  (Key: → / D)</text>
+    <text x="26" y="196" fill="#f2f7ff" font-family="system-ui, sans-serif" font-size="11.5">default: Organize → 02_Files/</text>
+    <text x="26" y="212" fill="#b8c7e4" font-family="system-ui, sans-serif" font-size="11">Creates Partition V stub + SHA</text>
+    <text x="26" y="228" fill="#fda4af" font-family="system-ui, sans-serif" font-size="11">sensitive: Quarantine → _quarantine/</text>
+
+    <!-- LEFT -->
+    <rect x="14" y="254" width="224" height="80" rx="12" fill="#21180b" stroke="#fbbf24" stroke-opacity="0.5"/>
+    <text x="26" y="274" fill="#fbbf24" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">← LEFT  (Key: ← / A)</text>
+    <text x="26" y="292" fill="#f2f7ff" font-family="system-ui, sans-serif" font-size="11.5">Defer / Snooze (+1 Hop)</text>
+    <text x="26" y="308" fill="#b8c7e4" font-family="system-ui, sans-serif" font-size="11">Routes to Holding Queue after</text>
+    <text x="26" y="324" fill="#b8c7e4" font-family="system-ui, sans-serif" font-size="11">maxDeferHops = 2</text>
+
+    <!-- DOWN -->
+    <rect x="14" y="346" width="224" height="80" rx="12" fill="#240b1d" stroke="#f43f5e" stroke-opacity="0.5"/>
+    <text x="26" y="366" fill="#f43f5e" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">↓ DOWN  (Key: ↓ / X)</text>
+    <text x="26" y="384" fill="#f2f7ff" font-family="system-ui, sans-serif" font-size="11.5">Drop → _trash/ (Non-Destructive)</text>
+    <text x="26" y="400" fill="#b8c7e4" font-family="system-ui, sans-serif" font-size="11">Manual backend delete only</text>
+    <text x="26" y="416" fill="#34f5c5" font-family="system-ui, sans-serif" font-size="11">100% Reversible via Undo (Z)</text>
+
+    <text x="126" y="452" text-anchor="middle" fill="#a77bff" font-family="ui-monospace, Menlo, monospace" font-size="10">Z: Undo · S: Save Pickup · Space: Lock</text>
+  </g>
+
+  <!-- Bottom 6-Axis Radio Decision Spectrum Strip -->
+  <g transform="translate(48, 474)">
+    <rect x="0" y="0" width="820" height="106" rx="16" fill="#0b112c" stroke="#9ba9f8" stroke-opacity="0.34"/>
+    <text x="18" y="24" fill="#a77bff" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">6-AXIS FULL-SPECTRUM DECISION MODEL (tools/bipartite/triage.py)</text>
+
+    <rect x="18" y="38" width="124" height="54" rx="10" fill="#12183a" stroke="#22d3ee" stroke-opacity="0.4"/>
+    <text x="80" y="58" text-anchor="middle" fill="#22d3ee" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="700">1. Sensitivity</text>
+    <text x="80" y="76" text-anchor="middle" fill="#b8c7e4" font-family="system-ui, sans-serif" font-size="9.5">public → confidential</text>
+
+    <rect x="150" y="38" width="124" height="54" rx="10" fill="#12183a" stroke="#34f5c5" stroke-opacity="0.4"/>
+    <text x="212" y="58" text-anchor="middle" fill="#34f5c5" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="700">2. Disposition</text>
+    <text x="212" y="76" text-anchor="middle" fill="#b8c7e4" font-family="system-ui, sans-serif" font-size="9.5">ingest/quar/defer/trash</text>
+
+    <rect x="282" y="38" width="124" height="54" rx="10" fill="#12183a" stroke="#DC2626" stroke-opacity="0.55"/>
+    <text x="344" y="58" text-anchor="middle" fill="#fda4af" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="700">3. Partition</text>
+    <text x="344" y="76" text-anchor="middle" fill="#b8c7e4" font-family="system-ui, sans-serif" font-size="9.5">V stub/daily · U hub</text>
+
+    <rect x="414" y="38" width="124" height="54" rx="10" fill="#12183a" stroke="#a77bff" stroke-opacity="0.45"/>
+    <text x="476" y="58" text-anchor="middle" fill="#d9c6ff" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="700">4. Retention</text>
+    <text x="476" y="76" text-anchor="middle" fill="#b8c7e4" font-family="system-ui, sans-serif" font-size="9.5">SeaweedFS / Local</text>
+
+    <rect x="546" y="38" width="124" height="54" rx="10" fill="#12183a" stroke="#fbbf24" stroke-opacity="0.45"/>
+    <text x="608" y="58" text-anchor="middle" fill="#fbbf24" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="700">5. RAG Hook</text>
+    <text x="608" y="76" text-anchor="middle" fill="#b8c7e4" font-family="system-ui, sans-serif" font-size="9.5">eligible/meta/blocked</text>
+
+    <rect x="678" y="38" width="124" height="54" rx="10" fill="#12183a" stroke="#f05ac8" stroke-opacity="0.45"/>
+    <text x="740" y="58" text-anchor="middle" fill="#f05ac8" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="700">6. Domain</text>
+    <text x="740" y="76" text-anchor="middle" fill="#b8c7e4" font-family="system-ui, sans-serif" font-size="9.5">6 target folder domains</text>
+  </g>
+</svg>

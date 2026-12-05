@@ -1,0 +1,155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/thrymspire/TriageCarouselBetaSort/schemas/ui-theme-tokens.schema.json",
+  "title": "Optical Atlas 06 x Vanguard Code UI Schema",
+  "description": "Formal JSON Schema for the Optical Atlas 06 x Vanguard unified Tactile Glass design tokens, 5-theme palettes, 5-layer optical glass surface physics, spring curves, and bipartite partition colors.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "system",
+    "motto",
+    "default_theme",
+    "palettes",
+    "semantic_tones",
+    "bipartite_colors",
+    "surface_physics",
+    "motion_curves",
+    "layout_grid",
+    "typography",
+    "signature_primitives"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "system": { "type": "string", "minLength": 1 },
+    "motto": { "type": "string", "minLength": 1 },
+    "source_stylesheets": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string" }
+    },
+    "default_theme": {
+      "type": "string",
+      "enum": ["aurora", "abyss", "arctic", "ocean", "violet"]
+    },
+    "palettes": {
+      "type": "object",
+      "required": ["aurora", "abyss", "arctic", "ocean", "violet"],
+      "additionalProperties": false,
+      "properties": {
+        "aurora": { "$ref": "#/$defs/themePalette" },
+        "abyss": { "$ref": "#/$defs/themePalette" },
+        "arctic": { "$ref": "#/$defs/themePalette" },
+        "ocean": { "$ref": "#/$defs/themePalette" },
+        "violet": { "$ref": "#/$defs/themePalette" }
+      }
+    },
+    "semantic_tones": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text", "muted", "border", "border_strong", "hyper_mint", "crimson", "amber"],
+      "properties": {
+        "text": { "$ref": "#/$defs/hexColor" },
+        "muted": { "$ref": "#/$defs/hexColor" },
+        "border": { "type": "string" },
+        "border_strong": { "type": "string" },
+        "hyper_mint": { "$ref": "#/$defs/hexColor" },
+        "crimson": { "$ref": "#/$defs/hexColor" },
+        "amber": { "$ref": "#/$defs/hexColor" }
+      }
+    },
+    "bipartite_colors": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["partition_u_entity", "partition_v_source", "partition_v_daily"],
+      "properties": {
+        "partition_u_entity": { "$ref": "#/$defs/hexColor" },
+        "partition_v_source": { "$ref": "#/$defs/hexColor" },
+        "partition_v_daily": { "$ref": "#/$defs/hexColor" }
+      }
+    },
+    "surface_physics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["layers", "blur_crystal", "glass_bg", "glass_shadow", "glass_shadow_hover"],
+      "properties": {
+        "layers": { "type": "integer", "const": 5 },
+        "blur_crystal": { "type": "string" },
+        "glass_bg": { "type": "string" },
+        "glass_shadow": { "type": "string" },
+        "glass_shadow_hover": { "type": "string" }
+      }
+    },
+    "motion_curves": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ease_out_expo", "ease_spring", "ease_bounce_ribbon", "ease_tuck"],
+      "properties": {
+        "ease_out_expo": { "type": "string" },
+        "ease_spring": { "type": "string" },
+        "ease_bounce_ribbon": { "type": "string" },
+        "ease_tuck": { "type": "string" }
+      }
+    },
+    "layout_grid": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["base_unit_px", "spacing", "radii"],
+      "properties": {
+        "base_unit_px": { "type": "integer", "const": 4 },
+        "spacing": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        },
+        "radii": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        }
+      }
+    },
+    "typography": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sans", "mono"],
+      "properties": {
+        "sans": { "type": "string" },
+        "mono": { "type": "string" }
+      }
+    },
+    "signature_primitives": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "css_hook", "role", "reduced_motion_fallback"],
+        "properties": {
+          "id": { "type": "string" },
+          "css_hook": { "type": "string" },
+          "role": { "type": "string" },
+          "reduced_motion_fallback": { "type": "string" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "hexColor": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "themePalette": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "bg", "surface", "surface_elevated", "a", "b", "c"],
+      "properties": {
+        "label": { "type": "string" },
+        "bg": { "$ref": "#/$defs/hexColor" },
+        "surface": { "$ref": "#/$defs/hexColor" },
+        "surface_elevated": { "$ref": "#/$defs/hexColor" },
+        "a": { "$ref": "#/$defs/hexColor", "description": "Active signal accent (--a)" },
+        "b": { "$ref": "#/$defs/hexColor", "description": "Optical atmosphere accent (--b)" },
+        "c": { "$ref": "#/$defs/hexColor", "description": "Secondary highlight accent (--c)" }
+      }
+    }
+  }
+}

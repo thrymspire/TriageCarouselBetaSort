@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/thrymspire/TriageCarouselBetaSort/schemas/manifest-catalog.schema.json",
+  "title": "Vanguard Catalog Manifest Entry (_catalog/manifest.jsonl)",
+  "description": "Schema for machine-readable JSONL records written to _catalog/manifest.jsonl, including SHA-256 bit-exact storage references, privacy policies, and BND-SCALE-05 future SeaweedFS & RAG worker hooks.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "sha256",
+    "title",
+    "original_filename",
+    "media_class",
+    "source_kind",
+    "content_type",
+    "size_bytes",
+    "local_blob_path",
+    "seaweedfs_bucket_key",
+    "source_note_rel_path",
+    "domain",
+    "sensitivity",
+    "retention_policy",
+    "rag_policy",
+    "seaweedfs_sync_allowed",
+    "pipeline"
+  ],
+  "properties": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "Bit-exact lowercase SHA-256 digest of the organized file."
+    },
+    "title": { "type": "string", "minLength": 1 },
+    "original_filename": { "type": "string", "minLength": 1 },
+    "media_class": { "type": "string", "minLength": 1 },
+    "source_kind": { "type": "string", "minLength": 1 },
+    "content_type": { "type": "string", "minLength": 1 },
+    "size_bytes": { "type": "integer", "minimum": 0 },
+    "local_blob_path": { "type": "string" },
+    "seaweedfs_bucket_key": {
+      "type": "string",
+      "description": "blobs/<media_class>/<sha256><ext>, or empty string when local_only_no_sync / quarantined."
+    },
+    "source_note_rel_path": {
+      "type": "string",
+      "description": "Relative path to Partition V stub under 03_Sources/<Domain>/<MediaClass>/<stem>.md."
+    },
+    "organized_path": {
+      "type": "string",
+      "description": "Relative path under 02_Files/<Domain>/<MediaClass>/<filename>."
+    },
+    "original_path": { "type": "string" },
+    "domain": {
+      "type": "string",
+      "enum": ["research", "engineering", "operations", "personal", "finance_legal", "creative_media"]
+    },
+    "sensitivity": {
+      "type": "string",
+      "enum": ["public", "internal", "private", "pii_financial", "strictly_confidential"]
+    },
+    "retention_policy": {
+      "type": "string",
+      "enum": ["seaweedfs_immutable", "local_only_no_sync", "ephemeral_staging", "purge_candidate"]
+    },
+    "rag_policy": {
+      "type": "string",
+      "enum": ["rag_eligible", "metadata_only", "rag_blocked"]
+    },
+    "seaweedfs_sync_allowed": { "type": "boolean" },
+    "linked_entities": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Extracted file metadata (EXIF GPS strictly stripped per BND-STORE-04)."
+    },
+    "preview_excerpt": { "type": "string" },
+    "ingested_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "pipeline": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["stage", "rag_status", "rank_score", "embedding_model", "chunk_count"],
+      "properties": {
+        "stage": {
+          "type": "string",
+          "enum": ["staged", "organized", "indexed", "ranked"]
+        },
+        "rag_status": {
+          "type": "string",
+          "enum": ["pending", "metadata_only", "blocked", "chunked", "embedded", "failed"]
+        },
+        "rank_score": {
+          "type": ["number", "null"]
+        },
+        "embedding_model": {
+          "type": ["string", "null"]
+        },
+        "chunk_count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}
